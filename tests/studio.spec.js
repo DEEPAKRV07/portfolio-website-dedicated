@@ -52,3 +52,18 @@ test('Studio keyboard tabs and accessibility',async({page})=>{
  await expect(page.getByRole('tab',{name:'Media (0)',exact:true})).toBeFocused();
  const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(axe.violations).toEqual([]);
 });
+
+test('Studio Home layers display numeric values and preserve layer/order edits after reload',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('./#/admin');await page.locator('[data-action="graph"]').click();await page.locator('[data-world]').selectOption('home');
+ for(const [id,layer] of [['core','1'],['projects','2'],['education','0']]){
+  await page.locator('[data-node-picker]').selectOption(id);await expect(page.getByLabel('Network layer',{exact:true})).toHaveValue(layer);
+ }
+ await page.getByLabel('Network layer',{exact:true}).selectOption('2');await field(page,'Order within layer','7');
+ await page.locator('[data-action="save"]').click();await expect(page.locator('[data-save-state]')).toHaveText('Draft saved');
+ await page.reload();await page.locator('[data-action="graph"]').click();await page.locator('[data-world]').selectOption('home');await page.locator('[data-node-picker]').selectOption('education');
+ await expect(page.getByLabel('Network layer',{exact:true})).toHaveValue('2');await expect(page.getByLabel('Order within layer',{exact:true})).toHaveValue('7');
+ const downloadPromise=page.waitForEvent('download');await page.locator('[data-action="export"]').click();const download=await downloadPromise;
+ const backup=JSON.parse(await fs.readFile(await download.path(),'utf8'));const education=backup.nodes.find(n=>n.id==='education');
+ expect(education.networkLayer).toBe(2);expect(education.networkOrder).toBe(7);expect(backup.edges.some(e=>e.source==='education'&&e.target==='core')).toBeTruthy();expect(errors).toEqual([]);
+});
