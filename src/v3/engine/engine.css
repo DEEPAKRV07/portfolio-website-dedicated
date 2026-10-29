@@ -29,3 +29,4 @@
 .v3-scene-host .v3-navigation-toggle[aria-pressed=true]{border-color:var(--mint,#75e5b7);color:var(--mint,#75e5b7)}
 .v3-layer-guide{position:absolute;transform:translateX(-50%);font:9px/1.5 ui-monospace,monospace;letter-spacing:.09em;color:var(--muted,#a8b9b2);padding:4px 7px;background:var(--background,#030907);border-top:1px solid var(--line,#234538);white-space:nowrap;pointer-events:none}
 @media(max-width:600px){.v3-layer-guide{font-size:8px}}
+.v3-flow-toggle{position:absolute;z-index:5;left:3.8%;top:44px;min-height:36px;padding:8px 12px;font:10px Arial,sans-serif;background:var(--panel,#09110c);color:var(--ink,#eff4ed);border:1px solid var(--line,#294735);border-radius:4px}.v3-flow-toggle[hidden]{display:none}.v3-flow-toggle[aria-pressed=true]{border-color:var(--mint,#aceda8);color:var(--mint,#aceda8)}

@@ -1,6 +1,17 @@
 import {test,expect} from '@playwright/test';
 import fs from 'node:fs/promises';
 
+test('portfolio and processing views preserve identities, manual placement and connection surfaces',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});await page.goto('./tests/fixtures/engine.html');await page.waitForFunction(()=>window.ready&&[...engine.nodes.values()].every(e=>!e.assetPending));
+ const inspect=()=>page.evaluate(()=>({ids:[...engine.nodes.keys()],edges:[...engine.edges.values()].map(e=>[e.edge.source,e.edge.target]),layered:engine.layered,positions:[...engine.positions]}));
+ const original=await inspect();expect(original.layered).toBe(false);expect(original.ids).toHaveLength(7);
+ await page.getByRole('button',{name:'View information flow',exact:true}).focus();await page.keyboard.press('Enter');const processing=await inspect();expect(processing.ids).toEqual(original.ids);expect(processing.edges).toEqual(original.edges);expect(processing.layered).toBe(true);expect(processing.positions).not.toEqual(original.positions);
+ await page.getByRole('button',{name:'View portfolio network',exact:true}).click();expect((await inspect()).positions).toEqual(original.positions);
+ const endpoints=await page.evaluate(()=>[...engine.edges.values()].map(e=>{const s=engine.nodes.get(e.edge.source),t=engine.nodes.get(e.edge.target);return [e.curve.getPoint(0).distanceTo(s.group.position)-s.radius,e.curve.getPoint(1).distanceTo(t.group.position)-t.radius];}));for(const pair of endpoints)for(const gap of pair)expect(Math.abs(gap)).toBeLessThan(.001);
+ await page.evaluate(()=>{const n=snapshot.nodes.find(n=>n.id==='projects');n.layout={mode:'manual',position:[-8,-4,1]};engine.setData(snapshot);engine.setComputationView(true)});expect((await inspect()).positions.find(([id])=>id==='projects')[1]).toEqual([-8,-4,1]);
+ await page.setViewportSize({width:390,height:844});await expect.poll(()=>page.evaluate(()=>engine.width)).toBe(390);await page.evaluate(()=>engine.setComputationView(false));expect((await inspect()).positions.find(([id])=>id==='projects')[1]).toEqual([-8,-4,1]);
+});
+
 test('camera and authored entrances finish on time after a slow frame',async({page})=>{
  await page.goto('./tests/fixtures/engine.html');await page.waitForFunction(()=>window.ready&&[...engine.nodes.values()].every(e=>!e.assetPending));
  const result=await page.evaluate(()=>{

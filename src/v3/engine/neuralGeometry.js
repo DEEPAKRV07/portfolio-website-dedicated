@@ -1,9 +1,11 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { buildInstrumentNode } from './instrumentGeometry.js';
 
 // Neural bodies: layered nuclei, segmented shells, bevelled rails and signal contacts.
 // No platforms or islands: each body is a node in the original computational graph.
 export function buildNeuralNode(factory, group, materials, node, rotors, record = {}) {
+  if (node.world === 'home') return buildInstrumentNode(factory, group, materials, node, rotors, record);
   const core = node.appearance.geometry === 'neural-core';
   const chip = node.appearance.geometry === 'neural-chip';
   const cluster = node.appearance.geometry === 'neural-cluster';

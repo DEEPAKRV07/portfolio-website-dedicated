@@ -4,18 +4,19 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { GeometryFactory } from './GeometryFactory.js';
 import { AssetRegistry } from './AssetRegistry.js';
 import { LegacyNeuralAssets } from './LegacyNeuralAssets.js';
-import { calculateLayout, layoutBounds } from './layout.js';
+import { calculateLayout, layoutBounds, isManual } from './layout.js';
 import { createConnection } from './connections.js';
 import { relationshipPath, skillPositions } from '../skillsGraph.js';
 import { computationPositions, computationPath, isLayered } from '../computationGraph.js';
 import { THEME } from '../theme.js';
+import { HOME_COMPOSITION } from '../sceneDesign.js';
 import './engine.css';
 
 const EMPTY = { nodes: [], edges: [], records: [], settings: {} };
 const ease = (value) => 1 - Math.pow(1 - Math.min(1, Math.max(0, value)), 3);
 const samePosition = (first, second) => first?.every((value, axis) => Math.abs(value - second[axis]) < 0.00001);
 const DIRECTIONS = {
-  home: [0.06, 0.05, 1.4], projects: [0.08, 0.04, 1.4], skills: [0, 0.02, 1.4],
+  home: HOME_COMPOSITION.direction, projects: [0.08, 0.04, 1.4], skills: [0, 0.02, 1.4],
   experience: [0.08, 0.08, 1.4], education: [0.06, 0.08, 1.4], contact: [0.05, 0.03, 1.4],
 };
 
@@ -35,6 +36,7 @@ export class SceneEngine {
     this.editable = editable;
     this.snapshot = EMPTY;
     this.world = 'home';
+    this.computationView = false;
     this.nodes = new Map(); this.edges = new Map(); this.labels = new Map();
     this.positions = new Map(); this.cameraStates = new Map();
     this.factory = new GeometryFactory();
@@ -71,6 +73,11 @@ export class SceneEngine {
     this.navigationButton.setAttribute('aria-pressed', String(editable));
     this.navigationButton.addEventListener('click', () => this.setNavigation(!this.navigationActive));
     this.container.append(this.navigationButton);
+    this.flowButton = document.createElement('button');
+    this.flowButton.className = 'v3-flow-toggle'; this.flowButton.type = 'button';
+    this.flowButton.textContent = 'View information flow'; this.flowButton.setAttribute('aria-pressed', 'false');
+    this.flowButton.addEventListener('click', () => this.setComputationView(!this.computationView));
+    this.container.append(this.flowButton);
     try {
       this.initializeRenderer();
     } catch {
@@ -191,6 +198,15 @@ export class SceneEngine {
     this.reconcile();
   }
 
+  setComputationView(active) {
+    this.computationView = Boolean(active);
+    this.selectedId = null; this.cameraStates.delete('home');
+    this.flowButton.textContent = this.computationView ? 'View portfolio network' : 'View information flow';
+    this.flowButton.setAttribute('aria-pressed', String(this.computationView));
+    for(const edge of this.edges.values())edge.dispose();this.edges.clear();
+    this.reconcile(); this.resetCamera();
+  }
+
   setWorld(world) {
     if (this.disposed || !world || this.world === world) return;
     // A navigation focus is transient; never restore it as a world's overview.
@@ -220,7 +236,11 @@ export class SceneEngine {
     const edges = (this.snapshot.edges || []).filter((edge) => ids.has(edge.source) && ids.has(edge.target));
     const strategy = this.snapshot.settings?.layouts?.[this.world] || (['experience', 'education'].includes(this.world) ? 'timeline' : 'radial');
     const positions = calculateLayout(visibleNodes, edges, strategy);
-    this.layered = isLayered(visibleNodes) && strategy === 'network';
+    this.layered = isLayered(visibleNodes) && strategy === 'network' && (this.world !== 'home' || this.computationView);
+    this.flowButton.hidden = this.world !== 'home' || !visibleNodes.length;
+    if(this.world==='home'&&!this.layered&&this.width<600)for(const node of visibleNodes){
+      if(!isManual(node))positions.set(node.id,positions.get(node.id).map((value,axis)=>value*HOME_COMPOSITION.compactScale[axis]));
+    }
     if(this.layered)for(const [id,position] of computationPositions(visibleNodes,this.width<600))positions.set(id,position);
     if(this.world==='skills'&&strategy==='network')for(const [id,position]of skillPositions(visibleNodes,edges,this.branchId,this.width<600))positions.set(id,position);
     const firstBuild = !this.nodes.size;
@@ -252,6 +272,7 @@ export class SceneEngine {
       entry.position = positions.get(node.id);
       entry.compactBranch=this.world==='skills'&&Boolean(this.branchId)&&this.width<600;
       entry.layeredCompact=this.layered&&this.width<600;
+      entry.layered=this.layered;
       entry.group?.position.fromArray(entry.position);
       this.ensureLabel(node, record, entry);
     }
@@ -304,7 +325,7 @@ export class SceneEngine {
     label.classList.toggle('is-core', ['core','neural-core'].includes(entry.geometry));
     label.hidden = node.appearance?.labelVisible === false;
     if(label.hidden)label._leader.style.display='none';
-    entry.labelWidth = Math.min(this.width < 600 ? 120 : 164, Math.max(entry.geometry==='neural-core'?112:88, label.textContent.length * 6 + 30));
+    entry.labelWidth = Math.min(this.width < 600 ? 120 : 164, Math.max(entry.geometry==='neural-core'?112:88, label.textContent.length * (this.world==='home'?7:6) + (this.world==='home'?36:30)));
   }
 
   syncEdges(edges, changed) {
@@ -594,7 +615,7 @@ export class SceneEngine {
       this.camera.updateProjectionMatrix();
       this.applyQuality();
       this.renderer.setSize(this.width, this.height, false);
-      if((this.world==='skills'||this.layered)&&oldWidth&&((oldWidth<600)!==(this.width<600)))this.reconcile();
+      if((this.world==='home'||this.world==='skills'||this.layered)&&oldWidth&&((oldWidth<600)!==(this.width<600)))this.reconcile();
       if (this.positions.size && (Math.abs(oldWidth - this.width) > 40 || Math.abs(oldHeight - this.height) > 40)) { this.cameraStates.clear(); this.resetCamera(true); }
     }
     this.invalidate();
@@ -815,7 +836,7 @@ export class SceneEngine {
       this.renderer.forceContextLoss();
       this.renderer.domElement.remove();
     }
-    this.labelLayer.remove(); this.legend.remove(); this.navigationButton.remove(); this.fallback?.remove();
+    this.labelLayer.remove(); this.legend.remove(); this.navigationButton.remove(); this.flowButton.remove(); this.fallback?.remove();
     this.container.classList.remove('v3-scene-host', 'is-fallback');
     this.cameraStates.clear(); this.positions.clear();
   }

@@ -1,4 +1,6 @@
 import { LEGACY_GRAPH } from './legacyGraph.js';
+import { THEME } from './theme.js';
+import { HOME_COMPOSITION } from './sceneDesign.js';
 
 // Keep the original graph keys and add newly supplied content to that graph.
 export function preserveNeuralGraph(records, nodes, edges) {
@@ -23,7 +25,7 @@ export function preserveNeuralGraph(records, nodes, edges) {
   }
   const originalKey = id => ({core:'hero',football:'football-analysis',kaatchi:'kaatchi-media'}[id] || id);
   const currentKey = id => ({hero:'core','football-analysis':'football','kaatchi-media':'kaatchi'}[id] || id);
-  const home = {core:[0,0,0],about:[0,7.8,0],skills:[-8,3.5,-.8],experience:[8,3.5,.8],projects:[-6.8,-4.8,-.6],contact:[6.8,-4.8,.6],education:[0,-7.8,0]};
+  const home = HOME_COMPOSITION.anchors;
   // Compact authored rows into balanced branches without changing any identity
   // or relationship. Wide Blender rows otherwise force tiny phone geometry.
   const composed={ 'boa-xr-exp':[0,6.2,0], 'forcrux-exp':[-6,-2.8,.2], 'msme-exp':[0,-6,0], 'quality-exp':[6,-2.8,-.2], contact_email:[-5,4,0],contact_linkedin:[5,4,.2],contact_github:[-5,-4.5,-.2],contact_resume:[5,-4.5,0] };
@@ -32,6 +34,7 @@ export function preserveNeuralGraph(records, nodes, edges) {
     const root=node.id==='core'||node.id.endsWith('_root')||node.id==='about-profile';
     node.appearance={...node.appearance,geometry:root?'neural-core':record?.type==='skill'?'neural-chip':record?.type==='category'?'neural-cluster':'neural-node',color:'#55e9a6',material:'titanium',size:node.id==='core'?1.75:root?1.35:record?.type==='skill'?.65:1.12,labelPosition:'below'};
     node.animation={entrance:'scale',hover:'glow',duration:root?1.1:.85};
+    if(node.world==='home')node.appearance.color=THEME.mint;
     const authored=LEGACY_GRAPH[node.world]?.nodes.find(n=>n.id===originalKey(node.id));
     if(authored) {node.appearance.legacyWorld=node.world;node.appearance.legacyNode=authored.id;node.layout.anchor=authored.position.map(v=>v*1.45);}
     if(node.world==='home'){node.parentId=node.id==='core'?null:'core';node.layout.anchor=home[node.id];}

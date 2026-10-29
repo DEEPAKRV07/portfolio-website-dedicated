@@ -22,7 +22,7 @@ export function createConnection(edge, source, target, factory) {
   const points = connectionPoints(source.group.position.toArray(), target.group.position.toArray(), source.radius, target.radius);
   if (!points) return null;
   let curve = new THREE.QuadraticBezierCurve3(points.start, points.middle, points.end);
-  if(edge.relationship&&!source.compactBranch&&!source.layeredCompact&&source.group.position.x<target.group.position.x){
+  if(edge.relationship&&(source.layered||source.node.graphRole)&&!source.compactBranch&&!source.layeredCompact&&source.group.position.x<target.group.position.x){
     // Horizontal departure/arrival keeps a layered branch's transmission
     // paths clear of the labels directly underneath each node.
     points.start.copy(source.group.position).add(new THREE.Vector3(source.radius,0,0));

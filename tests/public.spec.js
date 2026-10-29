@@ -69,14 +69,16 @@ test('touch phone: orbit, scene selection and navigation menu', async ({ browser
   await page.getByRole('button', { name: 'Reduce motion', exact: true }).tap();
   await page.getByRole('button', { name: 'Enable 3D gestures', exact: true }).tap();
   await page.locator('canvas').scrollIntoViewIfNeeded();
-  const before = await page.getByRole('button', { name: 'Explore About', exact: true }).boundingBox();
+  // About is on the vertical orbit axis in the portfolio composition.
+  const orbitLabel = page.getByRole('button', { name: 'Explore Projects', exact: true });
+  const before = await orbitLabel.boundingBox();
   const canvas = await page.locator('canvas').boundingBox();
   const cdp = await context.newCDPSession(page);
   const {x,y} = await page.locator('canvas').evaluate(canvas=>{const r=canvas.getBoundingClientRect();for(const fy of [.25,.35,.5,.7])for(const fx of [.12,.25,.45]){const x=r.x+r.width*fx,y=r.y+r.height*fy;if([0,30,60,90].every(dx=>document.elementFromPoint(x+dx,y)===canvas))return{x,y};}throw new Error('No clear touch-drag area');});
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
   for (let step = 1; step <= 6; step++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x + step * 15, y }] });
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-  await expect.poll(async () => { const after = await page.getByRole('button', { name: 'Explore About', exact: true }).boundingBox(); return Math.abs(after.x - before.x) + Math.abs(after.y - before.y); }).toBeGreaterThan(3);
+  await expect.poll(async () => { const after = await orbitLabel.boundingBox(); return Math.abs(after.x - before.x) + Math.abs(after.y - before.y); }).toBeGreaterThan(3);
   await page.getByRole('button', { name: 'Explore Projects', exact: true }).tap();
   await expect(page).toHaveURL(/#\/projects$/);
   await page.getByRole('button', { name: 'Open navigation' }).tap();

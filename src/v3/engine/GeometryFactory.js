@@ -38,6 +38,7 @@ export class GeometryFactory {
     if (this.materials.has(key)) return this.materials.get(key);
     let material;
     if (role === 'energy') material = new THREE.MeshBasicMaterial({ color, toneMapped: false });
+    else if (role === 'instrument-metal' && preset !== 'glass') material = new THREE.MeshStandardMaterial({color:'#294534',metalness:.68,roughness:.36,envMapIntensity:.65,emissive:preset==='emissive'?color:'#000000',emissiveIntensity:.12});
     else if(role === 'signal-halo') material = new THREE.ShaderMaterial({
       transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{tint:{value:new THREE.Color(color)}},
       vertexShader:'varying vec2 vUv; void main(){vUv=uv;vec4 center=modelViewMatrix*vec4(0.0,0.0,0.0,1.0);center.xy+=position.xy*vec2(length(modelMatrix[0].xyz),length(modelMatrix[1].xyz));gl_Position=projectionMatrix*center;}',

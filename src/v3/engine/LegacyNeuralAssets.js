@@ -23,8 +23,8 @@ export class LegacyNeuralAssets {
         // Calibrate the exported ~3x emission for the site's HDR environment.
         // The source asset remains unchanged and the adjustment is reversible.
         o.material.emissiveIntensity*=.10;
-        if(o.name.endsWith('_shell')){o.material.wireframe=true;o.material.transparent=true;o.material.opacity=.28;o.material.depthWrite=false;}
-        else {o.material.color.set('#082d24');o.material.emissive.set('#138c61');o.material.emissiveIntensity=.06;o.material.metalness=.88;o.material.roughness=.14;o.material.envMapIntensity=1.8;}
+        if(o.name.endsWith('_shell')){o.material.wireframe=world!=='home';o.material.transparent=true;o.material.opacity=world==='home'?.07:.28;o.material.depthWrite=false;}
+        else {o.material.color.set(world==='home'?'#19331e':'#082d24');o.material.emissive.set(world==='home'?'#7bce88':'#138c61');o.material.emissiveIntensity=world==='home'?.12:.06;o.material.metalness=.88;o.material.roughness=world==='home'?.24:.14;o.material.envMapIntensity=world==='home'?1:1.8;}
       }
     });
     const clips=asset.animations.map(clip=>new THREE.AnimationClip(clip.name,clip.duration,clip.tracks.filter(t=>names.has(THREE.PropertyBinding.parseTrackName(t.name).nodeName)&&!t.name.includes('_label')))).filter(c=>c.tracks.length);
