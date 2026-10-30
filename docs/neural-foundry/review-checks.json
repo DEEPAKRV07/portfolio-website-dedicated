@@ -1,0 +1,67 @@
+{
+  "date": "2026-10-30",
+  "scope": "Phase 0 review document only; not the future application",
+  "browser": "Headless Microsoft Edge; emulated viewports",
+  "checks": [
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "overflow": false,
+      "placeButtons": 5,
+      "phaseDisclosures": 8,
+      "units": 11,
+      "weightedEdges": 28,
+      "axeViolations": 0,
+      "errors": [],
+      "missing": []
+    },
+    {
+      "device": "tablet",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "overflow": false,
+      "placeButtons": 5,
+      "phaseDisclosures": 8,
+      "units": 11,
+      "weightedEdges": 28,
+      "axeViolations": 0,
+      "errors": [],
+      "missing": []
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": false,
+      "placeButtons": 5,
+      "phaseDisclosures": 8,
+      "units": 11,
+      "weightedEdges": 28,
+      "axeViolations": 0,
+      "errors": [],
+      "missing": []
+    },
+    {
+      "device": "small-mobile",
+      "viewport": {
+        "width": 320,
+        "height": 720
+      },
+      "overflow": false,
+      "placeButtons": 5,
+      "phaseDisclosures": 8,
+      "units": 11,
+      "weightedEdges": 28,
+      "axeViolations": 0,
+      "errors": [],
+      "missing": []
+    }
+  ]
+}
