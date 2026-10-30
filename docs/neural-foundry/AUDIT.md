@@ -2,6 +2,8 @@
 
 30 October 2026. Scope: Phase 0, specification and direction review. No Neural Foundry application is implemented or deployed by this phase.
 
+Revision 2 note: the user approved the visual direction and XOR topology, then requested a rover, visible developer activity, navigation-driven portfolio pathways, Kaatchi-first delivery and extensible world authoring. These are revised requirements in [SPECIFICATION.md](SPECIFICATION.md), not newly discovered capabilities of the existing application. This audit's inventory remains the baseline; [PHASE_1.md](PHASE_1.md) defines the implementation scope still awaiting approval.
+
 ## Recovery boundary
 
 The active D-drive repository was clean at `b24b577` when the new direction arrived. `codex/portfolio-v3` retains that checkpoint, including the earlier reference recovery. New planning work is isolated on `codex/neural-foundry-spec`. V2 remains recoverable at `checkpoint/v2-before-v3-20261020`; the original C-drive copy is retained. Nothing was reset or deleted. The prior V3 release must not be merged as the Neural Foundry release.

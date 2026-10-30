@@ -1,7 +1,9 @@
 {
   "date": "2026-10-30",
-  "scope": "Phase 0 review document only; not the future application",
+  "revision": 2,
+  "scope": "Phase 0 review document only; no rover, neural computation, project embed or CMS implementation tested",
   "browser": "Headless Microsoft Edge; emulated viewports",
+  "browserVersion": "156.0.4314.50",
   "checks": [
     {
       "device": "desktop",
@@ -11,7 +13,16 @@
       },
       "overflow": false,
       "placeButtons": 5,
+      "selectionAndDockAnnotations": "pass",
+      "keyboardEnterSpace": "pass",
+      "mapLayout": {
+        "clipped": [],
+        "overlaps": [],
+        "shortTargets": []
+      },
       "phaseDisclosures": 8,
+      "documentLinks": 5,
+      "graphContracts": 3,
       "units": 11,
       "weightedEdges": 28,
       "axeViolations": 0,
@@ -26,7 +37,16 @@
       },
       "overflow": false,
       "placeButtons": 5,
+      "selectionAndDockAnnotations": "pass",
+      "keyboardEnterSpace": "pass",
+      "mapLayout": {
+        "clipped": [],
+        "overlaps": [],
+        "shortTargets": []
+      },
       "phaseDisclosures": 8,
+      "documentLinks": 5,
+      "graphContracts": 3,
       "units": 11,
       "weightedEdges": 28,
       "axeViolations": 0,
@@ -41,7 +61,16 @@
       },
       "overflow": false,
       "placeButtons": 5,
+      "selectionAndDockAnnotations": "pass",
+      "keyboardEnterSpace": "pass",
+      "mapLayout": {
+        "clipped": [],
+        "overlaps": [],
+        "shortTargets": []
+      },
       "phaseDisclosures": 8,
+      "documentLinks": 5,
+      "graphContracts": 3,
       "units": 11,
       "weightedEdges": 28,
       "axeViolations": 0,
@@ -56,7 +85,40 @@
       },
       "overflow": false,
       "placeButtons": 5,
+      "selectionAndDockAnnotations": "pass",
+      "keyboardEnterSpace": "pass",
+      "mapLayout": {
+        "clipped": [],
+        "overlaps": [],
+        "shortTargets": []
+      },
       "phaseDisclosures": 8,
+      "documentLinks": 5,
+      "graphContracts": 3,
+      "units": 11,
+      "weightedEdges": 28,
+      "axeViolations": 0,
+      "errors": [],
+      "missing": []
+    },
+    {
+      "device": "landscape",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "overflow": false,
+      "placeButtons": 5,
+      "selectionAndDockAnnotations": "pass",
+      "keyboardEnterSpace": "pass",
+      "mapLayout": {
+        "clipped": [],
+        "overlaps": [],
+        "shortTargets": []
+      },
+      "phaseDisclosures": 8,
+      "documentLinks": 5,
+      "graphContracts": 3,
       "units": 11,
       "weightedEdges": 28,
       "axeViolations": 0,
