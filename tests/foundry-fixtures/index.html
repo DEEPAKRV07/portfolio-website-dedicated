@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Foundry data extension fixture</title>
+  </head>
+  <body>
+    <div id="foundry"></div>
+    <script type="module">
+      import { mountFoundry } from "../../src/foundry/app.js";
+      import { createFoundryData } from "../../src/foundry/data.js";
+      import { withFixture } from "./data.js";
+      mountFoundry(withFixture(createFoundryData()));
+    </script>
+  </body>
+</html>

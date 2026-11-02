@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Controlled preview fixture — not Kaatchi</title>
+  </head>
+  <body>
+    <h1>Controlled preview fixture</h1>
+    <p>This test page is not project media.</p>
+    <script>
+      const params = new URLSearchParams(location.search),
+        mode = params.get("mode");
+      if (mode === "ready")
+        setTimeout(
+          () =>
+            parent.postMessage(
+              {
+                type: "foundry-preview-ready",
+                nonce: params.get("foundryNonce"),
+                version: 1,
+              },
+              "http://127.0.0.1:5173",
+            ),
+          400,
+        );
+    </script>
+  </body>
+</html>

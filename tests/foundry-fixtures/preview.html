@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Foundry preview fixture host</title>
+  </head>
+  <body>
+    <div id="foundry"></div>
+    <script type="module">
+      import { mountFoundry } from "../../src/foundry/app.js";
+      import { createFoundryData } from "../../src/foundry/data.js";
+      const data = createFoundryData(),
+        mode = new URLSearchParams(location.search).get("mode") || "silent",
+        url = new URL("./remote.html", location.href);
+      url.hostname = "localhost";
+      url.searchParams.set("mode", mode);
+      data.previews[0] = {
+        projectId: "kaatchi",
+        url: url.href,
+        allowedOrigin: url.origin,
+        protocolVersion: 1,
+        testFixture: true,
+        verification: mode === "blocked" ? "blocked" : "unconfirmed",
+      };
+      mountFoundry(data);
+    </script>
+  </body>
+</html>
