@@ -1,6 +1,8 @@
 import { element as el, safeLink } from "./dom.js";
 import { WorldEvents, RoverNavigation } from "./navigation.js";
 import { ProjectPreview } from "./preview.js";
+import { NeuralLabController } from "./lab-controller.js";
+import { mountNeuralLab } from "./lab-panel.js";
 import "./style.css";
 
 export function mountFoundry(data) {
@@ -10,6 +12,8 @@ export function mountFoundry(data) {
     labels = new Map();
   let world = null,
     preview = null,
+    labController = null,
+    labPanel = null,
     reading = false,
     screen = false,
     activeIds = [],
@@ -20,10 +24,14 @@ export function mountFoundry(data) {
     destroyed = false,
     started = performance.now(),
     readyAt = null,
-    lastRelationshipPlace = null;
+    lastRelationshipPlace = null,
+    labStage = 0;
   const media = matchMedia("(prefers-reduced-motion: reduce)");
   nav.motion = !media.matches;
   root.innerHTML = `<a class="skip-link" href="#content">Skip to workshop</a><header class="foundry-header"><a class="wordmark" href="#/overview" aria-label="Neural Foundry overview"><span class="brand-mark" aria-hidden="true">N/F</span><span>DEEPAK R V<small>NEURAL FOUNDRY</small></span></a><p>AI / ML ENGINEER<br><span>SOFTWARE DEVELOPER</span></p><span class="phase-badge">PHASE 1 · LOCAL PREVIEW</span></header><main id="content"><div class="intro-row"><div><span class="eyebrow">AN OPEN COMPUTATIONAL WORKSHOP</span><h1>Step inside the work.</h1></div><p>Follow the rover. Open a workstation.<br>Explore the ideas behind the projects.</p></div><nav class="destinations" aria-label="Workshop destinations"></nav><div class="workspace"><section class="scene-column" aria-label="Interactive workshop"><div class="scene-stage"><div class="scene-labels"></div><div class="scene-caption"><span class="status-dot"></span><span>Workshop overview</span></div><div class="scene-loading">Preparing the workshop…</div></div><div class="scene-tools" role="group" aria-label="View controls"></div><div class="travel-bar"><p role="status" id="travel-status"></p><button type="button" id="skip-travel">Skip travel</button></div><div class="pathways"><span class="eyebrow">PORTFOLIO PATHWAYS / CONTENT RELATIONSHIPS</span><div class="pathway-list"></div><p class="pathway-note">Choose a project to see its documented connections.</p></div></section><aside class="inspector" aria-label="Destination information"><div class="inspector-top"><span class="eyebrow" id="place-number"></span><button type="button" class="text-button" id="back">Back</button></div><div id="place-content"></div></aside></div><footer class="foundry-footer"><span>CONTROLLED EXPLORATION / REAL PROJECT CONTENT</span><p>Numerical experiment: Phase 2. Developer workspace: Phase 3.<br>Dedicated Experience and separate Education views: Phase 4.</p></footer></main>`;
+  root.querySelector(".phase-badge").textContent = "PHASE 2 · LOCAL PREVIEW";
+  root.querySelector(".foundry-footer p").textContent =
+    "Developer workspace: Phase 3.\nDedicated Experience and separate Education views: Phase 4.";
   const stage = root.querySelector(".scene-stage"),
     labelLayer = root.querySelector(".scene-labels"),
     content = root.querySelector("#place-content"),
@@ -89,6 +97,7 @@ export function mountFoundry(data) {
   }
   function setMotion(on) {
     nav.motion = on;
+    labController?.setMotion(on);
     if (world) {
       world.motion = on;
       if (!on) world.focus(nav.destination, true);
@@ -128,7 +137,7 @@ export function mountFoundry(data) {
     }
     root.querySelector(".pathway-note").textContent =
       id === "lab"
-        ? "Lab context selected. Numerical connections and calculations are not implemented in Phase 1."
+        ? "Portfolio pathways are documented content relationships. The 2–4–4–1 numerical connections and calculations are a separate model."
         : activeIds.length
           ? "Selection highlights supplied content relationships. These are not numerical model values."
           : "Choose a project to see its documented connections.";
@@ -225,14 +234,17 @@ export function mountFoundry(data) {
   document.addEventListener("keydown", onKey);
   const onVisibility = () => {
     nav.visible = !document.hidden;
+    labController?.setVisible(!document.hidden);
     previous = performance.now();
   };
   const onBlur = () => {
     nav.visible = false;
+    labController?.setVisible(false);
     previous = performance.now();
   };
   const onFocus = () => {
     nav.visible = !document.hidden;
+    labController?.setVisible(!document.hidden);
     previous = performance.now();
   };
   document.addEventListener("visibilitychange", onVisibility);
@@ -243,6 +255,9 @@ export function mountFoundry(data) {
       setRelationships(e.placeId);
     }
     if (e.type === "station-arrived") {
+      // Skip/direct arrival can happen between render frames. Reframe from the
+      // final dock pose once; keep a visitor-owned orbit untouched.
+      if (!world?.manual) world?.focus(e.placeId, !nav.motion, nav.pose);
       renderPanel();
       updateStatus();
       events.emit("station-activated", {
@@ -281,7 +296,10 @@ export function mountFoundry(data) {
   function renderPanel() {
     preview?.dispose();
     preview = null;
+    labPanel?.dispose();
+    labPanel = null;
     const p = activePlace();
+    labController?.setActive(p.id === "lab" && nav.status !== "travelling");
     root.querySelector("#place-number").textContent = p.eyebrow;
     content.replaceChildren();
     const title = el(
@@ -329,26 +347,24 @@ export function mountFoundry(data) {
     }
     if (p.action === "openLab") {
       content.append(
-        el("p", { class: "panel-lead" }, "A place for computation."),
-        el(
-          "span",
-          { class: "pending-label" },
-          "Numerical experiment — Phase 2",
-        ),
-        el(
-          "p",
-          {},
-          "The four architectural layer frames are ready for the approved 2–4–4–1 XOR experiment. Numerical connections, outputs, training and backpropagation are not implemented in this phase.",
-        ),
-        el(
-          "p",
-          { class: "muted" },
-          "Portfolio pathways communicate navigation and documented relationships. They do not represent neural inference.",
-        ),
-        action("Return to overview", () => navigate("overview"), {
-          class: "primary",
-        }),
+        el("p", { class: "panel-lead" }, "A transparent educational XOR experiment. Portfolio pathways remain separate from this numerical model."),
       );
+      if (!labController)
+        labController = new NeuralLabController({
+          active: true,
+          motion: nav.motion,
+          onSnapshot: (snapshot) => world?.setLabSnapshot(snapshot),
+          onError: (error) => labPanel?.showError(error.message),
+        });
+      labController.setActive(true);
+      labPanel = mountNeuralLab(content, labController, {
+        onSelection: (selection) => world?.setLabSelection(selection),
+        onStageChange: (stage) => {
+          labStage = stage;
+          world?.setLabStage(stage);
+        },
+      });
+      world?.setLabSnapshot(labController.snapshot());
       return;
     }
     const record = data.records.find((r) => r.id === p.recordId);
@@ -423,10 +439,13 @@ export function mountFoundry(data) {
       world = new WorldRuntime(stage, data, {
         labels,
         onSelect: (id) => navigate(id),
+        onLabSelect: ({ unitId }) => labPanel?.selectUnit(unitId, { from3d: true }),
         onManual: () =>
           caption("Camera released · rover continues to its destination"),
       });
       world.motion = nav.motion;
+      world.setLabStage(labStage);
+      world.setLabSnapshot(labController?.snapshot());
       world.focus(nav.destination, true);
       world.setScreen(screen);
       readyAt = performance.now() - started;
@@ -494,6 +513,7 @@ export function mountFoundry(data) {
     snapshot: () => ({
       navigation: nav.snapshot(),
       relationships: [...activeIds],
+      lab: labController?.snapshot() ?? null,
       events: structuredClone(events.log),
       screen,
       reading,
@@ -509,6 +529,8 @@ export function mountFoundry(data) {
       cancelAnimationFrame(raf);
       world?.dispose();
       preview?.dispose();
+      labPanel?.dispose();
+      labController?.dispose();
       window.removeEventListener("popstate", onPop);
       window.removeEventListener("hashchange", onPop);
       window.removeEventListener("blur", onBlur);

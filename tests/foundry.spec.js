@@ -194,6 +194,9 @@ test("Foundry cancels stale journeys, skips once, restores Back and survives ori
   await page.setViewportSize({ width: 844, height: 390 });
   await page.locator("#skip-travel").click();
   await docked(page, "lab");
+  const labFrame = (await snapshot(page)).world;
+  expect(labFrame.target[2]).toBeGreaterThan(-2);
+  expect(labFrame.target[2]).toBeLessThan(-1);
   const id = (await snapshot(page)).navigation.journeyId;
   await destination(page, "lab").click();
   expect((await snapshot(page)).navigation.journeyId).toBe(id);
@@ -584,9 +587,8 @@ test("Foundry WebGL failure, reading mode and reduced motion preserve destinatio
   await expect(page.locator(".case-study")).toContainText("FORCRUX");
   await expect(page.locator("canvas")).toHaveCount(0);
   await destination(page, "lab").click();
-  await expect(
-    page.getByText("Numerical experiment — Phase 2", { exact: true }),
-  ).toBeVisible();
+  await expect(page.locator(".lab-experiment")).toBeVisible();
+  await expect(page.locator("[data-output-probability]")).not.toHaveText("—");
   expect(errors).toEqual([]);
   await page.screenshot({
     path: `${evidence}/webgl-fallback.png`,

@@ -2,15 +2,18 @@ import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { materials, makeRoom, makeStation, makeRover } from "./geometry.js";
 import { ROVER_RADIUS } from "./navigation.js";
+import { createLabNetwork } from "./lab-geometry.js";
 
 export class WorldRuntime {
-  constructor(host, data, { onSelect, onManual, labels }) {
+  constructor(host, data, { onSelect, onManual, onLabSelect, labels }) {
     this.host = host;
     this.data = data;
     this.labels = labels;
     this.onManual = onManual;
+    this.onLabSelect = onLabSelect;
     this.frameTimes = [];
     this.manual = false;
+    this.labStage = 0;
     this.motion = true;
     this.mobile = host.clientWidth < 700;
     this.screenActive = false;
@@ -100,6 +103,14 @@ export class WorldRuntime {
       this.overviewBounds.union(box);
       this.contentBounds.union(box);
     }
+    this.labNetwork = createLabNetwork(this.stations.get("lab"));
+    this.labNetwork.setMobileStage(this.mobile ? this.labStage : null);
+    this.scene.updateMatrixWorld(true);
+    this.stationBounds.get("lab").union(
+      new T.Box3().setFromObject(this.labNetwork.group),
+    );
+    this.overviewBounds.union(this.stationBounds.get("lab"));
+    this.contentBounds.union(this.stationBounds.get("lab"));
     this.rover = makeRover(this.mats);
     this.scene.add(this.rover);
     this.selection = new T.Mesh(
@@ -195,6 +206,11 @@ export class WorldRuntime {
           return;
         }
         this.down = null;
+        const unitId = this.pickLabUnit(e);
+        if (unitId !== null) {
+          this.onLabSelect?.({ unitId });
+          return;
+        }
         const id = this.pick(e);
         if (id) onSelect(id);
       },
@@ -209,8 +225,13 @@ export class WorldRuntime {
           Math.hypot(e.clientX - this.down.x, e.clientY - this.down.y) > 7
         )
           this.down.moved = true;
-        const id = this.pick(e);
-        canvas.style.cursor = id
+        const unitId = this.pickLabUnit(e);
+        if (unitId !== this.hoveredLabUnit) {
+          this.hoveredLabUnit = unitId;
+          this.labNetwork?.hover(unitId);
+        }
+        const id = unitId === null ? this.pick(e) : null;
+        canvas.style.cursor = id || unitId !== null
           ? "pointer"
           : this.gestures
             ? "grab"
@@ -219,6 +240,10 @@ export class WorldRuntime {
       },
       opts,
     );
+    canvas.addEventListener("pointerleave", () => {
+      this.hoveredLabUnit = null;
+      this.labNetwork?.hover(null);
+    }, opts);
     canvas.addEventListener(
       "keydown",
       (e) => {
@@ -293,6 +318,37 @@ export class WorldRuntime {
     }
     return hit;
   }
+  pickLabUnit(e) {
+    if (this.targetId !== "lab" || this.screenActive || !this.labNetwork?.group.visible)
+      return null;
+    const rect = this.renderer.domElement.getBoundingClientRect();
+    this.pointer.set(
+      ((e.clientX - rect.left) / rect.width) * 2 - 1,
+      (-(e.clientY - rect.top) / rect.height) * 2 + 1,
+    );
+    this.raycaster.setFromCamera(this.pointer, this.camera);
+    const hit = this.raycaster.intersectObject(this.labNetwork.hitTargets[0], false)[0];
+    if (Number.isInteger(hit?.instanceId)) return hit.instanceId;
+    // Keep canvas tapping forgiving on small screens: the effective target is
+    // 48 CSS pixels even when the rendered neuron is smaller in the perspective view.
+    let nearest = null, nearestDistance = 24;
+    const hostRect = this.renderer.domElement.getBoundingClientRect(), station = this.stations.get("lab");
+    for (const unit of this.labNetwork.units) {
+      if (!this.labNetwork.isUnitVisible(unit.id)) continue;
+      const point = new T.Vector3(unit.x, unit.y, unit.z);
+      station.localToWorld(point);
+      point.project(this.camera);
+      if (point.z < -1 || point.z > 1 || Math.abs(point.x) > 1 || Math.abs(point.y) > 1) continue;
+      const x = hostRect.left + (point.x * 0.5 + 0.5) * hostRect.width;
+      const y = hostRect.top + (-point.y * 0.5 + 0.5) * hostRect.height;
+      const distance = Math.hypot(e.clientX - x, e.clientY - y);
+      if (distance < nearestDistance) {
+        nearest = unit.id;
+        nearestDistance = distance;
+      }
+    }
+    return nearest;
+  }
   clampCamera() {
     const t = this.controls.target;
     t.x = T.MathUtils.clamp(t.x, -11, 11);
@@ -317,6 +373,8 @@ export class WorldRuntime {
   }
   setScreen(active) {
     this.screenActive = active;
+    if (this.labNetwork)
+      this.labNetwork.group.visible = this.targetId === "lab" && Boolean(this.labSnapshot) && !active;
     this.setGestures(this.gestures);
     for (const [id, station] of this.stations)
       if (station.userData.screen)
@@ -332,6 +390,7 @@ export class WorldRuntime {
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h);
     this.mobile = w < 700;
+    this.labNetwork?.setMobileStage(this.mobile && this.labStage < 3 ? this.labStage : null);
     this.renderer.shadowMap.enabled = !this.mobile;
     this.renderer.setPixelRatio(
       Math.min(devicePixelRatio, this.mobile ? 1.25 : 1.5),
@@ -340,18 +399,36 @@ export class WorldRuntime {
     else this.controls.update();
   }
   frameFor(id, roverPose) {
-    const box =
-      id === "overview"
-        ? (this.mobile ? this.contentBounds : this.overviewBounds).clone()
+    const box = id === "overview"
+      ? (this.mobile ? this.contentBounds : this.overviewBounds).clone()
+      : id === "lab" && this.labNetwork
+        ? this.mobile && this.labStage < 3
+          ? this.labStageBounds(this.labStage)
+          : new T.Box3().setFromObject(this.labNetwork.group).expandByScalar(0.62)
         : this.stationBounds.get(id).clone();
-    if (id !== "overview") {
+    if (id !== "overview" && id !== "lab") {
       const dock = this.data.docks.find((d) => d.placeId === id),
         p = this.data.waypoints.find((p) => p.id === dock.waypointId);
       box.expandByPoint(new T.Vector3(p.x, 1, p.z));
       box.expandByScalar(0.8);
     }
-    if (roverPose)
-      box.expandByPoint(new T.Vector3(roverPose.x, 1, roverPose.z));
+    const poseToFrame = roverPose ?? (
+      id === "lab" &&
+      !(this.mobile && this.labStage < 3) &&
+      this.currentNavigation?.destination === id &&
+      this.currentNavigation.status === "docked"
+        ? this.currentNavigation.pose
+        : null
+    );
+    if (poseToFrame && id === "lab" && !(this.mobile && this.labStage < 3)) {
+      const radius = ROVER_RADIUS + 0.04;
+      box.union(new T.Box3(
+        new T.Vector3(poseToFrame.x - radius, 0, poseToFrame.z - radius),
+        new T.Vector3(poseToFrame.x + radius, 0.95, poseToFrame.z + radius),
+      ));
+    } else if (poseToFrame) {
+      box.expandByPoint(new T.Vector3(poseToFrame.x, 1, poseToFrame.z));
+    }
     const center = box.getCenter(new T.Vector3()),
       size = box.getSize(new T.Vector3());
     const direction =
@@ -359,7 +436,9 @@ export class WorldRuntime {
         ? new T.Vector3(0.12, 1.8, 1.1).normalize()
         : id === "kaatchi"
           ? new T.Vector3(1.4, 1.1, 1.65).normalize()
-          : new T.Vector3(1.1, 1.15, 1.65).normalize();
+          : id === "lab"
+            ? new T.Vector3(0.18, 1.25, 1.8).normalize()
+            : new T.Vector3(1.1, 1.15, 1.65).normalize();
     const right = new T.Vector3()
         .crossVectors(new T.Vector3(0, 1, 0), direction)
         .normalize(),
@@ -384,8 +463,29 @@ export class WorldRuntime {
       position: center.clone().addScaledVector(direction, distance),
     };
   }
-  focus(id, instant = false) {
+  labStageBounds(stage) {
+    const bounds = new T.Box3();
+    const unitIds = [
+      ...this.labNetwork.layers[stage],
+      ...this.labNetwork.layers[stage + 1],
+    ];
+    const station = this.stations.get("lab");
+    for (const id of unitIds) {
+      const unit = this.labNetwork.units[id];
+      bounds.expandByPoint(station.localToWorld(new T.Vector3(unit.x, unit.y, unit.z)));
+    }
+    return bounds.expandByScalar(0.52);
+  }
+  setLabStage(stage) {
+    if (!Number.isInteger(stage) || stage < 0 || stage > 3) return;
+    this.labStage = stage;
+    this.labNetwork?.setMobileStage(this.mobile && stage < 3 ? stage : null);
+    if (this.targetId === "lab" && this.mobile) this.focus("lab", !this.motion);
+  }
+  focus(id, instant = false, roverPose) {
     this.targetId = id;
+    if (this.labNetwork)
+      this.labNetwork.group.visible = id === "lab" && Boolean(this.labSnapshot) && !this.screenActive;
     this.manual = false;
     this.controls.minDistance =
       id === "overview"
@@ -394,12 +494,21 @@ export class WorldRuntime {
     const overview = this.frameFor("overview");
     this.controls.maxDistance =
       overview.position.distanceTo(overview.center) * 1.6;
-    this.goal = this.frameFor(id);
+    this.goal = this.frameFor(id, roverPose);
     if (instant || !this.motion) {
       this.camera.position.copy(this.goal.position);
       this.controls.target.copy(this.goal.center);
       this.controls.update();
     }
+  }
+  setLabSnapshot(snapshot) {
+    this.labSnapshot = snapshot;
+    this.labNetwork?.update(snapshot, this.motion);
+    if (this.labNetwork)
+      this.labNetwork.group.visible = this.targetId === "lab" && Boolean(snapshot) && !this.screenActive;
+  }
+  setLabSelection(selection) {
+    this.labNetwork?.select(selection);
   }
   zoom(factor) {
     this.manual = true;
@@ -414,6 +523,7 @@ export class WorldRuntime {
   }
   update(dt, nav, activeIds, elapsed = dt) {
     const began = performance.now();
+    this.currentNavigation = nav;
     this.rover.position.set(nav.pose.x, 0, nav.pose.z);
     this.rover.rotation.y = nav.pose.yaw;
     this.selection.position.set(nav.pose.x, 0.028, nav.pose.z);
@@ -433,6 +543,7 @@ export class WorldRuntime {
           p.curve.getPoint(this.motion ? (performance.now() / 3000) % 1 : 0.5),
         );
     }
+    this.labNetwork?.animate(performance.now(), this.motion);
     this.renderer.render(this.scene, this.camera);
     this.projectLabels();
     this.lastRender = performance.now() - began;
@@ -461,6 +572,7 @@ export class WorldRuntime {
       v.y = box.max.y + 0.3;
       v.project(this.camera);
       if (
+        (this.targetId === "lab" && p.id === "lab") ||
         (this.targetId !== "overview" && p.id !== this.targetId) ||
         Math.abs(v.x) > 1 ||
         Math.abs(v.y) > 1 ||
@@ -510,11 +622,27 @@ export class WorldRuntime {
       pixelRatio: this.renderer.getPixelRatio(),
       camera: this.camera.position.toArray(),
       target: this.controls.target.toArray(),
+      goal: this.goal
+        ? {
+            center: this.goal.center.toArray(),
+            position: this.goal.position.toArray(),
+          }
+        : null,
       manualCamera: this.manual,
       cameraError: this.goal
         ? this.camera.position.distanceTo(this.goal.position)
         : 0,
       screenActive: this.screenActive,
+      labRevision: this.labNetwork?.revision ?? -1,
+      labVisible: Boolean(this.labNetwork?.group.visible),
+      labUnitCount: this.labNetwork?.units.length ?? 0,
+      labConnectionCount: this.labNetwork?.edges.length ?? 0,
+      labVisibleConnectionCount: this.labNetwork?.visibleEdgeCount ?? 0,
+      labStage: this.labStage,
+      labStageFocus: this.mobile && this.targetId === "lab" && this.labStage < 3,
+      labSelectedUnit: this.labNetwork?.selectedUnit ?? null,
+      labHoveredUnit: this.labNetwork?.hoveredUnit ?? null,
+      labPickPoints: this.labPickPoints(),
       drawCalls: info.render.calls,
       triangles: info.render.triangles,
       geometries: info.memory.geometries,
@@ -548,7 +676,22 @@ export class WorldRuntime {
       };
     });
   }
+  labPickPoints() {
+    if (!this.labNetwork) return [];
+    return this.labNetwork.units.map((unit) => {
+      const point = new T.Vector3(unit.x, unit.y, unit.z);
+      this.stations.get("lab").localToWorld(point);
+      point.project(this.camera);
+      return {
+        id: unit.id,
+        x: (point.x * 0.5 + 0.5) * this.host.clientWidth,
+        y: (-point.y * 0.5 + 0.5) * this.host.clientHeight,
+        depth: point.z,
+      };
+    });
+  }
   dispose() {
+    this.labNetwork?.dispose();
     this.resizeObserver.disconnect();
     this.labelObserver.disconnect();
     this.abort.abort();

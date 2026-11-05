@@ -52,7 +52,9 @@ export function createFoundryData() {
         dockId: "lab",
         route: "#/lab",
         action: "openLab",
-        bounds: [-2.4, 4.4, -5.2, -2.2],
+        // Includes the foreground sockets and signed graph while keeping the
+        // north walkway outside the workstation exclusion.
+        bounds: [-2.4, 4.4, -5.2, -1.9],
         style: "ceramic",
       },
     ],

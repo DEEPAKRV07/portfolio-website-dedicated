@@ -191,7 +191,7 @@ export function makeStation(place, mats, record) {
         a.box([0.14, 2.55, 0.1], [x, 2.02, z], "ink");
       a.box([0.18, 0.07, 2.4], [x, 0.82, 0], "copper");
     }
-    // Structural sockets only; numerical units/connections are intentionally not implemented.
+    // The reusable computational graph is mounted over these sockets at runtime.
     for (let i = 0; i < 12; i++)
       a.box(
         [0.26, 0.015, 0.1],
@@ -204,9 +204,9 @@ export function makeStation(place, mats, record) {
       new T.PlaneGeometry(2.8, 1.4),
       screenTexture(
         [
-          "NEURAL LAB / ARCHITECTURE",
-          "A place for computation",
-          "Numerical experiment · Phase 2",
+          "XOR EXPERIMENT / 2-4-4-1",
+          "37 trainable parameters",
+          "Worker computation · optional training",
         ],
         { dark: false },
       ),

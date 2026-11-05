@@ -1,6 +1,6 @@
 # Revised Phase 1 — functional spatial slice
 
-5 November 2026 · Revision 2 · **Phase 1 review complete; awaiting final owner acceptance**
+5 November 2026 · Revision 2 · **Phase 1 review complete; Phase 2 subsequently authorized**
 
 The user explicitly approved this revised Phase 1 scope and authorized its implementation. The visual direction and XOR topology remain approved. This approval does not authorize later phases or deployment. The criteria below are preserved; measured results are recorded in [the Phase 1 handoff](phase1/RESULTS.md).
 
@@ -54,4 +54,4 @@ A blocked third-party embed or absent project video does not justify a dead work
 
 If physical hardware is unavailable, report performance validation as PARTIAL and provide the measured software/browser evidence. Do not silently promote it to a hardware pass. No successful build, concept image, unit test of a mock service or review-board screenshot substitutes for this checklist.
 
-**Current decision:** review the implemented Phase 1 slice and its evidence. Phase 2 remains on hold until explicit user approval of the completed Phase 1 handoff.
+**Historical decision at Phase 1 handoff:** Phase 2 was on hold pending owner review. The owner subsequently approved Phase 2 explicitly; see [the Phase 2 handoff](PHASE_2.md). Phase 1 remains closed, and Phase 3 remains unauthorized until the owner has inspected the Phase 2 visual result and explicitly approves the next phase.

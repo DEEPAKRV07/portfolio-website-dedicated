@@ -23,7 +23,7 @@ export default defineConfig({
   ],
   build: {
     ...existing.build,
-    outDir: "dist/foundry-phase1",
+    outDir: "dist/foundry-phase2",
     rollupOptions: { input: { foundry: "foundry.html" } },
   },
 });

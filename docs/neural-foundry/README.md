@@ -1,6 +1,6 @@
-# Neural Foundry — Phase 1 handoff
+# Neural Foundry — Phase 2 local preview
 
-The user approved Revision 2 and authorized **Phase 1 only**. Independent post-implementation review is complete: **12 PASS, 3 PARTIAL, 0 FAIL**, ready for final owner acceptance. Read the [updated results and evidence](phase1/RESULTS.md), the preserved [15 acceptance criteria](PHASE_1.md), and the [implementation contract](SPECIFICATION.md). Phase 2 is not started and requires explicit approval after review.
+Phase 1 is closed with **12 PASS, 3 PARTIAL, 0 FAIL** in its [preserved handoff](phase1/RESULTS.md). The owner later authorized **Phase 2 only**. The real XOR neural experiment is implemented in the isolated development entry; unit tests (52/52), full browser regression (68/68) and both builds pass. See [Phase 2 scope and evidence](PHASE_2.md). Phase 3 and later work remain outside the authorization pending the owner's visual review.
 
 ## Run locally
 
@@ -10,13 +10,13 @@ From `D:\Portfolio-V3`, run `npm run dev -- --host 127.0.0.1 --port 5173` and op
 - [Phase 1 evidence board](http://127.0.0.1:5173/portfolio-website-dedicated/docs/neural-foundry/phase1/index.html)
 - [Existing production application](http://127.0.0.1:5173/portfolio-website-dedicated/)
 
-`npm run build` still builds the original application and legacy entry. Opt in to the separate Foundry validation build with `npx vite build --config vite.foundry.config.js`. It writes `dist/foundry-phase1`; preview it with `npx vite preview --config vite.foundry.config.js --port 4175`. It has not been deployed. Build the ordinary app before the isolated build if running both: the normal build empties `dist`.
+`npm run build` still builds the original application and legacy entry. `npm run build:foundry` builds only `foundry.html` into `dist/foundry-phase2`; `npm run preview:foundry` serves that isolated build on port 4175. Neither build changes hosting, and nothing has been deployed.
 
 ## Current slice
 
 The original procedural rover navigates safe routes through arrival, the Kaatchi workstation and a neural-lab architectural blockout. The Kaatchi PC exposes the published case study and real website with honest preview states. One data-driven system powers desktop, tablet, mobile and reading mode. A separate test fixture demonstrates a second workstation without renderer edits.
 
-The four lab frames are architectural only. XOR computations belong to Phase 2; developer scenarios and six projects to Phase 3; dedicated Experience and separate Education to Phase 4; authenticated Studio to Phase 5. The supplied project has no walkthrough, screenshots or source repository URL. No such media or backend capability is fabricated.
+The 2–4–4–1 XOR experiment is Phase 2 and is powered by a real numerical Worker. The remaining developer scenarios and all six project stations are Phase 3; dedicated Experience and separate Education are Phase 4; authenticated Studio is Phase 5. The supplied project has no walkthrough, screenshots or source repository URL. No such media or backend capability is fabricated.
 
 ## Architecture and provenance
 

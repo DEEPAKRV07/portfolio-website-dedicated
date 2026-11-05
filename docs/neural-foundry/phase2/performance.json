@@ -1,0 +1,20 @@
+{
+  "environment": "Local desktop browser, Playwright, no network/CPU throttling; not a physical-device result.",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0",
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "browserRenderer": "WebKit WebGL",
+  "sampleSeconds": 1.0719000000003724,
+  "epochsPerSecond": 3289.4859595100056,
+  "workerSnapshotsPerSecond": 8.396305625521851,
+  "phase2DrawCalls": 60,
+  "phase2Triangles": 93548,
+  "p95FrameIntervalMs": 6.200000000000273,
+  "lastRenderMs": 1.5,
+  "workerSequenceDuringSample": [
+    4,
+    13
+  ]
+}
