@@ -5,9 +5,7 @@
       "D:\\Portfolio-V3\\node_modules\\@playwright\\test\\cli.js",
       "test",
       "tests/public.spec.js",
-      "tests/studio.spec.js",
-      "--grep",
-      "Home interrupts|Home restores|a branch deep link|deep link, search|WebGL failure|Studio keyboard tabs|Studio Home layers|Studio skill domain"
+      "tests/studio.spec.js"
     ],
     "configFile": "D:\\Portfolio-V3\\playwright.config.js",
     "rootDir": "D:/Portfolio-V3/tests",
@@ -97,7 +95,12 @@
     "updateSourceMethod": "patch",
     "version": "1.64.1",
     "workers": 1,
-    "webServer": null
+    "webServer": {
+      "command": "npm run dev -- --host 127.0.0.1 --port 5173 --strictPort",
+      "url": "http://127.0.0.1:5173/portfolio-website-dedicated/",
+      "reuseExistingServer": true,
+      "timeout": 30000
+    }
   },
   "suites": [
     {
@@ -122,12 +125,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 6958,
+                  "duration": 10349,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-02T07:21:48.362Z",
+                  "startTime": "2026-11-05T06:20:53.245Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -156,12 +159,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4824,
+                  "duration": 2952,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-02T07:21:56.106Z",
+                  "startTime": "2026-11-05T06:21:04.243Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -190,12 +193,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 8254,
+                  "duration": 4862,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-02T07:22:01.041Z",
+                  "startTime": "2026-11-05T06:21:07.265Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -207,6 +210,210 @@
           "file": "public.spec.js",
           "line": 16,
           "column": 1
+        },
+        {
+          "title": "desktop: real 3D, navigation and readable content",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5215,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T06:21:12.205Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8b11f548eaaa68a87b0-80c17f5cb71236f3a608",
+          "file": "public.spec.js",
+          "line": 25,
+          "column": 2
+        },
+        {
+          "title": "laptop: real 3D, navigation and readable content",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3677,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T06:21:17.454Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8b11f548eaaa68a87b0-edb4f73f70b7abeb241c",
+          "file": "public.spec.js",
+          "line": 25,
+          "column": 2
+        },
+        {
+          "title": "tablet: real 3D, navigation and readable content",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3337,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T06:21:21.162Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8b11f548eaaa68a87b0-2c4d322798d08ecf7093",
+          "file": "public.spec.js",
+          "line": 25,
+          "column": 2
+        },
+        {
+          "title": "mobile: real 3D, navigation and readable content",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6681,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T06:21:24.519Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8b11f548eaaa68a87b0-75f9ceb14e5c487b44b9",
+          "file": "public.spec.js",
+          "line": 25,
+          "column": 2
+        },
+        {
+          "title": "small-mobile: real 3D, navigation and readable content",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3505,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T06:21:31.222Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8b11f548eaaa68a87b0-e5b5135d163ba7bdb317",
+          "file": "public.spec.js",
+          "line": 25,
+          "column": 2
+        },
+        {
+          "title": "landscape: real 3D, navigation and readable content",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3988,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T06:21:34.752Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8b11f548eaaa68a87b0-08141a71c971a2d6f04a",
+          "file": "public.spec.js",
+          "line": 25,
+          "column": 2
         },
         {
           "title": "deep link, search, keyboard, reading mode, resume and accessibility",
@@ -224,12 +431,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 15374,
+                  "duration": 8400,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-02T07:22:09.425Z",
+                  "startTime": "2026-11-05T06:21:38.770Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -258,12 +465,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2845,
+                  "duration": 2945,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-02T07:22:24.883Z",
+                  "startTime": "2026-11-05T06:21:47.205Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -275,6 +482,40 @@
           "file": "public.spec.js",
           "line": 57,
           "column": 1
+        },
+        {
+          "title": "touch phone: orbit, scene selection and navigation menu",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3346,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T06:21:50.186Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8b11f548eaaa68a87b0-e5f2ccc541ab4ac20e80",
+          "file": "public.spec.js",
+          "line": 64,
+          "column": 1
         }
       ]
     },
@@ -284,6 +525,74 @@
       "column": 0,
       "line": 0,
       "specs": [
+        {
+          "title": "complete local Studio creation, media, graph, publish, reload and rollback",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14938,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T06:21:53.606Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3324084181281abe3b7c-efb6de67d1993231aa02",
+          "file": "studio.spec.js",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "Studio mobile layout and invalid import",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1340,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T06:22:08.573Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3324084181281abe3b7c-91f6e5180bced86599d2",
+          "file": "studio.spec.js",
+          "line": 37,
+          "column": 1
+        },
         {
           "title": "Studio skill domain, scene node and documented project stay synchronized after publishing",
           "ok": true,
@@ -300,12 +609,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5184,
+                  "duration": 4346,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-02T07:22:27.792Z",
+                  "startTime": "2026-11-05T06:22:09.939Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -334,12 +643,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3124,
+                  "duration": 2799,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-02T07:22:33.016Z",
+                  "startTime": "2026-11-05T06:22:14.308Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -368,12 +677,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 7230,
+                  "duration": 6553,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-02T07:22:36.182Z",
+                  "startTime": "2026-11-05T06:22:17.142Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -391,9 +700,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-02T07:21:47.040Z",
-    "duration": 57244.844000000005,
-    "expected": 8,
+    "startTime": "2026-11-05T06:20:51.693Z",
+    "duration": 92817.376,
+    "expected": 17,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

@@ -26,6 +26,24 @@ for (const [name, width, height, mbps, latency, cpu] of [
   page.on("response", (r) =>
     responses.push({ url: r.url(), status: r.status() }),
   );
+  await page.addInitScript(() => {
+    const mark = (name) => {
+      if (!performance.getEntriesByName(`foundry:${name}`).length)
+        performance.mark(`foundry:${name}`);
+    };
+    const observe = () => {
+      if (document.querySelector("h1")) mark("content-dom");
+      if (document.querySelector("#foundry")?.dataset.render === "webgl")
+        mark("world-ready");
+    };
+    new MutationObserver(observe).observe(document, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["data-render"],
+    });
+    observe();
+  });
   await cdp.send("Network.enable");
   await cdp.send("Network.setCacheDisabled", { cacheDisabled: true });
   await cdp.send("Network.emulateNetworkConditions", {
@@ -40,14 +58,23 @@ for (const [name, width, height, mbps, latency, cpu] of [
     "http://127.0.0.1:4175/portfolio-website-dedicated/foundry.html",
     { waitUntil: "domcontentloaded" },
   );
-  await expect(page.locator("h1")).toBeVisible();
-  const contentMs = await page.evaluate(() => performance.now());
-  await expect(page.locator("#foundry")).toHaveAttribute(
-    "data-render",
-    "webgl",
+  await page.locator("h1").waitFor({ state: "visible" });
+  await page.waitForFunction(
+    () => document.querySelector("#foundry")?.dataset.render === "webgl",
   );
   await page.evaluate(() => document.fonts.ready);
-  const usableWorldMs = await page.evaluate(() => performance.now());
+  const browserTiming = await page.evaluate(() => {
+    const mark = (name) =>
+      performance.getEntriesByName(`foundry:${name}`)[0]?.startTime ?? null;
+    return {
+      domContentMs: mark("content-dom"),
+      firstContentfulPaintMs:
+        performance.getEntriesByName("first-contentful-paint")[0]?.startTime ??
+        null,
+      webglReadyMs: mark("world-ready"),
+      fontsReadyMs: performance.now(),
+    };
+  });
   const initialBytes = transfer;
   await page.locator('button[data-destination="kaatchi"]').click();
   await expect(page.locator("#foundry")).toHaveAttribute(
@@ -55,12 +82,15 @@ for (const [name, width, height, mbps, latency, cpu] of [
     "docked",
     { timeout: 25000 },
   );
-  await expect
-    .poll(async () =>
-      page.evaluate(() => __foundry.snapshot().world.cameraError),
-    )
-    .toBeLessThan(0.04);
-  const state = await page.evaluate(() => __foundry.snapshot());
+  // Do not repeatedly call the scene/geometry snapshot from an external
+  // polling loop: that perturbs the frame intervals being measured. Let the
+  // camera settle, then sample the live runtime once.
+  await page.waitForTimeout(2200);
+  let state = await page.evaluate(() => __foundry.snapshot());
+  if (state.world.cameraError >= 0.04) {
+    await page.waitForTimeout(800);
+    state = await page.evaluate(() => __foundry.snapshot());
+  }
   const paints = await page.evaluate(() =>
     performance
       .getEntriesByType("paint")
@@ -77,12 +107,12 @@ for (const [name, width, height, mbps, latency, cpu] of [
     network: { mbps, latencyMs: latency },
     cpuThrottle: cpu,
     deviceScaleFactor: width < 700 ? 2 : 1,
-    contentMs,
-    contentMeasurement:
-      "Conservative time when the browser automation observed the visible heading; paint timestamps are recorded separately.",
+    ...browserTiming,
+    measurementMethod:
+      "Browser paint timing and in-page MutationObserver marks. Frame intervals are collected by the runtime; no repeated snapshot polling runs during the measured transition.",
     paints,
-    usableWorldMs,
     initialEncodedBytes: initialBytes,
+    cameraErrorAfterSettleWorldUnits: state.world.cameraError,
     world: state.world,
     renderer: debug,
     errors,
@@ -113,10 +143,20 @@ await fs.writeFile(
 );
 console.log(
   runs.map(
-    ({ name, contentMs, usableWorldMs, initialEncodedBytes, world }) => ({
+    ({
       name,
-      contentMs,
-      usableWorldMs,
+      domContentMs,
+      firstContentfulPaintMs,
+      webglReadyMs,
+      fontsReadyMs,
+      initialEncodedBytes,
+      world,
+    }) => ({
+      name,
+      domContentMs,
+      firstContentfulPaintMs,
+      webglReadyMs,
+      fontsReadyMs,
       initialEncodedBytes,
       calls: world.drawCalls,
       triangles: world.triangles,

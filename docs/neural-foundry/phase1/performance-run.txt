@@ -1,0 +1,74 @@
+[
+  {
+    name: 'desktop',
+    domContentMs: 299.09999999962747,
+    firstContentfulPaintMs: 556,
+    webglReadyMs: 825.2999999998137,
+    fontsReadyMs: 1683.8999999994412,
+    initialEncodedBytes: 244434,
+    calls: 53,
+    triangles: 62874,
+    p95: 6.300000000000182,
+    textureMiB: 17
+  },
+  {
+    name: 'phone-emulation',
+    domContentMs: 591.7000000001863,
+    firstContentfulPaintMs: 1004,
+    webglReadyMs: 2468.899999999441,
+    fontsReadyMs: 3496.2000000001863,
+    initialEncodedBytes: 244434,
+    calls: 27,
+    triangles: 31324,
+    p95: 12.300000000000182,
+    textureMiB: 9
+  },
+  {
+    name: 'desktop-repeat-2',
+    domContentMs: 300.19999999925494,
+    firstContentfulPaintMs: 380,
+    webglReadyMs: 812.0999999996275,
+    fontsReadyMs: 995,
+    initialEncodedBytes: 244434,
+    calls: 53,
+    triangles: 62874,
+    p95: 16.600000000000364,
+    textureMiB: 17
+  },
+  {
+    name: 'phone-emulation-repeat-2',
+    domContentMs: 538.4000000003725,
+    firstContentfulPaintMs: 856,
+    webglReadyMs: 2058.7000000001863,
+    fontsReadyMs: 2438.600000000559,
+    initialEncodedBytes: 244434,
+    calls: 27,
+    triangles: 31324,
+    p95: 13.800000000000182,
+    textureMiB: 9
+  },
+  {
+    name: 'desktop-repeat-3',
+    domContentMs: 294.59999999962747,
+    firstContentfulPaintMs: 368,
+    webglReadyMs: 802.2000000001863,
+    fontsReadyMs: 983.0999999996275,
+    initialEncodedBytes: 244434,
+    calls: 53,
+    triangles: 62874,
+    p95: 6.200000000000728,
+    textureMiB: 17
+  },
+  {
+    name: 'phone-emulation-repeat-3',
+    domContentMs: 608.2000000001863,
+    firstContentfulPaintMs: 1064,
+    webglReadyMs: 2543.2000000001863,
+    fontsReadyMs: 3187.7000000001863,
+    initialEncodedBytes: 244434,
+    calls: 27,
+    triangles: 31324,
+    p95: 17.599999999999454,
+    textureMiB: 9
+  }
+]

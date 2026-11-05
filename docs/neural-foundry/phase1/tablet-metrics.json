@@ -105,7 +105,7 @@
   ],
   "screen": false,
   "reading": false,
-  "readyMs": 472.69999999995343,
+  "readyMs": 489.39999999990687,
   "preview": null,
   "world": {
     "geometryAudit": {
@@ -194,9 +194,9 @@
     "geometries": 33,
     "textures": 9,
     "textureBytes": 17825792,
-    "p95FrameMs": 12.300000000000182,
-    "frameSamples": 452,
-    "lastRenderMs": 1.4000000001396984,
+    "p95FrameMs": 12.099999999999909,
+    "frameSamples": 476,
+    "lastRenderMs": 1.6999999997206032,
     "stations": [
       {
         "id": "overview",

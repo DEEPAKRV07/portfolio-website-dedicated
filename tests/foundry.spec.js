@@ -76,13 +76,24 @@ test("Foundry background tab freezes the actual journey and resumes without a ti
   await expect
     .poll(async () => (await snapshot(page)).navigation.visible)
     .toBe(true);
-  const after = await snapshot(page);
+  const resumeStart = await page.evaluate(() => ({
+    time: performance.now(),
+    pose: window.__foundry.snapshot().navigation.pose,
+  }));
+  await page.waitForTimeout(250);
+  const resumeEnd = await page.evaluate(() => ({
+    time: performance.now(),
+    pose: window.__foundry.snapshot().navigation.pose,
+  }));
+  const resumedMs = resumeEnd.time - resumeStart.time;
+  const resumedDistance = Math.hypot(
+    resumeEnd.pose.x - resumeStart.pose.x,
+    resumeEnd.pose.z - resumeStart.pose.z,
+  );
   expect(
-    Math.hypot(
-      after.navigation.pose.x - before.navigation.pose.x,
-      after.navigation.pose.z - before.navigation.pose.z,
-    ),
-  ).toBeLessThan(0.3);
+    resumedDistance,
+    `resume moved ${resumedDistance.toFixed(3)} m in ${resumedMs.toFixed(1)} ms`,
+  ).toBeLessThanOrEqual(3.8 * (resumedMs / 1000) + 0.05);
   await page.locator("#skip-travel").click();
   await docked(page, "kaatchi");
   await fs.writeFile(
@@ -90,10 +101,12 @@ test("Foundry background tab freezes the actual journey and resumes without a ti
     JSON.stringify(
       {
         method:
-          "Real background tab; focus emulation disabled. Chromium visibility bit stays visible under automation; actual blur/focus pause verified.",
+          "Real background tab; focus emulation disabled. Pose is unchanged while unfocused. The intended foreground sample wait is 250 ms; actual elapsed time is recorded below. Displacement is bounded by the rover's 3.8 m/s speed plus 0.05 m tolerance, so the check does not depend on browser focus-event order.",
+        resumedMs,
+        resumedDistance,
         before,
         during,
-        after,
+        after: { navigation: { pose: resumeEnd.pose } },
       },
       null,
       2,
@@ -287,7 +300,7 @@ test("Foundry case study uses real record, scroll isolates camera, absent media 
   expect((await snapshot(page)).world.camera).toEqual(camera);
   expect(errors).toEqual([]);
 });
-for (const mode of ["ready", "silent", "blocked"])
+for (const mode of ["ready", "silent", "blocked", "hang"])
   test(`Foundry controlled preview ${mode} uses real iframe states, not live-site claims`, async ({
     page,
     context,
@@ -297,6 +310,21 @@ for (const mode of ["ready", "silent", "blocked"])
       page,
       `./tests/foundry-fixtures/preview.html?mode=${mode}#/projects/kaatchi`,
     );
+    if (mode === "hang")
+      await page.route(
+        (url) =>
+          url.hostname === "localhost" &&
+          url.pathname.endsWith("/foundry-fixtures/remote.html") &&
+          url.searchParams.get("mode") === "hang",
+        async (route) => {
+          await new Promise((resolve) => setTimeout(resolve, 9500));
+          await route.fulfill({
+            status: 200,
+            contentType: "text/html",
+            body: "<!doctype html><title>Delayed frame fixture</title><p>Late load</p>",
+          });
+        },
+      );
     await page
       .getByRole("button", { name: "Activate screen", exact: true })
       .click();
@@ -314,7 +342,8 @@ for (const mode of ["ready", "silent", "blocked"])
     await page
       .getByRole("button", { name: "Try website preview", exact: true })
       .click();
-    const state = mode === "silent" ? "timeout" : mode;
+    const state =
+      mode === "silent" ? "unconfirmed" : mode === "hang" ? "timeout" : mode;
     await expect(page.locator(".preview-shell")).toHaveAttribute(
       "data-preview-state",
       state,
@@ -332,12 +361,28 @@ for (const mode of ["ready", "silent", "blocked"])
       );
       await expect(page.locator(".preview-shell")).toHaveAttribute(
         "data-preview-state",
-        "timeout",
+        "unconfirmed",
+      );
+      // Once the iframe fires load, absence of a cooperative ready message is
+      // not a network timeout. It stays visibly unconfirmed after eight seconds.
+      await page.waitForTimeout(8200);
+      await expect(page.locator(".preview-shell")).toHaveAttribute(
+        "data-preview-state",
+        "unconfirmed",
       );
       await page
         .getByRole("button", { name: "Retry preview", exact: true })
         .click();
       await expect(page.locator("iframe")).toHaveCount(1);
+    }
+    if (mode === "hang") {
+      // The cross-origin fixture delays its own load past the eight-second
+      // deadline. A late load must not overwrite the timeout state.
+      await page.waitForTimeout(2200);
+      await expect(page.locator(".preview-shell")).toHaveAttribute(
+        "data-preview-state",
+        "timeout",
+      );
     }
     await context.setOffline(true);
     await expect(page.locator(".preview-shell")).toHaveAttribute(

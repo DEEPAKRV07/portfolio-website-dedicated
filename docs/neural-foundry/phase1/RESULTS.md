@@ -1,14 +1,12 @@
 # Neural Foundry — Phase 1 evidence and handoff
 
-2 November 2026. Phase 1 implementation only. The original production application, content records, build entries and hosting configuration are unchanged. No deployment was performed. Phase 2 has not started.
+5 November 2026. Post-Phase 1 independent review and acceptance closure. The original production application, content records, build entries and hosting configuration are unchanged. No deployment was performed. Phase 2 has not started.
 
-Implementation commit: **`c749e558ab8442bc1fb5d31e6f358abd01164705`** on `codex/neural-foundry-phase1`, based on the approved Revision 2 specification at `9e4c0b7611fb46ab2ce3167d02437b72bc72811f`. The handoff commit adds this report and the captured evidence on top of that implementation.
-
-Open [the working slice](http://127.0.0.1:5173/portfolio-website-dedicated/foundry.html#/overview) or [the evidence board](index.html). The runtime is genuine Three.js geometry with UI-driven navigation; these screenshots are captures of that runtime.
+Implementation commit: **`c749e558ab8442bc1fb5d31e6f358abd01164705`** on `codex/neural-foundry-phase1`, based on the approved Revision 2 specification at `9e4c0b7611fb46ab2ce3167d02437b72bc72811f`. The initial evidence handoff is `28bf0a5`; this review is committed separately after it. Open [the working slice](http://127.0.0.1:5173/portfolio-website-dedicated/foundry.html#/overview) or [the evidence board](index.html). The runtime is genuine Three.js geometry with UI-driven navigation; these screenshots are captures of that runtime.
 
 ## Results against all 15 approved checks
 
-**12 PASS, 3 PARTIAL, 0 FAIL.** The functional slice is ready for review. Optional media, cooperative live-embed confirmation and physical-phone performance remain incomplete; this is not a production-release certification.
+**12 PASS, 3 PARTIAL, 0 FAIL.** Independent revalidation confirms the Phase 1 slice is ready for final owner acceptance. The remaining PARTIALs are cross-origin preview confirmation, owner-supplied media/source links, and the untested physical-phone performance gate. This is not a production-release certification.
 
 | Check | Result | Application evidence and practical limits |
 | --- | --- | --- |
@@ -18,15 +16,15 @@ Open [the working slice](http://127.0.0.1:5173/portfolio-website-dedicated/found
 | P1-04 — Camera ownership | PASS | Browser tests exercise real canvas picking, drag/orbit, zoom, reset and keyboard camera input; [additional controls evidence](extra-controls.json) verifies right-drag pan and actual two-finger pinch. Manual input releases follow-camera control. Station frames use measured geometry; phone overview fits the interactive station cluster. Dragging does not select a station; active-screen input suspends camera controls. |
 | P1-05 — Mouse, keyboard and touch | PASS | All destinations exercised with pointer, keyboard and touch. Touch gesture events verify orbit, drag rejection and actual page scrolling after leaving camera mode. Controls have visible states and 48 px minimum targets. Travel has Skip and destination exits. Axe checks pass at the tested sizes; this does not certify every assistive technology/browser. |
 | P1-06 — Kaatchi activation | PASS | Docking opens the published record. Screen activation/exit, responsive shell, actual technology stack and independent case-study scrolling pass. [Actual remote link inspection](live-preview.json) verifies the supplied website opens and exiting removes the frame. No portfolio record was rewritten. |
-| P1-07 — Preview states | PARTIAL | **State handling and fallback PASS.** Real cross-origin fixtures exercise loading, trusted ready, unconfirmed, blocked, timeout, retry, offline and teardown, with at most one iframe. A forged readiness message is rejected. The actual Kaatchi page was inspected separately and rendered, but supplies no cooperative readiness handshake; the application accurately retains an unconfirmed/timeout state. Future third-party policy/availability cannot be guaranteed. |
+| P1-07 — Preview states | PARTIAL | **Application state handling and fallback PASS.** Real cross-origin fixtures exercise loading, trusted ready, unconfirmed, blocked, timeout, retry, offline and teardown, with at most one iframe. A forged readiness message is rejected; a delayed real iframe load times out without overwriting the timeout on late arrival. The actual Kaatchi page renders but supplies no cooperative readiness handshake, so its state remains honestly unconfirmed. Browser security deliberately hides some cross-origin failure details; the parent cannot reliably distinguish network failure from an embed policy block. See [MDN's iframe documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe). The supplied external website action and readable project fallback work. |
 | P1-08 — Media honesty | PARTIAL | **Missing-media behavior PASS.** No supplied walkthrough, project screenshot set or source-repository URL exists in the record. No fake Play/source control or successful-media claim was added. Remote-page QA screenshots in this folder are evidence, not invented project media. |
 | P1-09 — Portfolio pathways | PASS | Real journey IDs produce destination-selected → portfolio-pathways-changed → travel-started → station-arrived → station-activated. Kaatchi highlights only its published Frontend Developer engagement and JavaScript relation; Overview clears them. Walkways, semantic relations and the unimplemented numerical system are distinct. No loss, probability, training or neuron-value fiction is displayed. |
 | P1-10 — Data-only extension | PASS | [Fixture evidence](fixture-extension.json) and [screenshot](fixture-desktop.png). One data function adds a record, workstation preset, dock, split walkway and semantic edge. The shared renderer navigates, docks and opens its screen/fallback without a fixture branch. Invalid references, collisions, widths, unreachable docks and unsupported actions are rejected. The fixture is excluded from the public seed and isolated build inputs. |
 | P1-11 — Fallback and motion | PASS | System reduced motion and manual motion-off finish travel immediately. Forced WebGL failure exposes the same record/destinations in [reading mode](webgl-fallback.png). The lab is explicitly architectural Phase 1 work; the numerical experiment is labelled Phase 2. |
-| P1-12 — Responsive visuals | PASS | Latest screenshots inspected at 1440×960, 768×1024, 390×844, 320×720 and 844×390; no page overflow or clipped reading controls in those views. The 320 px overview was corrected after inspection. [Native Edge 200% zoom](browser-zoom-200.png) was verified on 30 October; the final 720×480 reflow suite was rerun on 2 November. Native zoom and viewport emulation are identified separately. |
-| P1-13 — Resources/performance | PARTIAL | Calls, triangles, transfer and estimated textures are within the recorded budgets. [Repeated visits and renderer recreation](resource-lifecycle.json) retain bounded resource counts. Desktop measurements and CPU-throttled phone-emulation measurements are preserved below. Phone performance is variable; no physical midrange Android/iPhone test was available. Do not claim the physical-phone FPS gate passed. |
-| P1-14 — Runtime quality | PASS | 44 unit tests, 20 Foundry browser tests, 8 selected existing-app/editor regressions and both builds pass. The tests exercise live controllers/iframes, not mock interactions. Required built assets return successfully. Deliberately blocked remote fixtures are isolated from application-error checks. Existing and Foundry large-chunk warnings are documented below. |
-| P1-15 — Reviewable handoff | PASS | Exact source commit, changed-file map, actual screenshots, UI-driven interaction video, machine-readable traces, measurement conditions and all partial dependencies are supplied. Work stops at Phase 1 for user review. |
+| P1-12 — Responsive visuals | PASS | Latest screenshots inspected at 1440×960, 768×1024, 390×844, 320×720 and 844×390; no page overflow or clipped reading controls in those views. The 320 px overview was corrected after inspection. [Native Edge 200% zoom](browser-zoom-200.png) was verified on 30 October; the final 720×480 reflow suite was rerun on 5 November. Native zoom and viewport emulation are identified separately. |
+| P1-13 — Resources/performance | PARTIAL | The corrected three-run CPU/network-throttled phone-emulation capture meets the 33.3 ms p95 frame reference and transfer/geometry budgets; no optimization that sacrifices quality was justified. [Renderer recreation](resource-lifecycle.json) remains bounded. A physical Android/iPhone was unavailable, so the physical-device criterion is unverified and remains PARTIAL. These emulated results are not real-device FPS. |
+| P1-14 — Runtime quality | PASS | 44 unit tests, 21 Foundry browser tests, 17 existing public-app/Studio regressions and both builds pass. The browser tests exercise the live rover, screens, iframes and controls. Required assets load; deliberately blocked remote fixtures are isolated from runtime-error checks. Existing and Foundry large-chunk warnings are documented below. |
+| P1-15 — Reviewable handoff | PASS | Implementation and review commits, changed-file summary, actual screenshots, UI-driven interaction video, machine-readable traces, measurement conditions and remaining owner inputs are supplied. Work stops at Phase 1 for final owner review. |
 
 ## Screenshots and interaction evidence
 
@@ -47,19 +45,19 @@ Windows, Ryzen 5 6600H; Edge 156.0.4314.58, headless, actual renderer **AMD Rade
 
 | Measurement | Desktop: 1440×960, DPR 1, 10 Mbps / 100 ms | Phone emulation: 390×844, device DPR 2 capped at 1.25, 4 Mbps / 150 ms, 4× CPU throttle |
 | --- | --- | --- |
-| Observed usable content | 0.389–0.440 s | 2.823–3.668 s |
-| World and fonts available | 1.020–1.747 s | 2.883–3.745 s |
-| Initial encoded transfer | 244,413 bytes (0.244 MB) | 244,413 bytes (0.244 MB) |
+| DOM content mark / first contentful paint | 0.295–0.300 / 0.368–0.556 s | 0.538–0.608 / 0.856–1.064 s |
+| WebGL world ready / fonts ready | 0.802–0.825 / 0.983–1.684 s | 2.059–2.543 / 2.439–3.496 s |
+| Initial encoded transfer | 244,434 bytes (0.244 MB) | 244,434 bytes (0.244 MB) |
 | Visible draw calls | 53 | 27 |
 | Triangles submitted | 62,874 including shadow pass | 31,324 |
 | Estimated textures including desktop shadow allocation | 17 MiB | 9 MiB |
-| p95 observed frame interval across each travel sample | 13.0 / 6.3 / 16.2 ms | 54.6 / 37.0 / 36.5 ms |
-| Frame samples retained per run | 600 | 356 / 394 / 384 |
+| p95 observed frame interval across three travel samples | 6.2–16.6 ms | 12.3–17.6 ms |
+| Frame samples retained per run | 600 each | 356–394 each |
 | Application exceptions / failed required asset responses | 0 | 0 |
 
-Resource budgets and the desktop frame target pass. **The final phone-emulated frame samples exceed 33.3 ms, and one content observation exceeds 3.5 s.** Earlier runs were faster, so further profiling under controlled load is required; the favorable runs are not a substitute for these results. P1-13 remains PARTIAL, and the physical-phone gate is also untested. These figures must not be advertised as actual Android FPS or production performance acceptance.
+The corrected runs meet the 33.3 ms frame reference in both profiles, and first contentful paint is below 1.1 seconds in the phone-emulated profile. The earlier phone p95 of 36.5–54.6 ms and 2.823–3.668-second heading observation were produced by the prior harness repeatedly polling an expensive scene snapshot while measuring the same main thread; the heading value also included Playwright scheduling rather than actual paint. The pre-correction values remain in [the preserved record](performance-pre-review-method-fix.json), not silently discarded. The revised harness records browser paint timing and in-page marks, waits for travel to dock, lets the camera settle, and samples the runtime once. No implementation performance change was needed based on this corrected capture. The physical-phone gate remains untested, so P1-13 stays PARTIAL. Emulation values must not be advertised as Android FPS or production-device certification.
 
-The raw [final measurements](performance.json) include viewport, device scale, network/CPU throttling, browser version, paint timings, actual renderer string, frame samples, resource counts and HTTP response status. These are local laboratory runs, not a physical-phone or cross-browser certification. Conservative heading-observation time includes automation scheduling; browser paint timestamps are also preserved instead of substituting a more favorable metric.
+The raw [final measurements](performance.json) include viewport, device scale, network/CPU throttling, browser version, paint timings, actual renderer string, frame samples, resource counts and HTTP response status. These are local laboratory runs, not a physical-phone or cross-browser certification.
 
 Earlier measurements are retained: [before font optimization](performance-before-font-optimization.json), [first final-build run](performance-first-final-run.json), and [before adaptive resolution](performance-before-adaptive.json). One cold phone-emulation run observed content at 4.15 s, beyond the 3.5 s target. Repeated phone frame times also varied beyond the 33.3 ms reference threshold. No outlier was silently removed to claim a clean performance pass.
 
@@ -68,6 +66,14 @@ The fonts now total 68 KB, down from 279 KB, using unmodified official Latin WOF
 `npm run build` reports the existing shared GLTF/Three chunk above Vite's 500 KB warning threshold. The opt-in Foundry build also reports its approximately 579 KB raw / 147 KB gzip Three.js world chunk. The initial observed transfer remains below the 1.5 MB budget; warnings were not suppressed.
 
 ## Changed-file map and reproduction
+
+### Post-Phase 1 review changes
+
+- `src/foundry/preview.js`: classify only verifiable iframe states. A loaded cross-origin page without the trusted readiness protocol remains unconfirmed; no unreliable iframe error handler claims to detect a remote network or policy failure. Timed-out loads remain timed out if the frame arrives late.
+- `tests/foundry.spec.js`: exercise a delayed cross-origin fixture, and verify the real background-tab pause/resume by measuring foreground movement against elapsed time rather than a fragile browser-focus-event ordering assumption.
+- `tests/foundry-measure.mjs`: remove repeated geometry snapshots during frame sampling; record browser paint, DOM, WebGL and font-ready timings; sample camera once after settle; label camera error in world units.
+- `tests/foundry-live-preview.mjs`, `tests/foundry-tour.mjs`: inspect the supplied live Kaatchi destination and record the actual iframe state with the honest fallback.
+- `docs/neural-foundry/phase1/RESULTS.md`, `index.html`, `browser-tests.*`, `regression-tests.*`, `performance*`, `live-preview.json`, `tab-background.json`, `extra-controls.json`, other viewport/resource/journey evidence, and `docs/screenshots/*`: refreshed review results, measures, traces, board and runtime captures.
 
 - `foundry.html`, `vite.foundry.config.js`: separate development entry and validation build, including font-license output.
 - `src/foundry/data.js`, `navigation.js`: published-content adapter, independent data contracts, validation, route planning, rover movement and typed events.
@@ -101,12 +107,13 @@ node tests/foundry-measure.mjs
 
 Run browser suites and measurements sequentially. Concurrent Playwright runners share the repository's test-output directory and invalidate orderly evidence collection. Logs and structured reports in this folder record the actual executed subset and results.
 
-Evidence logs: [unit tests](unit-tests.txt), [Foundry browser tests](browser-tests.txt), [old-app/editor regressions](regression-tests.txt), [production build](production-build.txt), [isolated build](isolated-build.txt). The eight regression checks cover Home cancellation, delayed deep links, search/keyboard/reading/resume, WebGL fallback/legacy routes, Studio skill relationships, keyboard accessibility, and saved graph-layer persistence/export. They use isolated browser test storage; they are not proof of a configured secure backend.
+Evidence logs: [unit tests](unit-tests.txt), [Foundry browser tests](browser-tests.txt), [old-app/editor regressions](regression-tests.txt), [production build](production-build.txt), [isolated build](isolated-build.txt). The 17-case regression suite covers Home cancellation, delayed deep links, desktop/laptop/tablet/mobile layouts, search/keyboard/reading/resume, WebGL fallback/legacy routes, touch navigation, Studio graph editing, project-skill relationships, keyboard accessibility, and saved graph-layer persistence. It uses isolated browser test storage; it is not proof of a configured secure backend.
 
-## Dependencies and the next approval boundary
+## Remaining owner inputs and approval boundary
 
-- Physical-phone testing and further performance tuning remain necessary before a production performance claim. Safari/Firefox and physical touch hardware are not certified by these Edge runs.
-- Kaatchi's embed policy/availability is externally controlled. A cooperative handshake would be needed for a trusted automatic ready state. Actual walkthrough/screenshots/source links must be supplied before those optional capabilities can be completed.
+- A real midrange Android and/or iPhone test is still needed to close P1-13; Safari/Firefox and physical touch hardware are not certified by these Edge runs.
+- Kaatchi's embed policy/availability is externally controlled. A cooperative readiness message from the website would be required for a trusted automatic ready state; the original website action and project-reading fallback already work.
+- The owner can provide (1) genuine Kaatchi project screenshots with captions/alt text, (2) an actual walkthrough/demo video or hosted media URL, and (3) the public source repository URL if it may be shared. These are absent from the published record, and no substitutes were invented. The unrelated verification screenshot is not presented as Kaatchi media.
 - The current scene is the approved Phase 1 spatial slice. Numerical computation, developer actors, the other five complete workstations, dedicated Experience and separate Education views, and the secure Studio are not implemented in it. The existing portfolio still retains its full content.
 - The [concept image reattached on 2 November](../reference-context-2026-11-02.png) is retained as visual context. Phase 1's surrounding architecture is a blockout; it does not claim the final material, lighting, landscaping or image fidelity of that concept. Those visual details remain part of later world completion/polish.
 - Phase 5 shared editing requires a real backend and verified authentication/authorization. The user previously chose to document setup rather than provide a Supabase project. No mock CMS is advertised as secure.

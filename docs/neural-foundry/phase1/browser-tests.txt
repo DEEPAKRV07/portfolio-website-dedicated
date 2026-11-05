@@ -1,27 +1,29 @@
 
-Running 20 tests using 1 worker
+Running 21 tests using 1 worker
 
-(node:31796) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+
+(node:28472) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-  ok  1 tests\foundry.spec.js:40:1 › Foundry rendered bounds fit route exclusions and the full rotating rover envelope (2.6s)
-  ok  2 tests\foundry.spec.js:54:1 › Foundry background tab freezes the actual journey and resumes without a time jump (5.7s)
-  ok  3 tests\foundry.spec.js:104:1 › Foundry canvas picking, keyboard destinations, motion toggle and view keys work (4.8s)
-  ok  4 tests\foundry.spec.js:138:1 › Foundry actual rover travels three routes, docks and activates once per journey (21.2s)
-  ok  5 tests\foundry.spec.js:172:1 › Foundry cancels stale journeys, skips once, restores Back and survives orientation change (9.6s)
-  ok  6 tests\foundry.spec.js:206:1 › Foundry manual orbit releases camera, dragging does not select, zoom/reset and screen input work (3.6s)
-  ok  7 tests\foundry.spec.js:252:1 › Foundry case study uses real record, scroll isolates camera, absent media stays honest (2.9s)
-  ok  8 tests\foundry.spec.js:291:3 › Foundry controlled preview ready uses real iframe states, not live-site claims (4.0s)
-  ok  9 tests\foundry.spec.js:291:3 › Foundry controlled preview silent uses real iframe states, not live-site claims (11.1s)
-  ok 10 tests\foundry.spec.js:291:3 › Foundry controlled preview blocked uses real iframe states, not live-site claims (2.5s)
-  ok 11 tests\foundry.spec.js:361:1 › Foundry public seed excludes fixture; data-only fixture reaches its dock and semantic relationship (4.1s)
-  ok 12 tests\foundry.spec.js:406:3 › Foundry desktop: actual world, content, readable labels and accessibility (7.0s)
-  ok 13 tests\foundry.spec.js:406:3 › Foundry tablet: actual world, content, readable labels and accessibility (5.5s)
-  ok 14 tests\foundry.spec.js:406:3 › Foundry mobile: actual world, content, readable labels and accessibility (5.5s)
-  ok 15 tests\foundry.spec.js:406:3 › Foundry small-mobile: actual world, content, readable labels and accessibility (5.7s)
-  ok 16 tests\foundry.spec.js:406:3 › Foundry landscape: actual world, content, readable labels and accessibility (6.1s)
-  ok 17 tests\foundry.spec.js:406:3 › Foundry zoom-equivalent: actual world, content, readable labels and accessibility (5.4s)
-  ok 18 tests\foundry.spec.js:446:1 › Foundry mobile touch: tap, intentional orbit, drag rejection and normal page scroll (9.5s)
-  ok 19 tests\foundry.spec.js:523:1 › Foundry WebGL failure, reading mode and reduced motion preserve destinations (2.2s)
-  ok 20 tests\foundry.spec.js:551:1 › Foundry repeated visits release previews and reading mode recreates a bounded renderer (5.3s)
-
-  20 passed (2.1m)
+[1/21] tests\foundry.spec.js:40:1 › Foundry rendered bounds fit route exclusions and the full rotating rover envelope
+[2/21] tests\foundry.spec.js:54:1 › Foundry background tab freezes the actual journey and resumes without a time jump
+[3/21] tests\foundry.spec.js:117:1 › Foundry canvas picking, keyboard destinations, motion toggle and view keys work
+[4/21] tests\foundry.spec.js:151:1 › Foundry actual rover travels three routes, docks and activates once per journey
+[5/21] tests\foundry.spec.js:185:1 › Foundry cancels stale journeys, skips once, restores Back and survives orientation change
+[6/21] tests\foundry.spec.js:219:1 › Foundry manual orbit releases camera, dragging does not select, zoom/reset and screen input work
+[7/21] tests\foundry.spec.js:265:1 › Foundry case study uses real record, scroll isolates camera, absent media stays honest
+[8/21] tests\foundry.spec.js:304:3 › Foundry controlled preview ready uses real iframe states, not live-site claims
+[9/21] tests\foundry.spec.js:304:3 › Foundry controlled preview silent uses real iframe states, not live-site claims
+[10/21] tests\foundry.spec.js:304:3 › Foundry controlled preview blocked uses real iframe states, not live-site claims
+[11/21] tests\foundry.spec.js:304:3 › Foundry controlled preview hang uses real iframe states, not live-site claims
+[12/21] tests\foundry.spec.js:406:1 › Foundry public seed excludes fixture; data-only fixture reaches its dock and semantic relationship
+[13/21] tests\foundry.spec.js:451:3 › Foundry desktop: actual world, content, readable labels and accessibility
+[14/21] tests\foundry.spec.js:451:3 › Foundry tablet: actual world, content, readable labels and accessibility
+[15/21] tests\foundry.spec.js:451:3 › Foundry mobile: actual world, content, readable labels and accessibility
+[16/21] tests\foundry.spec.js:451:3 › Foundry small-mobile: actual world, content, readable labels and accessibility
+[17/21] tests\foundry.spec.js:451:3 › Foundry landscape: actual world, content, readable labels and accessibility
+[18/21] tests\foundry.spec.js:451:3 › Foundry zoom-equivalent: actual world, content, readable labels and accessibility
+[19/21] tests\foundry.spec.js:491:1 › Foundry mobile touch: tap, intentional orbit, drag rejection and normal page scroll
+[20/21] tests\foundry.spec.js:568:1 › Foundry WebGL failure, reading mode and reduced motion preserve destinations
+[21/21] tests\foundry.spec.js:596:1 › Foundry repeated visits release previews and reading mode recreates a bounded renderer
+  21 passed (2.2m)

@@ -33,7 +33,7 @@ dist/assets/legacy-BVvDQcB3.js              60.73 kB │ gzip:  18.93 kB
 dist/assets/pdf-BHx8b9rl.js                430.17 kB │ gzip: 129.28 kB
 dist/assets/GLTFLoader-D8afAlpa.js         791.82 kB │ gzip: 202.28 kB
 
-✓ built in 804ms
+✓ built in 834ms
 [plugin builtin:vite-reporter] 
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application

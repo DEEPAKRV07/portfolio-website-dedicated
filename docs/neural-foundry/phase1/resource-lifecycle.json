@@ -86,9 +86,9 @@
     "geometries": 29,
     "textures": 9,
     "textureBytes": 17825792,
-    "p95FrameMs": 12.099999999999909,
-    "frameSamples": 60,
-    "lastRenderMs": 1.4000000001396984,
+    "p95FrameMs": 151,
+    "frameSamples": 23,
+    "lastRenderMs": 1.6999999997206032,
     "stations": [
       {
         "id": "overview",
@@ -236,9 +236,9 @@
     "geometries": 29,
     "textures": 9,
     "textureBytes": 17825792,
-    "p95FrameMs": 406.60000000000036,
-    "frameSamples": 18,
-    "lastRenderMs": 2.800000000046566,
+    "p95FrameMs": 274.5999999999999,
+    "frameSamples": 8,
+    "lastRenderMs": 1.5,
     "stations": [
       {
         "id": "overview",

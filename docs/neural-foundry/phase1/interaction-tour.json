@@ -1,10 +1,10 @@
 {
-  "recordedAt": "2026-11-02T07:29:50.201Z",
+  "recordedAt": "2026-11-05T06:28:54.094Z",
   "method": "Playwright mouse clicks and real renderer; no controller state injection.",
   "steps": [
     {
       "label": "Arrival overview",
-      "recordedAt": "2026-11-02T07:29:28.811Z",
+      "recordedAt": "2026-11-05T06:28:31.959Z",
       "state": {
         "navigation": {
           "journeyId": 0,
@@ -32,7 +32,7 @@
         ],
         "screen": false,
         "reading": false,
-        "readyMs": 704.8000000000466,
+        "readyMs": 457.5,
         "preview": null,
         "world": {
           "geometryAudit": {
@@ -121,9 +121,9 @@
           "geometries": 29,
           "textures": 9,
           "textureBytes": 17825792,
-          "p95FrameMs": 31.299999999999955,
-          "frameSamples": 45,
-          "lastRenderMs": 2.199999999953434,
+          "p95FrameMs": 709.6999999999999,
+          "frameSamples": 4,
+          "lastRenderMs": 3,
           "stations": [
             {
               "id": "overview",
@@ -188,7 +188,7 @@
     },
     {
       "label": "Real travel and Kaatchi dock",
-      "recordedAt": "2026-11-02T07:29:35.366Z",
+      "recordedAt": "2026-11-05T06:28:38.418Z",
       "state": {
         "navigation": {
           "journeyId": 1,
@@ -271,7 +271,7 @@
         ],
         "screen": false,
         "reading": false,
-        "readyMs": 704.8000000000466,
+        "readyMs": 457.5,
         "preview": null,
         "world": {
           "geometryAudit": {
@@ -343,26 +343,26 @@
           },
           "pixelRatio": 1,
           "camera": [
-            2.8208686861068246,
-            8.67443251295715,
-            10.205422744817316
+            2.820879279925241,
+            8.674440835303113,
+            10.205445760878503
           ],
           "target": [
-            -6.262499989677324,
-            1.5374999819365742,
-            -0.4999760517011179
+            -6.262499987906502,
+            1.537499981938449,
+            -0.49996551915057175
           ],
           "manualCamera": false,
-          "cameraError": 0.00006063876566223699,
+          "cameraError": 0.0000873076520935131,
           "screenActive": false,
           "drawCalls": 53,
           "triangles": 62874,
           "geometries": 33,
           "textures": 9,
           "textureBytes": 17825792,
-          "p95FrameMs": 18.199999999999818,
-          "frameSamples": 600,
-          "lastRenderMs": 5.699999999953434,
+          "p95FrameMs": 18.300000000000182,
+          "frameSamples": 575,
+          "lastRenderMs": 1.6000000000931323,
           "stations": [
             {
               "id": "overview",
@@ -407,18 +407,18 @@
           "pickPoints": [
             {
               "id": "overview",
-              "x": 441.9609868663943,
-              "y": 940.1316446833466
+              "x": 441.9619988405987,
+              "y": 940.1288634851585
             },
             {
               "id": "kaatchi",
-              "x": 453.9735748127043,
-              "y": 316.3159561352964
+              "x": 453.9739845553436,
+              "y": 316.3157371762514
             },
             {
               "id": "lab",
-              "x": 956.3530953746679,
-              "y": 399.76415678483175
+              "x": 956.3526677947793,
+              "y": 399.7637463942148
             }
           ],
           "renderer": "WebKit WebGL"
@@ -426,8 +426,8 @@
       }
     },
     {
-      "label": "Screen activation and honest absent-preview fallback",
-      "recordedAt": "2026-11-02T07:29:35.908Z",
+      "label": "Real Kaatchi frame loaded without trusted readiness; fallback remains available",
+      "recordedAt": "2026-11-05T06:28:41.112Z",
       "state": {
         "navigation": {
           "journeyId": 1,
@@ -510,11 +510,11 @@
         ],
         "screen": true,
         "reading": false,
-        "readyMs": 704.8000000000466,
+        "readyMs": 457.5,
         "preview": {
-          "state": "idle",
+          "state": "unconfirmed",
           "mode": "mobile",
-          "attempt": 0
+          "attempt": 2
         },
         "world": {
           "geometryAudit": {
@@ -603,9 +603,9 @@
           "geometries": 33,
           "textures": 9,
           "textureBytes": 17825792,
-          "p95FrameMs": 18.199999999999818,
+          "p95FrameMs": 18.100000000000364,
           "frameSamples": 600,
-          "lastRenderMs": 2.8999999999068677,
+          "lastRenderMs": 2.2999999998137355,
           "stations": [
             {
               "id": "overview",
@@ -670,7 +670,7 @@
     },
     {
       "label": "Lab journey in progress",
-      "recordedAt": "2026-11-02T07:29:38.206Z",
+      "recordedAt": "2026-11-05T06:28:43.319Z",
       "state": {
         "navigation": {
           "journeyId": 2,
@@ -679,7 +679,7 @@
           "visible": true,
           "pose": {
             "x": -4.5,
-            "z": 0.40364099380172674,
+            "z": 0.15188475000000165,
             "yaw": 0
           },
           "route": [
@@ -765,7 +765,7 @@
         ],
         "screen": false,
         "reading": false,
-        "readyMs": 704.8000000000466,
+        "readyMs": 457.5,
         "preview": null,
         "world": {
           "geometryAudit": {
@@ -837,26 +837,26 @@
           },
           "pixelRatio": 1,
           "camera": [
-            10.64696588432362,
-            12.59600478490982,
-            13.673145239889326
+            10.583671295968326,
+            12.564288498986958,
+            13.6450992421067
           ],
           "target": [
-            0.14698977961863569,
-            1.6649544891207253,
-            -2.019649572745074
+            0.09515234930768886,
+            1.663923687236721,
+            -2.0073592451829656
           ],
           "manualCamera": false,
-          "cameraError": 0.1880471321708246,
+          "cameraError": 0.26419636525580037,
           "screenActive": false,
           "drawCalls": 54,
           "triangles": 63274,
           "geometries": 33,
           "textures": 9,
           "textureBytes": 17825792,
-          "p95FrameMs": 18.199999999999818,
+          "p95FrameMs": 12.399999999999636,
           "frameSamples": 600,
-          "lastRenderMs": 2.5999999998603016,
+          "lastRenderMs": 2.6000000000931323,
           "stations": [
             {
               "id": "overview",
@@ -901,18 +901,18 @@
           "pickPoints": [
             {
               "id": "overview",
-              "x": 189.61483118243646,
-              "y": 556.4650391522325
+              "x": 190.83747689367266,
+              "y": 557.8184079215716
             },
             {
               "id": "kaatchi",
-              "x": 248.59965102435817,
-              "y": 273.2881709411936
+              "x": 249.79954643349245,
+              "y": 273.4717485377045
             },
             {
               "id": "lab",
-              "x": 552.1133284260985,
-              "y": 307.44241132248794
+              "x": 554.1873453096384,
+              "y": 307.826041343984
             }
           ],
           "renderer": "WebKit WebGL"
@@ -921,7 +921,7 @@
     },
     {
       "label": "Overview interrupts current journey",
-      "recordedAt": "2026-11-02T07:29:38.830Z",
+      "recordedAt": "2026-11-05T06:28:43.553Z",
       "state": {
         "navigation": {
           "journeyId": 3,
@@ -930,10 +930,14 @@
           "visible": true,
           "pose": {
             "x": -4.5,
-            "z": 1.0442037500000005,
+            "z": 0.5383359892317957,
             "yaw": 0
           },
           "route": [
+            {
+              "x": -4.5,
+              "z": 0.5078737892317956
+            },
             {
               "x": -4.5,
               "z": 1
@@ -1035,7 +1039,7 @@
         ],
         "screen": false,
         "reading": false,
-        "readyMs": 704.8000000000466,
+        "readyMs": 457.5,
         "preview": null,
         "world": {
           "geometryAudit": {
@@ -1107,26 +1111,26 @@
           },
           "pixelRatio": 1,
           "camera": [
-            14.7758807086325,
-            17.102866931501506,
-            20.77008193165384
+            13.868661027194515,
+            16.135363711155474,
+            19.259894752517717
           ],
           "target": [
-            0.14524720352311662,
-            1.8115893455877428,
-            -1.1704422413432258
+            0.11404374565876708,
+            1.780111428752719,
+            -1.3416197612724245
           ],
           "manualCamera": false,
-          "cameraError": 12.358446811524558,
+          "cameraError": 14.367971422270891,
           "screenActive": false,
           "drawCalls": 54,
           "triangles": 63274,
           "geometries": 33,
           "textures": 9,
           "textureBytes": 17825792,
-          "p95FrameMs": 18.199999999999818,
+          "p95FrameMs": 18,
           "frameSamples": 600,
-          "lastRenderMs": 4.300000000046566,
+          "lastRenderMs": 2.7999999998137355,
           "stations": [
             {
               "id": "overview",
@@ -1171,18 +1175,18 @@
           "pickPoints": [
             {
               "id": "overview",
-              "x": 319.9230361667743,
-              "y": 450.99563351617235
+              "x": 302.11738395977864,
+              "y": 466.4704277631327
             },
             {
               "id": "kaatchi",
-              "x": 326.9703895472771,
-              "y": 274.00142242305606
+              "x": 314.90226513474187,
+              "y": 273.98822930036494
             },
             {
               "id": "lab",
-              "x": 546.9926804525999,
-              "y": 298.18976897630284
+              "x": 548.7622028279933,
+              "y": 299.82935369458323
             }
           ],
           "renderer": "WebKit WebGL"
@@ -1191,7 +1195,7 @@
     },
     {
       "label": "Skip docks at arrival",
-      "recordedAt": "2026-11-02T07:29:41.247Z",
+      "recordedAt": "2026-11-05T06:28:45.681Z",
       "state": {
         "navigation": {
           "journeyId": 3,
@@ -1204,6 +1208,10 @@
             "yaw": 3.141592653589793
           },
           "route": [
+            {
+              "x": -4.5,
+              "z": 0.5078737892317956
+            },
             {
               "x": -4.5,
               "z": 1
@@ -1318,7 +1326,7 @@
         ],
         "screen": false,
         "reading": false,
-        "readyMs": 704.8000000000466,
+        "readyMs": 457.5,
         "preview": null,
         "world": {
           "geometryAudit": {
@@ -1390,26 +1398,26 @@
           },
           "pixelRatio": 1,
           "camera": [
-            20.12709139450068,
-            23.046937895761882,
-            30.19055266361462
+            20.12610804730445,
+            23.045854007532657,
+            30.188839700343355
           ],
           "target": [
-            0.000008798598273337814,
-            2.004988174748256,
-            -0.00007090154463514432
+            0.00002382504617475774,
+            2.004952909145022,
+            -0.0002802797520955132
           ],
           "manualCamera": false,
-          "cameraError": 0.000748634095122776,
+          "cameraError": 0.0030016339835022255,
           "screenActive": false,
           "drawCalls": 54,
           "triangles": 63274,
           "geometries": 33,
           "textures": 9,
           "textureBytes": 17825792,
-          "p95FrameMs": 18.19999999999891,
+          "p95FrameMs": 18.299999999999272,
           "frameSamples": 600,
-          "lastRenderMs": 3.8999999999068677,
+          "lastRenderMs": 1.6000000000931323,
           "stations": [
             {
               "id": "overview",
@@ -1454,18 +1462,18 @@
           "pickPoints": [
             {
               "id": "overview",
-              "x": 394.5700957087852,
-              "y": 393.22386449684717
+              "x": 394.5612639985381,
+              "y": 393.23093150056116
             },
             {
               "id": "kaatchi",
-              "x": 384.885750008964,
-              "y": 274.7728333910937
+              "x": 384.8782227074576,
+              "y": 274.77275723617873
             },
             {
               "id": "lab",
-              "x": 546.377997769888,
-              "y": 292.3128911166765
+              "x": 546.3783098506278,
+              "y": 292.31370020726126
             }
           ],
           "renderer": "WebKit WebGL"
@@ -1474,7 +1482,7 @@
     },
     {
       "label": "Back restores previous destination",
-      "recordedAt": "2026-11-02T07:29:43.178Z",
+      "recordedAt": "2026-11-05T06:28:48.234Z",
       "state": {
         "navigation": {
           "journeyId": 4,
@@ -1637,7 +1645,7 @@
         ],
         "screen": false,
         "reading": false,
-        "readyMs": 704.8000000000466,
+        "readyMs": 457.5,
         "preview": null,
         "world": {
           "geometryAudit": {
@@ -1709,26 +1717,26 @@
           },
           "pixelRatio": 1,
           "camera": [
-            12.854672334208567,
-            14.063241232534391,
-            17.584737611852823
+            12.843676905319835,
+            14.049658513589756,
+            17.565678421537793
           ],
           "target": [
-            0.9983946318175797,
-            1.6680418165026523,
-            -0.19967894160461372
+            0.9999040812451153,
+            1.6675323795164056,
+            -0.19998081434336082
           ],
           "manualCamera": false,
-          "cameraError": 0.027501204134380758,
+          "cameraError": 0.0016430826666432503,
           "screenActive": false,
           "drawCalls": 54,
           "triangles": 63274,
           "geometries": 33,
           "textures": 9,
           "textureBytes": 17825792,
-          "p95FrameMs": 18.299999999999272,
+          "p95FrameMs": 18.399999999997817,
           "frameSamples": 600,
-          "lastRenderMs": 3,
+          "lastRenderMs": 1.8000000002793968,
           "stations": [
             {
               "id": "overview",
@@ -1773,18 +1781,18 @@
           "pickPoints": [
             {
               "id": "overview",
-              "x": 272.2287718002287,
-              "y": 454.6049717377625
+              "x": 271.8861218618211,
+              "y": 454.77688805381325
             },
             {
               "id": "kaatchi",
-              "x": 295.37848664755626,
-              "y": 247.82660118669244
+              "x": 295.1641109102612,
+              "y": 247.7620646841322
             },
             {
               "id": "lab",
-              "x": 551.2467567570067,
-              "y": 274.5940536472317
+              "x": 551.2586731512844,
+              "y": 274.5506871851689
             }
           ],
           "renderer": "WebKit WebGL"

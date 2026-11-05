@@ -43,7 +43,15 @@ await page
   .getByRole("button", { name: "Activate screen", exact: true })
   .click();
 await page.getByRole("button", { name: "Mobile", exact: true }).click();
-await note("Screen activation and honest absent-preview fallback");
+await page
+  .getByRole("button", { name: "Try website preview", exact: true })
+  .click();
+await expect(page.locator(".preview-shell")).toHaveAttribute(
+  "data-preview-state",
+  "unconfirmed",
+  { timeout: 15000 },
+);
+await note("Real Kaatchi frame loaded without trusted readiness; fallback remains available");
 await page.waitForTimeout(900);
 await page.getByRole("button", { name: "Exit screen", exact: true }).click();
 await choose("lab");

@@ -1,5 +1,5 @@
 {
-  "recordedAt": "2026-11-02T07:27:48.354Z",
+  "recordedAt": "2026-11-05T06:56:59.286Z",
   "rightDragPan": {
     "before": [
       0,
@@ -13,7 +13,7 @@
     ]
   },
   "video": {
-    "duration": 23.52,
+    "duration": 23.04,
     "played": true
   },
   "evidenceBoard": {
@@ -123,9 +123,9 @@
       "geometries": 29,
       "textures": 7,
       "textureBytes": 9437184,
-      "p95FrameMs": 60.59999999999991,
+      "p95FrameMs": 54.59999999999991,
       "frameSamples": 123,
-      "lastRenderMs": 30.5999999998603,
+      "lastRenderMs": 25.59999999962747,
       "stations": [
         {
           "id": "overview",

@@ -68,7 +68,7 @@ await fs.writeFile(
       framesAfterExit,
       failedRequests: failed,
       verification:
-        "Actual remote page checked separately from controlled fixtures. No cooperative ready protocol is supplied; application correctly keeps an unconfirmed/timeout state. No source URL or media was fabricated.",
+        "Actual remote page checked separately from controlled fixtures. Its iframe load event fires, but it sends no cooperative readiness protocol; the application correctly remains unconfirmed instead of reporting a timeout. Browsers may not expose the cause of a stalled or blocked cross-origin frame. No source URL or media was fabricated.",
     },
     null,
     2,

@@ -119,12 +119,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2585,
+                  "duration": 3405,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-02T07:25:16.098Z",
+                  "startTime": "2026-11-05T06:17:36.173Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -153,12 +153,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5737,
+                  "duration": 6140,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-02T07:25:19.184Z",
+                  "startTime": "2026-11-05T06:17:40.142Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -187,12 +187,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4826,
+                  "duration": 6682,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-02T07:25:24.978Z",
+                  "startTime": "2026-11-05T06:17:46.324Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -221,12 +221,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 21205,
+                  "duration": 21290,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-02T07:25:29.838Z",
+                  "startTime": "2026-11-05T06:17:53.038Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -255,12 +255,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 9630,
+                  "duration": 10716,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-02T07:25:51.083Z",
+                  "startTime": "2026-11-05T06:18:14.404Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -289,12 +289,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3606,
+                  "duration": 4347,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-02T07:26:00.755Z",
+                  "startTime": "2026-11-05T06:18:25.165Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -323,12 +323,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2939,
+                  "duration": 3911,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-02T07:26:04.395Z",
+                  "startTime": "2026-11-05T06:18:29.549Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -357,12 +357,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4004,
+                  "duration": 4271,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-02T07:26:07.374Z",
+                  "startTime": "2026-11-05T06:18:33.493Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -391,12 +391,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 11135,
+                  "duration": 11762,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-02T07:26:11.413Z",
+                  "startTime": "2026-11-05T06:18:37.801Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -425,12 +425,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2476,
+                  "duration": 2723,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-02T07:26:22.581Z",
+                  "startTime": "2026-11-05T06:18:49.596Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -439,6 +439,40 @@
             }
           ],
           "id": "625210ce57cafbc2d2c8-bc352d4aeb353a8b47dc",
+          "file": "foundry.spec.js",
+          "line": 291,
+          "column": 3
+        },
+        {
+          "title": "Foundry controlled preview hang uses real iframe states, not live-site claims",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13709,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T06:18:52.355Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "625210ce57cafbc2d2c8-20560ae8dbb5a6ece877",
           "file": "foundry.spec.js",
           "line": 291,
           "column": 3
@@ -459,12 +493,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4101,
+                  "duration": 5301,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-02T07:26:25.087Z",
+                  "startTime": "2026-11-05T06:19:06.107Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -474,7 +508,7 @@
           ],
           "id": "625210ce57cafbc2d2c8-4a6dd17d2c3dd4089407",
           "file": "foundry.spec.js",
-          "line": 361,
+          "line": 393,
           "column": 1
         },
         {
@@ -493,12 +527,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 6971,
+                  "duration": 8770,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-02T07:26:29.214Z",
+                  "startTime": "2026-11-05T06:19:11.450Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -508,7 +542,7 @@
           ],
           "id": "625210ce57cafbc2d2c8-72982f8a030ad6e25fcf",
           "file": "foundry.spec.js",
-          "line": 406,
+          "line": 438,
           "column": 3
         },
         {
@@ -527,12 +561,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5518,
+                  "duration": 6375,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-02T07:26:36.216Z",
+                  "startTime": "2026-11-05T06:19:20.286Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -542,7 +576,7 @@
           ],
           "id": "625210ce57cafbc2d2c8-a883497e038a431b8b05",
           "file": "foundry.spec.js",
-          "line": 406,
+          "line": 438,
           "column": 3
         },
         {
@@ -561,12 +595,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5530,
+                  "duration": 5509,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-02T07:26:41.764Z",
+                  "startTime": "2026-11-05T06:19:26.701Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -576,7 +610,7 @@
           ],
           "id": "625210ce57cafbc2d2c8-40c58409fc4938d83688",
           "file": "foundry.spec.js",
-          "line": 406,
+          "line": 438,
           "column": 3
         },
         {
@@ -595,12 +629,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5668,
+                  "duration": 5127,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-02T07:26:47.325Z",
+                  "startTime": "2026-11-05T06:19:32.241Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -610,7 +644,7 @@
           ],
           "id": "625210ce57cafbc2d2c8-53bd67f63ca15b5000c7",
           "file": "foundry.spec.js",
-          "line": 406,
+          "line": 438,
           "column": 3
         },
         {
@@ -629,12 +663,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 6097,
+                  "duration": 6947,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-02T07:26:53.025Z",
+                  "startTime": "2026-11-05T06:19:37.400Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -644,7 +678,7 @@
           ],
           "id": "625210ce57cafbc2d2c8-91971e834d7b79c05422",
           "file": "foundry.spec.js",
-          "line": 406,
+          "line": 438,
           "column": 3
         },
         {
@@ -663,12 +697,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5356,
+                  "duration": 6276,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-02T07:26:59.148Z",
+                  "startTime": "2026-11-05T06:19:44.385Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -678,7 +712,7 @@
           ],
           "id": "625210ce57cafbc2d2c8-6f6364c50107dc59cf4d",
           "file": "foundry.spec.js",
-          "line": 406,
+          "line": 438,
           "column": 3
         },
         {
@@ -697,12 +731,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 9479,
+                  "duration": 10009,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-02T07:27:04.529Z",
+                  "startTime": "2026-11-05T06:19:50.689Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -712,7 +746,7 @@
           ],
           "id": "625210ce57cafbc2d2c8-ce2a9282779706a31fcc",
           "file": "foundry.spec.js",
-          "line": 446,
+          "line": 478,
           "column": 1
         },
         {
@@ -731,12 +765,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2171,
+                  "duration": 1830,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-02T07:27:14.037Z",
+                  "startTime": "2026-11-05T06:20:00.726Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -746,7 +780,7 @@
           ],
           "id": "625210ce57cafbc2d2c8-9eac741d6e142682a50e",
           "file": "foundry.spec.js",
-          "line": 523,
+          "line": 555,
           "column": 1
         },
         {
@@ -765,12 +799,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5337,
+                  "duration": 6753,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-02T07:27:16.238Z",
+                  "startTime": "2026-11-05T06:20:02.585Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -780,7 +814,7 @@
           ],
           "id": "625210ce57cafbc2d2c8-90e5d76c4f7f066c564f",
           "file": "foundry.spec.js",
-          "line": 551,
+          "line": 583,
           "column": 1
         }
       ]
@@ -788,9 +822,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-02T07:25:14.793Z",
-    "duration": 128031.74,
-    "expected": 20,
+    "startTime": "2026-11-05T06:17:34.817Z",
+    "duration": 155895.631,
+    "expected": 21,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

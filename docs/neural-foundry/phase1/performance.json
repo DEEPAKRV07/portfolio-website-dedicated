@@ -1,5 +1,5 @@
 {
-  "recordedAt": "2026-11-02T07:29:24.415Z",
+  "recordedAt": "2026-11-05T06:48:01.675Z",
   "browser": "156.0.4314.58",
   "hardware": {
     "cpu": "AMD Ryzen 5 6600H",
@@ -22,20 +22,23 @@
       },
       "cpuThrottle": 1,
       "deviceScaleFactor": 1,
-      "contentMs": 440.29999999981374,
-      "contentMeasurement": "Conservative time when the browser automation observed the visible heading; paint timestamps are recorded separately.",
+      "domContentMs": 299.09999999962747,
+      "firstContentfulPaintMs": 556,
+      "webglReadyMs": 825.2999999998137,
+      "fontsReadyMs": 1683.8999999994412,
+      "measurementMethod": "Browser paint timing and in-page MutationObserver marks. Frame intervals are collected by the runtime; no repeated snapshot polling runs during the measured transition.",
       "paints": [
         {
           "name": "first-paint",
-          "startTime": 288
+          "startTime": 272
         },
         {
           "name": "first-contentful-paint",
-          "startTime": 552
+          "startTime": 556
         }
       ],
-      "usableWorldMs": 1747,
-      "initialEncodedBytes": 244413,
+      "initialEncodedBytes": 244434,
+      "cameraErrorAfterSettleWorldUnits": 3.037137912403657e-8,
       "world": {
         "geometryAudit": {
           "roverRadius": 0.56,
@@ -106,26 +109,26 @@
         },
         "pixelRatio": 1,
         "camera": [
-          2.820937165433034,
-          8.674486308771568,
-          10.205571520554207
+          2.820844609943344,
+          8.674413599345833,
+          10.20537043811491
         ],
         "target": [
-          -6.262499977567987,
-          1.5374999819483948,
-          -0.4999079696334224
+          -6.262499994037399,
+          1.5374999819323458,
+          -0.4999999880052822
         ],
         "manualCamera": false,
-        "cameraError": 0.00023302678048477542,
+        "cameraError": 3.037137912403657e-8,
         "screenActive": false,
         "drawCalls": 53,
         "triangles": 62874,
         "geometries": 33,
         "textures": 9,
         "textureBytes": 17825792,
-        "p95FrameMs": 13,
+        "p95FrameMs": 6.300000000000182,
         "frameSamples": 600,
-        "lastRenderMs": 1.3999999999068677,
+        "lastRenderMs": 1,
         "stations": [
           {
             "id": "overview",
@@ -170,18 +173,18 @@
         "pickPoints": [
           {
             "id": "overview",
-            "x": 441.9675280526883,
-            "y": 940.113667316601
+            "x": 441.95868705020433,
+            "y": 940.1379653923927
           },
           {
             "id": "kaatchi",
-            "x": 453.97622333055585,
-            "y": 316.3145407912617
+            "x": 453.9726436374673,
+            "y": 316.3164537506627
           },
           {
             "id": "lab",
-            "x": 956.3503314637582,
-            "y": 399.7615040376011
+            "x": 956.3540671381868,
+            "y": 399.7650894563355
           }
         ],
         "renderer": "WebKit WebGL"
@@ -198,7 +201,7 @@
           "status": 200
         },
         {
-          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/assets/foundry-CDwj-x4s.js",
+          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/assets/foundry-Cet7JCpv.js",
           "status": 200
         },
         {
@@ -210,7 +213,7 @@
           "status": 200
         },
         {
-          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/assets/world-D-wYx-BQ.js",
+          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/assets/world-rxkoJVPF.js",
           "status": 200
         }
       ]
@@ -227,20 +230,23 @@
       },
       "cpuThrottle": 4,
       "deviceScaleFactor": 2,
-      "contentMs": 3160.8000000000466,
-      "contentMeasurement": "Conservative time when the browser automation observed the visible heading; paint timestamps are recorded separately.",
+      "domContentMs": 591.7000000001863,
+      "firstContentfulPaintMs": 1004,
+      "webglReadyMs": 2468.899999999441,
+      "fontsReadyMs": 3496.2000000001863,
+      "measurementMethod": "Browser paint timing and in-page MutationObserver marks. Frame intervals are collected by the runtime; no repeated snapshot polling runs during the measured transition.",
       "paints": [
         {
           "name": "first-paint",
-          "startTime": 440
+          "startTime": 456
         },
         {
           "name": "first-contentful-paint",
-          "startTime": 892
+          "startTime": 1004
         }
       ],
-      "usableWorldMs": 3240.3000000000466,
-      "initialEncodedBytes": 244413,
+      "initialEncodedBytes": 244434,
+      "cameraErrorAfterSettleWorldUnits": 3.740373388190418e-8,
       "world": {
         "geometryAudit": {
           "roverRadius": 0.56,
@@ -311,26 +317,26 @@
         },
         "pixelRatio": 1.25,
         "camera": [
-          2.8209405219550607,
-          8.674488946714536,
-          10.205574277768353
+          2.8208446129785987,
+          8.674413601730459,
+          10.205370444002055
         ],
         "target": [
-          -6.262499977738681,
-          1.5374999819367334,
-          -0.49990916871104246
+          -6.262499994037038,
+          1.5374999819323443,
+          -0.4999999856950085
         ],
         "manualCamera": false,
-        "cameraError": 0.00023757393287138613,
+        "cameraError": 3.740373388190418e-8,
         "screenActive": false,
         "drawCalls": 27,
         "triangles": 31324,
         "geometries": 33,
         "textures": 7,
         "textureBytes": 9437184,
-        "p95FrameMs": 54.59999999999991,
-        "frameSamples": 356,
-        "lastRenderMs": 7.199999999953434,
+        "p95FrameMs": 12.300000000000182,
+        "frameSamples": 600,
+        "lastRenderMs": 4.099999999627471,
         "stations": [
           {
             "id": "overview",
@@ -375,18 +381,18 @@
         "pickPoints": [
           {
             "id": "overview",
-            "x": 153.72542810379713,
-            "y": 551.702216710428
+            "x": 153.72027516646568,
+            "y": 551.716714510903
           },
           {
             "id": "kaatchi",
-            "x": 160.77270761719132,
-            "y": 185.62810385798093
+            "x": 160.77062397651312,
+            "y": 185.62921734908105
           },
           {
             "id": "lab",
-            "x": 455.5891082082026,
-            "y": 234.59864998926952
+            "x": 455.5914254928161,
+            "y": 234.60076070206566
           }
         ],
         "renderer": "WebKit WebGL"
@@ -403,7 +409,7 @@
           "status": 200
         },
         {
-          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/assets/foundry-CDwj-x4s.js",
+          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/assets/foundry-Cet7JCpv.js",
           "status": 200
         },
         {
@@ -415,7 +421,7 @@
           "status": 200
         },
         {
-          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/assets/world-D-wYx-BQ.js",
+          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/assets/world-rxkoJVPF.js",
           "status": 200
         }
       ]
@@ -432,20 +438,23 @@
       },
       "cpuThrottle": 1,
       "deviceScaleFactor": 1,
-      "contentMs": 408.29999999981374,
-      "contentMeasurement": "Conservative time when the browser automation observed the visible heading; paint timestamps are recorded separately.",
+      "domContentMs": 300.19999999925494,
+      "firstContentfulPaintMs": 380,
+      "webglReadyMs": 812.0999999996275,
+      "fontsReadyMs": 995,
+      "measurementMethod": "Browser paint timing and in-page MutationObserver marks. Frame intervals are collected by the runtime; no repeated snapshot polling runs during the measured transition.",
       "paints": [
         {
           "name": "first-paint",
-          "startTime": 284
+          "startTime": 276
         },
         {
           "name": "first-contentful-paint",
-          "startTime": 396
+          "startTime": 380
         }
       ],
-      "usableWorldMs": 1108.1999999999534,
-      "initialEncodedBytes": 244413,
+      "initialEncodedBytes": 244434,
+      "cameraErrorAfterSettleWorldUnits": 3.897060884921323e-8,
       "world": {
         "geometryAudit": {
           "roverRadius": 0.56,
@@ -516,26 +525,26 @@
         },
         "pixelRatio": 1,
         "camera": [
-          2.820933836725273,
-          8.674483693853482,
-          10.205564288877083
+          2.8208446133592826,
+          8.674413602029308,
+          10.205370445536303
         ],
         "target": [
-          -6.262499978207745,
-          1.5374999819477764,
-          -0.4999112789361491
+          -6.262499994036814,
+          1.5374999819323443,
+          -0.4999999846091318
         ],
         "manualCamera": false,
-        "cameraError": 0.0002246473266853743,
+        "cameraError": 3.897060884921323e-8,
         "screenActive": false,
         "drawCalls": 53,
         "triangles": 62874,
         "geometries": 33,
         "textures": 9,
         "textureBytes": 17825792,
-        "p95FrameMs": 6.300000000000182,
+        "p95FrameMs": 16.600000000000364,
         "frameSamples": 600,
-        "lastRenderMs": 1.6999999999534339,
+        "lastRenderMs": 0.7000000001862645,
         "stations": [
           {
             "id": "overview",
@@ -580,18 +589,18 @@
         "pickPoints": [
           {
             "id": "overview",
-            "x": 441.96721011272064,
-            "y": 940.1145411444879
+            "x": 441.9586873765139,
+            "y": 940.1379644955921
           },
           {
             "id": "kaatchi",
-            "x": 453.9760945955828,
-            "y": 316.31460958792456
+            "x": 453.9726437695868,
+            "y": 316.3164536800599
           },
           {
             "id": "lab",
-            "x": 956.3504658151255,
-            "y": 399.76163298141853
+            "x": 956.354067000314,
+            "y": 399.7650893240059
           }
         ],
         "renderer": "WebKit WebGL"
@@ -608,7 +617,7 @@
           "status": 200
         },
         {
-          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/assets/foundry-CDwj-x4s.js",
+          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/assets/foundry-Cet7JCpv.js",
           "status": 200
         },
         {
@@ -620,7 +629,7 @@
           "status": 200
         },
         {
-          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/assets/world-D-wYx-BQ.js",
+          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/assets/world-rxkoJVPF.js",
           "status": 200
         }
       ]
@@ -637,20 +646,23 @@
       },
       "cpuThrottle": 4,
       "deviceScaleFactor": 2,
-      "contentMs": 3668,
-      "contentMeasurement": "Conservative time when the browser automation observed the visible heading; paint timestamps are recorded separately.",
+      "domContentMs": 538.4000000003725,
+      "firstContentfulPaintMs": 856,
+      "webglReadyMs": 2058.7000000001863,
+      "fontsReadyMs": 2438.600000000559,
+      "measurementMethod": "Browser paint timing and in-page MutationObserver marks. Frame intervals are collected by the runtime; no repeated snapshot polling runs during the measured transition.",
       "paints": [
         {
           "name": "first-paint",
-          "startTime": 488
+          "startTime": 440
         },
         {
           "name": "first-contentful-paint",
-          "startTime": 1188
+          "startTime": 856
         }
       ],
-      "usableWorldMs": 3745.100000000093,
-      "initialEncodedBytes": 244413,
+      "initialEncodedBytes": 244434,
+      "cameraErrorAfterSettleWorldUnits": 1.0614855150485628e-8,
       "world": {
         "geometryAudit": {
           "roverRadius": 0.56,
@@ -721,26 +733,26 @@
         },
         "pixelRatio": 1.25,
         "camera": [
-          2.8209431404415906,
-          8.674491004552772,
-          10.205579896556468
+          2.8208446021645095,
+          8.674413593235023,
+          10.205370421012338
         ],
         "target": [
-          -6.262499978418738,
-          1.5374999819362662,
-          -0.4999066367540644
+          -6.262499994038841,
+          1.5374999819323443,
+          -0.49999999594163325
         ],
         "manualCamera": false,
-        "cameraError": 0.00024410548934933237,
+        "cameraError": 1.0614855150485628e-8,
         "screenActive": false,
         "drawCalls": 27,
         "triangles": 31324,
         "geometries": 33,
         "textures": 7,
         "textureBytes": 9437184,
-        "p95FrameMs": 37,
-        "frameSamples": 394,
-        "lastRenderMs": 3.699999999953434,
+        "p95FrameMs": 13.800000000000182,
+        "frameSamples": 600,
+        "lastRenderMs": 4.8999999994412065,
         "stations": [
           {
             "id": "overview",
@@ -785,18 +797,18 @@
         "pickPoints": [
           {
             "id": "overview",
-            "x": 153.7255714337949,
-            "y": 551.7018176455996
+            "x": 153.72027458510348,
+            "y": 551.7167161460468
           },
           {
             "id": "kaatchi",
-            "x": 160.77276561013457,
-            "y": 185.62807289109105
+            "x": 160.7706237414336,
+            "y": 185.62921747470597
           },
           {
             "id": "lab",
-            "x": 455.58904547821044,
-            "y": 234.59859156509626
+            "x": 455.591425754035,
+            "y": 234.60076094016236
           }
         ],
         "renderer": "WebKit WebGL"
@@ -813,7 +825,7 @@
           "status": 200
         },
         {
-          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/assets/foundry-CDwj-x4s.js",
+          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/assets/foundry-Cet7JCpv.js",
           "status": 200
         },
         {
@@ -825,7 +837,7 @@
           "status": 200
         },
         {
-          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/assets/world-D-wYx-BQ.js",
+          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/assets/world-rxkoJVPF.js",
           "status": 200
         }
       ]
@@ -842,20 +854,23 @@
       },
       "cpuThrottle": 1,
       "deviceScaleFactor": 1,
-      "contentMs": 389.10000000009313,
-      "contentMeasurement": "Conservative time when the browser automation observed the visible heading; paint timestamps are recorded separately.",
+      "domContentMs": 294.59999999962747,
+      "firstContentfulPaintMs": 368,
+      "webglReadyMs": 802.2000000001863,
+      "fontsReadyMs": 983.0999999996275,
+      "measurementMethod": "Browser paint timing and in-page MutationObserver marks. Frame intervals are collected by the runtime; no repeated snapshot polling runs during the measured transition.",
       "paints": [
         {
           "name": "first-paint",
-          "startTime": 300
+          "startTime": 276
         },
         {
           "name": "first-contentful-paint",
-          "startTime": 396
+          "startTime": 368
         }
       ],
-      "usableWorldMs": 1019.8000000000466,
-      "initialEncodedBytes": 244413,
+      "initialEncodedBytes": 244434,
+      "cameraErrorAfterSettleWorldUnits": 3.250817802101539e-8,
       "world": {
         "geometryAudit": {
           "roverRadius": 0.56,
@@ -926,24 +941,24 @@
         },
         "pixelRatio": 1,
         "camera": [
-          2.8209394934238805,
-          8.67448813794183,
-          10.205576579634615
+          2.8208446107921175,
+          8.674413600012635,
+          10.205370439959054
         ],
         "target": [
-          -6.262499977610215,
-          1.5374999819485113,
-          -0.4999056543078961
+          -6.262499994037294,
+          1.5374999819323465,
+          -0.49999998716135174
         ],
         "manualCamera": false,
-        "cameraError": 0.0002388884952062853,
+        "cameraError": 3.250817802101539e-8,
         "screenActive": false,
         "drawCalls": 53,
         "triangles": 62874,
         "geometries": 33,
         "textures": 9,
         "textureBytes": 17825792,
-        "p95FrameMs": 16.199999999999818,
+        "p95FrameMs": 6.200000000000728,
         "frameSamples": 600,
         "lastRenderMs": 1.2000000001862645,
         "stations": [
@@ -990,18 +1005,18 @@
         "pickPoints": [
           {
             "id": "overview",
-            "x": 441.9677505346265,
-            "y": 940.1130560621382
+            "x": 441.9586871312939,
+            "y": 940.1379651695509
           },
           {
             "id": "kaatchi",
-            "x": 453.9763134158969,
-            "y": 316.3144926669389
+            "x": 453.9726436702999,
+            "y": 316.31645373311903
           },
           {
             "id": "lab",
-            "x": 956.3502375226428,
-            "y": 399.7614138395388
+            "x": 956.3540671039307,
+            "y": 399.76508942345356
           }
         ],
         "renderer": "WebKit WebGL"
@@ -1018,7 +1033,7 @@
           "status": 200
         },
         {
-          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/assets/foundry-CDwj-x4s.js",
+          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/assets/foundry-Cet7JCpv.js",
           "status": 200
         },
         {
@@ -1030,7 +1045,7 @@
           "status": 200
         },
         {
-          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/assets/world-D-wYx-BQ.js",
+          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/assets/world-rxkoJVPF.js",
           "status": 200
         }
       ]
@@ -1047,20 +1062,23 @@
       },
       "cpuThrottle": 4,
       "deviceScaleFactor": 2,
-      "contentMs": 2823.1999999999534,
-      "contentMeasurement": "Conservative time when the browser automation observed the visible heading; paint timestamps are recorded separately.",
+      "domContentMs": 608.2000000001863,
+      "firstContentfulPaintMs": 1064,
+      "webglReadyMs": 2543.2000000001863,
+      "fontsReadyMs": 3187.7000000001863,
+      "measurementMethod": "Browser paint timing and in-page MutationObserver marks. Frame intervals are collected by the runtime; no repeated snapshot polling runs during the measured transition.",
       "paints": [
         {
           "name": "first-paint",
-          "startTime": 436
+          "startTime": 488
         },
         {
           "name": "first-contentful-paint",
-          "startTime": 932
+          "startTime": 1064
         }
       ],
-      "usableWorldMs": 2882.600000000093,
-      "initialEncodedBytes": 244413,
+      "initialEncodedBytes": 244434,
+      "cameraErrorAfterSettleWorldUnits": 3.478786695419018e-8,
       "world": {
         "geometryAudit": {
           "roverRadius": 0.56,
@@ -1131,26 +1149,26 @@
         },
         "pixelRatio": 1.25,
         "camera": [
-          2.820937947087484,
-          8.674486924418042,
-          10.205568798628223
+          2.820844611926657,
+          8.674413600904066,
+          10.205370441754102
         ],
         "target": [
-          -6.262499978914337,
-          1.5374999819360784,
-          -0.4999116145099675
+          -6.2624999940372215,
+          1.537499981932344,
+          -0.49999998670337964
         ],
         "manualCamera": false,
-        "cameraError": 0.00023119109744848554,
+        "cameraError": 3.478786695419018e-8,
         "screenActive": false,
         "drawCalls": 27,
         "triangles": 31324,
         "geometries": 33,
         "textures": 7,
         "textureBytes": 9437184,
-        "p95FrameMs": 36.5,
-        "frameSamples": 384,
-        "lastRenderMs": 6.199999999953434,
+        "p95FrameMs": 17.599999999999454,
+        "frameSamples": 600,
+        "lastRenderMs": 5,
         "stations": [
           {
             "id": "overview",
@@ -1195,18 +1213,18 @@
         "pickPoints": [
           {
             "id": "overview",
-            "x": 153.72528943299542,
-            "y": 551.7026063609774
+            "x": 153.72027510934095,
+            "y": 551.7167146706747
           },
           {
             "id": "kaatchi",
-            "x": 160.7726515396671,
-            "y": 185.62813384140185
+            "x": 160.77062395340687,
+            "y": 185.6292173614289
           },
           {
             "id": "lab",
-            "x": 455.5891703479416,
-            "y": 234.5987067764102
+            "x": 455.5914255181094,
+            "y": 234.6007607254051
           }
         ],
         "renderer": "WebKit WebGL"
@@ -1223,7 +1241,7 @@
           "status": 200
         },
         {
-          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/assets/foundry-CDwj-x4s.js",
+          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/assets/foundry-Cet7JCpv.js",
           "status": 200
         },
         {
@@ -1235,7 +1253,7 @@
           "status": 200
         },
         {
-          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/assets/world-D-wYx-BQ.js",
+          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/assets/world-rxkoJVPF.js",
           "status": 200
         }
       ]

@@ -80,7 +80,7 @@ export class ProjectPreview {
           e.data?.version !== this.config.protocolVersion
         )
           return;
-        clearTimeout(this.timer);
+        clearTimeout(this.loadTimer);
         this.setState("ready");
       },
       options,
@@ -116,9 +116,9 @@ export class ProjectPreview {
       unconfirmed:
         "Website frame loaded, but no trusted ready signal is available. Preview is unconfirmed; use the case study or Open website.",
       timeout:
-        "Preview could not be confirmed within eight seconds. This does not establish a remote outage. Retry or use the case study.",
+        "The website frame did not finish loading within eight seconds. Network or browser frame policy may be responsible; this does not establish a remote outage. Retry or use the case study.",
       blocked:
-        "This preview origin or framing policy is not approved. Use the case study or Open website.",
+        "This preview destination is not approved for framing. Use the case study or Open website.",
       offline: "You are offline. The loaded case study remains available.",
       ready: "Cooperative preview confirmed for this attempt.",
     }[state];
@@ -163,20 +163,27 @@ export class ProjectPreview {
       referrerpolicy: "no-referrer",
       src: u.href,
     });
+    // Cross-origin iframe load is advisory: browsers fire it even when embedded
+    // content fails, and intentionally suppress iframe error events. Only the
+    // nonce- and origin-checked message above may establish readiness.
     this.frame.addEventListener("load", () => {
-      if (attempt === this.attempt && this.state === "loading")
+      if (attempt === this.attempt && this.state === "loading") {
+        clearTimeout(this.loadTimer);
+        this.loadTimer = null;
         this.setState("unconfirmed");
+      }
     });
     this.window.prepend(this.frame);
     this.setMode(this.mode);
     this.setState("loading");
-    this.timer = setTimeout(() => {
-      if (attempt === this.attempt && this.state !== "ready")
+    this.loadTimer = setTimeout(() => {
+      if (attempt === this.attempt && this.state === "loading")
         this.setState("timeout");
     }, 8000);
   }
   clearFrame() {
-    clearTimeout(this.timer);
+    clearTimeout(this.loadTimer);
+    this.loadTimer = null;
     this.attempt++;
     this.frame?.remove();
     this.frame = null;
