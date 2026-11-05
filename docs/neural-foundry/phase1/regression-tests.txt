@@ -1,0 +1,15 @@
+
+Running 8 tests using 1 worker
+
+(node:18416) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\public.spec.js:3:1 › Home interrupts navigation before the next hashchange render (7.0s)
+  ok 2 tests\public.spec.js:8:1 › Home restores the overview after interrupting a focused node selection (4.8s)
+  ok 3 tests\public.spec.js:16:1 › a branch deep link waits for a delayed scene module (8.3s)
+  ok 4 tests\public.spec.js:45:1 › deep link, search, keyboard, reading mode, resume and accessibility (15.4s)
+  ok 5 tests\public.spec.js:57:1 › WebGL failure, reduced motion, not found and legacy path restoration (2.8s)
+  ok 6 tests\studio.spec.js:39:1 › Studio skill domain, scene node and documented project stay synchronized after publishing (5.2s)
+  ok 7 tests\studio.spec.js:48:1 › Studio keyboard tabs and accessibility (3.1s)
+  ok 8 tests\studio.spec.js:56:1 › Studio Home layers display numeric values and preserve layer/order edits after reload (7.2s)
+
+  8 passed (57.2s)

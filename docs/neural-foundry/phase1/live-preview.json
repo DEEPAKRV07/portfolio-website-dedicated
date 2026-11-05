@@ -1,0 +1,20 @@
+{
+  "recordedAt": "2026-11-02T07:30:05.691Z",
+  "appState": {
+    "state": "timeout",
+    "mode": "desktop",
+    "attempt": 2
+  },
+  "frameInspected": {
+    "url": "https://kaatchimedia.com/#home",
+    "title": "Kaatchi Media | Media Management & Creative Services",
+    "bodyExcerpt": "HOME\nABOUT\nPORTFOLIO\nPHOTOGRAPHY\nSERVICES\nCONTACT\nBOOK NOW\nEST. 2023 · CHENNAI, TAMIL NADU\nKaatchi Media\nè£†ê¤\n\nWe believe every story has the power to make people feel. Through timeless photography, cinematic films, and thoughtful social content, we capture moments that create genuine connections, build trust, and leave a lasting impression.\n\nVIEW"
+  },
+  "externalLink": {
+    "url": "https://kaatchimedia.com/",
+    "title": "Kaatchi Media | Media Management & Creative Services"
+  },
+  "framesAfterExit": 0,
+  "failedRequests": [],
+  "verification": "Actual remote page checked separately from controlled fixtures. No cooperative ready protocol is supplied; application correctly keeps an unconfirmed/timeout state. No source URL or media was fabricated."
+}

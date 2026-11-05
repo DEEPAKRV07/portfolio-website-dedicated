@@ -1,0 +1,56 @@
+
+> portfolio-threejs@3.0.0 test
+> node --test tests/*.test.js
+
+✔ seed is deterministic, valid, and keeps all core public content (49.1055ms)
+✔ publication removes draft/archived records, hidden nodes, and broken relationships (10.6353ms)
+✔ schema detects duplicate IDs/slugs, dangling edges, and cyclic parents (9.5209ms)
+✔ schema rejects invalid positions, cross-world edges, unsupported presets and dates (11.5495ms)
+✔ safe URLs allow intended destinations and reject dangerous protocols and traversal (0.6601ms)
+✔ import migrates a V2 envelope while preserving specialized fields (18.3487ms)
+✔ prototype-pollution keys and non-JSON values are rejected (25.2423ms)
+✔ local drafts survive reload and publication/history can be restored (116.0832ms)
+✔ production ignores browser publications and forbids public publishing without backend (36.9749ms)
+✔ storage quota failures preserve the last published document in memory (29.0138ms)
+✔ malformed local JSON recovers to bundled content with an explicit error (9.2307ms)
+✔ remote public read never consults local publications; failures return bundled fallback (50.4436ms)
+✔ remote saves and publishing require an authenticated owner before network writes (17.6851ms)
+✔ remote owner login, draft save, atomic publish request, history and rollback (58.3303ms)
+✔ authenticated non-owner login is rejected and session is cleared (1.3083ms)
+✔ server authorization rejection clears owner session without mutating public snapshot (20.5355ms)
+✔ publishable keys are sent only as apikey; privileged keys are refused (8.1684ms)
+✔ import/export round trip and unsupported uploads fail clearly (19.1712ms)
+✔ original section identities and authored keys survive the directed layer correction (3.0817ms)
+✔ connections terminate on both geometry boundaries (4.0571ms)
+✔ overlapping manual nodes yield finite non-reversed connections (0.6346ms)
+✔ network is reproducible across node ordering and avoids geometry collisions (40.581ms)
+✔ radial is reproducible across node ordering and avoids geometry collisions (0.8936ms)
+✔ hierarchical is reproducible across node ordering and avoids geometry collisions (2.1633ms)
+✔ timeline is reproducible across node ordering and avoids geometry collisions (4.0266ms)
+✔ force is reproducible across node ordering and avoids geometry collisions (12.4371ms)
+✔ manual is reproducible across node ordering and avoids geometry collisions (0.6192ms)
+✔ manual anchors stay exact and automatic nodes move away (1.0281ms)
+✔ hidden nodes and stale edges do not contaminate layout (0.7122ms)
+✔ cyclic parents terminate with finite, framed positions (0.8157ms)
+✔ Foundry routes stay clear for every swept rover position and dock at exact poses (62.5747ms)
+✔ Foundry interruption replans from the actual corridor, ignores old arrivals and skips once (6.4092ms)
+✔ Foundry visibility freezes motion; long elapsed time is bounded; motion-off finishes (5.4032ms)
+✔ Foundry data-only station extension and semantic edge validate and navigate (11.4148ms)
+✔ Foundry rejects bad references, collisions, widths, unreachable docks and unsupported actions (24.9957ms)
+✔ Foundry runtime path failure reports direct-content state without teleporting through furniture (3.0409ms)
+✔ resume extraction preserves source facts and groups only literal terms (28.8695ms)
+✔ resume validates size, type, empty/scanned input and safely retains unfamiliar text (2.2395ms)
+✔ computation layout stays deterministic, honors manual edits and highlights only connected evidence (15.0117ms)
+✔ Skills has one identity, exact domain membership and only documented directed connections (36.4579ms)
+✔ Skill paths include identity/domain and evidenced projects without unrelated siblings (7.5915ms)
+✔ Skill layout is deterministic and branch topology adapts to both viewports (26.0719ms)
+✔ Studio category changes and explicit project links synchronize the same graph (16.0463ms)
+✔ owner-added skill domains have distinct automatic positions beyond the original six (4.6943ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 44
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 780.9497

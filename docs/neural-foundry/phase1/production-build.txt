@@ -1,0 +1,41 @@
+
+> portfolio-threejs@3.0.0 build
+> vite build
+
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 51 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                              3.01 kB │ gzip:   1.25 kB
+dist/assets/docx.worker-D9x9MhS-.js          5.80 kB
+dist/legacy.html                            18.04 kB │ gzip:   5.61 kB
+dist/assets/Deltha-CQOpYuzI.otf             51.46 kB
+dist/assets/Deltha-CzNNGTJO.ttf             90.95 kB
+dist/assets/pdf.worker.min-CjEcRF4W.mjs  1,264.34 kB
+dist/assets/SceneEngine-CwsfWiNX.css         4.33 kB │ gzip:   1.49 kB
+dist/assets/studio-Dfv_WYCm.css             25.12 kB │ gzip:   5.47 kB
+dist/assets/main-G-bGVg0Y.css               29.23 kB │ gzip:   6.85 kB
+dist/assets/legacy-C5MqYsVd.css             29.72 kB │ gzip:   6.06 kB
+dist/assets/SceneEngine-DAneQo69.js          0.05 kB │ gzip:   0.06 kB
+dist/assets/pdf.worker.min-B4Itsipw.js       0.09 kB │ gzip:   0.11 kB
+dist/assets/theme-CpTPjhxk.js                0.38 kB │ gzip:   0.27 kB
+dist/assets/localMedia-CPLs-ZC8.js           1.44 kB │ gzip:   0.69 kB
+dist/assets/resumeParser-CMFQ5xIH.js         3.05 kB │ gzip:   1.55 kB
+dist/assets/preload-helper-CtLLvbtp.js       6.99 kB │ gzip:   3.30 kB
+dist/assets/skillsGraph-BomGRVc9.js         11.29 kB │ gzip:   4.26 kB
+dist/assets/schema-BZ6_Nl3c.js              11.33 kB │ gzip:   4.43 kB
+dist/assets/portfolioData-B6I15fZR.js       21.48 kB │ gzip:   7.72 kB
+dist/assets/studio-BAwH_itM.js              43.65 kB │ gzip:  14.68 kB
+dist/assets/SceneEngine-t2aHV99S.js         59.79 kB │ gzip:  19.42 kB
+dist/assets/main-CQCSQaee.js                60.25 kB │ gzip:  20.43 kB
+dist/assets/legacy-BVvDQcB3.js              60.73 kB │ gzip:  18.93 kB
+dist/assets/pdf-BHx8b9rl.js                430.17 kB │ gzip: 129.28 kB
+dist/assets/GLTFLoader-D8afAlpa.js         791.82 kB │ gzip: 202.28 kB
+
+✓ built in 804ms
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.

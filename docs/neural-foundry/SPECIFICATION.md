@@ -1,8 +1,8 @@
 # Neural Foundry — proposed implementation contract
 
-30 October 2026 · Revision 2 · **Visual direction approved; revised Phase 1 scope awaits user review**
+30 October 2026 · Revision 2 · **Visual direction and revised Phase 1 scope approved; Phase 2 not authorized**
 
-This document replaces the former visual direction. The user has approved its visual foundation and requested the amendments recorded in [REVISION_2.md](REVISION_2.md). The delivered review board and concept image illustrate a proposed world. They do not represent implemented simulation, live project embeds or secure cloud editing. **Do not begin Phase 1 until the user reviews and approves the revised scope in [PHASE_1.md](PHASE_1.md).** The existing application remains preserved.
+This document replaces the former visual direction. The user approved its visual foundation, the amendments recorded in [REVISION_2.md](REVISION_2.md), and implementation of the revised [Phase 1 scope](PHASE_1.md) only. The earlier review board and concept image illustrate the proposed world; actual implementation evidence is separate in [the Phase 1 handoff](phase1/RESULTS.md). **Do not begin Phase 2 without explicit review and approval.** The existing application remains preserved.
 
 ## 1. Experience and art direction
 

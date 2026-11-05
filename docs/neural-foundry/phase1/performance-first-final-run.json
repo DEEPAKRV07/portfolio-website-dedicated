@@ -1,0 +1,398 @@
+{
+  "recordedAt": "2026-11-02T07:11:37.750Z",
+  "browser": "156.0.4314.58",
+  "hardware": {
+    "cpu": "AMD Ryzen 5 6600H",
+    "gpus": [
+      "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "AMD Radeon(TM) Graphics"
+    ]
+  },
+  "conditions": "Headless Edge on Windows. Emulated phone viewport and CPU/network throttling; no physical-phone verification. Cold contexts/cache disabled; one sample per profile, not a statistical device certification.",
+  "runs": [
+    {
+      "name": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "network": {
+        "mbps": 10,
+        "latencyMs": 100
+      },
+      "cpuThrottle": 1,
+      "contentMs": 429.80000000004657,
+      "usableWorldMs": 1574.7000000000698,
+      "initialEncodedBytes": 244289,
+      "world": {
+        "geometryAudit": {
+          "roverRadius": 0.56,
+          "roverGround": 3.5762786065873797e-9,
+          "roverMeasuredRadius": 0.5448853166465092,
+          "stations": [
+            {
+              "id": "overview",
+              "min": [
+                -1.899999976158142,
+                0.029999995604157448,
+                6.899999976158142
+              ],
+              "max": [
+                1.899999976158142,
+                1.0699999332427979,
+                8.100000023841858
+              ],
+              "exclusion": [
+                -2,
+                2,
+                6.8,
+                8.4
+              ],
+              "contained": true
+            },
+            {
+              "id": "kaatchi",
+              "min": [
+                -8.024999988079072,
+                0.01500002108514309,
+                -2.299999952316284
+              ],
+              "max": [
+                -6.375000011920928,
+                3.059999942779541,
+                1.2999999523162844
+              ],
+              "exclusion": [
+                -8.1,
+                -6.3,
+                -2.5,
+                1.5
+              ],
+              "contained": true
+            },
+            {
+              "id": "lab",
+              "min": [
+                -2.25,
+                -0.010000011883676052,
+                -5.099999976158142
+              ],
+              "max": [
+                4.25,
+                3.3450000286102295,
+                -2.2700000000000005
+              ],
+              "exclusion": [
+                -2.4,
+                4.4,
+                -5.2,
+                -2.2
+              ],
+              "contained": true
+            }
+          ]
+        },
+        "camera": [
+          2.8208760516377414,
+          8.674438299220236,
+          10.205438747172822
+        ],
+        "target": [
+          -6.262499988463064,
+          1.537499981937746,
+          -0.4999687287350533
+        ],
+        "manualCamera": false,
+        "cameraError": 0.00007918080621685029,
+        "screenActive": false,
+        "drawCalls": 53,
+        "triangles": 62874,
+        "geometries": 33,
+        "textures": 9,
+        "textureBytes": 17825792,
+        "p95FrameMs": 6.300000000000182,
+        "frameSamples": 600,
+        "lastRenderMs": 0.8000000000465661,
+        "stations": [
+          {
+            "id": "overview",
+            "min": [
+              -1.899999976158142,
+              0.029999995604157448,
+              6.899999976158142
+            ],
+            "max": [
+              1.899999976158142,
+              1.0699999332427979,
+              8.100000023841858
+            ]
+          },
+          {
+            "id": "kaatchi",
+            "min": [
+              -8.024999988079072,
+              0.01500002108514309,
+              -2.299999952316284
+            ],
+            "max": [
+              -6.375000011920928,
+              3.059999942779541,
+              1.2999999523162844
+            ]
+          },
+          {
+            "id": "lab",
+            "min": [
+              -2.25,
+              -0.010000011883676052,
+              -5.099999976158142
+            ],
+            "max": [
+              4.25,
+              3.3450000286102295,
+              -2.2700000000000005
+            ]
+          }
+        ],
+        "pickPoints": [
+          {
+            "id": "overview",
+            "x": 441.9616904636447,
+            "y": 940.1297110018002
+          },
+          {
+            "id": "kaatchi",
+            "x": 453.9738596951726,
+            "y": 316.31580389987596
+          },
+          {
+            "id": "lab",
+            "x": 956.3527980931509,
+            "y": 399.7638714530073
+          }
+        ],
+        "renderer": "WebKit WebGL"
+      },
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "errors": [],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/foundry.html",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/assets/foundry-BHIYeX1e.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/assets/foundry-D5tgJfcj.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/assets/SpaceGrotesk-BhU9QXUp.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/assets/IBMPlexSans-IvpUvPa2.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/assets/world-BYvQrXEK.js",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "phone-emulation",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "network": {
+        "mbps": 4,
+        "latencyMs": 150
+      },
+      "cpuThrottle": 4,
+      "contentMs": 4154.400000000023,
+      "usableWorldMs": 4288.70000000007,
+      "initialEncodedBytes": 244289,
+      "world": {
+        "geometryAudit": {
+          "roverRadius": 0.56,
+          "roverGround": 3.5762786065873797e-9,
+          "roverMeasuredRadius": 0.5448853166465092,
+          "stations": [
+            {
+              "id": "overview",
+              "min": [
+                -1.899999976158142,
+                0.029999995604157448,
+                6.899999976158142
+              ],
+              "max": [
+                1.899999976158142,
+                1.0699999332427979,
+                8.100000023841858
+              ],
+              "exclusion": [
+                -2,
+                2,
+                6.8,
+                8.4
+              ],
+              "contained": true
+            },
+            {
+              "id": "kaatchi",
+              "min": [
+                -8.024999988079072,
+                0.01500002108514309,
+                -2.299999952316284
+              ],
+              "max": [
+                -6.375000011920928,
+                3.059999942779541,
+                1.2999999523162844
+              ],
+              "exclusion": [
+                -8.1,
+                -6.3,
+                -2.5,
+                1.5
+              ],
+              "contained": true
+            },
+            {
+              "id": "lab",
+              "min": [
+                -2.25,
+                -0.010000011883676052,
+                -5.099999976158142
+              ],
+              "max": [
+                4.25,
+                3.3450000286102295,
+                -2.2700000000000005
+              ],
+              "exclusion": [
+                -2.4,
+                4.4,
+                -5.2,
+                -2.2
+              ],
+              "contained": true
+            }
+          ]
+        },
+        "camera": [
+          2.8209477467818997,
+          8.674494622139665,
+          10.205589607371834
+        ],
+        "target": [
+          -6.262499976796806,
+          1.5374999819478272,
+          -0.4999023528536732
+        ],
+        "manualCamera": false,
+        "cameraError": 0.0002554458427961618,
+        "screenActive": false,
+        "drawCalls": 27,
+        "triangles": 31324,
+        "geometries": 33,
+        "textures": 7,
+        "textureBytes": 9437184,
+        "p95FrameMs": 24.199999999999818,
+        "frameSamples": 587,
+        "lastRenderMs": 6.800000000046566,
+        "stations": [
+          {
+            "id": "overview",
+            "min": [
+              -1.899999976158142,
+              0.029999995604157448,
+              6.899999976158142
+            ],
+            "max": [
+              1.899999976158142,
+              1.0699999332427979,
+              8.100000023841858
+            ]
+          },
+          {
+            "id": "kaatchi",
+            "min": [
+              -8.024999988079072,
+              0.01500002108514309,
+              -2.299999952316284
+            ],
+            "max": [
+              -6.375000011920928,
+              3.059999942779541,
+              1.2999999523162844
+            ]
+          },
+          {
+            "id": "lab",
+            "min": [
+              -2.25,
+              -0.010000011883676052,
+              -5.099999976158142
+            ],
+            "max": [
+              4.25,
+              3.3450000286102295,
+              -2.2700000000000005
+            ]
+          }
+        ],
+        "pickPoints": [
+          {
+            "id": "overview",
+            "x": 153.72581502058634,
+            "y": 551.7011261832272
+          },
+          {
+            "id": "kaatchi",
+            "x": 160.77286406047074,
+            "y": 185.6280202621561
+          },
+          {
+            "id": "lab",
+            "x": 455.5889334043232,
+            "y": 234.59849138463096
+          }
+        ],
+        "renderer": "WebKit WebGL"
+      },
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "errors": [],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/foundry.html",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/assets/foundry-BHIYeX1e.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/assets/foundry-D5tgJfcj.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/assets/SpaceGrotesk-BhU9QXUp.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/assets/IBMPlexSans-IvpUvPa2.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4175/portfolio-website-dedicated/assets/world-BYvQrXEK.js",
+          "status": 200
+        }
+      ]
+    }
+  ]
+}

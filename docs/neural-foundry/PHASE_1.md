@@ -1,8 +1,8 @@
 # Revised Phase 1 — functional spatial slice
 
-30 October 2026 · Revision 2 · **NOT STARTED — awaiting the user's review and approval**
+30 October 2026 · Revision 2 · **Implementation authorized by the user; Phase 1 evidence under review**
 
-The visual direction and XOR topology are already approved. This document requests approval only for the concrete Phase 1 slice below. It is not permission to implement every later phase or deploy a replacement site.
+The user explicitly approved this revised Phase 1 scope and authorized its implementation. The visual direction and XOR topology remain approved. This approval does not authorize later phases or deployment. The criteria below are preserved; measured results are recorded in [the Phase 1 handoff](phase1/RESULTS.md).
 
 ## What Phase 1 will implement
 
@@ -30,7 +30,7 @@ An isolated development entry (`foundry.html` and `src/foundry/`) using the exis
 
 ## Acceptance checklist to run after implementation
 
-All items are currently **NOT TESTED / NOT IMPLEMENTED**. Documentation checks do not check these boxes.
+The original acceptance criteria below remain the gate. See [the result table and application evidence](phase1/RESULTS.md) for PASS / PARTIAL / FAIL outcomes; these boxes are not a substitute for those results.
 
 - [ ] **P1-01 — Isolation:** current production entry/configuration and published site remain unchanged; the isolated entry renders genuine Three.js geometry. Document any shared helper extraction and rerun affected old behavior checks.
 - [ ] **P1-02 — Rover and routes:** travel arrival→Kaatchi→lab→arrival; inspect turns, grounding, swept clearance, final docking pose and visibility. No travel through a desk, wall or excluded area. Unreachable routes produce a useful direct-content fallback.
@@ -54,4 +54,4 @@ A blocked third-party embed or absent project video does not justify a dead work
 
 If physical hardware is unavailable, report performance validation as PARTIAL and provide the measured software/browser evidence. Do not silently promote it to a hardware pass. No successful build, concept image, unit test of a mock service or review-board screenshot substitutes for this checklist.
 
-**Current decision:** review this revised slice and its checks. Implementation remains on hold until the user approves it.
+**Current decision:** review the implemented Phase 1 slice and its evidence. Phase 2 remains on hold until explicit user approval of the completed Phase 1 handoff.

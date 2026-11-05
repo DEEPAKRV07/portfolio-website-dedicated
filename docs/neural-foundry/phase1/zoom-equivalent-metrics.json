@@ -1,0 +1,260 @@
+{
+  "navigation": {
+    "journeyId": 2,
+    "destination": "lab",
+    "status": "docked",
+    "visible": true,
+    "pose": {
+      "x": 1,
+      "z": 1,
+      "yaw": 3.141592653589793
+    },
+    "route": [
+      {
+        "x": -4.5,
+        "z": -0.5
+      },
+      {
+        "x": -4.5,
+        "z": 1
+      },
+      {
+        "x": 1,
+        "z": 1
+      }
+    ],
+    "index": 1,
+    "error": ""
+  },
+  "relationships": [],
+  "events": [
+    {
+      "eventId": 1,
+      "type": "portfolio-pathways-changed",
+      "placeId": "overview",
+      "relationshipIds": [],
+      "journeyId": 0
+    },
+    {
+      "eventId": 2,
+      "type": "destination-selected",
+      "journeyId": 1,
+      "placeId": "kaatchi"
+    },
+    {
+      "eventId": 3,
+      "type": "portfolio-pathways-changed",
+      "placeId": "kaatchi",
+      "relationshipIds": [
+        "kaatchi-forcrux-exp",
+        "kaatchi-sqlite"
+      ],
+      "journeyId": 1
+    },
+    {
+      "eventId": 4,
+      "type": "travel-started",
+      "journeyId": 1,
+      "placeId": "kaatchi"
+    },
+    {
+      "eventId": 5,
+      "type": "station-arrived",
+      "journeyId": 1,
+      "placeId": "kaatchi",
+      "reason": "skipped"
+    },
+    {
+      "eventId": 6,
+      "type": "station-activated",
+      "placeId": "kaatchi",
+      "journeyId": 1
+    },
+    {
+      "eventId": 7,
+      "type": "destination-selected",
+      "journeyId": 2,
+      "placeId": "lab"
+    },
+    {
+      "eventId": 8,
+      "type": "portfolio-pathways-changed",
+      "placeId": "lab",
+      "relationshipIds": [],
+      "journeyId": 2
+    },
+    {
+      "eventId": 9,
+      "type": "travel-started",
+      "journeyId": 2,
+      "placeId": "lab"
+    },
+    {
+      "eventId": 10,
+      "type": "station-arrived",
+      "journeyId": 2,
+      "placeId": "lab",
+      "reason": "skipped"
+    },
+    {
+      "eventId": 11,
+      "type": "station-activated",
+      "placeId": "lab",
+      "journeyId": 2
+    }
+  ],
+  "screen": false,
+  "reading": false,
+  "readyMs": 539.0999999998603,
+  "preview": null,
+  "world": {
+    "geometryAudit": {
+      "roverRadius": 0.56,
+      "roverGround": 3.5762786065873797e-9,
+      "roverMeasuredRadius": 0.5448853166465092,
+      "stations": [
+        {
+          "id": "overview",
+          "min": [
+            -1.899999976158142,
+            0.029999995604157448,
+            6.899999976158142
+          ],
+          "max": [
+            1.899999976158142,
+            1.0699999332427979,
+            8.100000023841858
+          ],
+          "exclusion": [
+            -2,
+            2,
+            6.8,
+            8.4
+          ],
+          "contained": true
+        },
+        {
+          "id": "kaatchi",
+          "min": [
+            -8.024999988079072,
+            0.01500002108514309,
+            -2.299999952316284
+          ],
+          "max": [
+            -6.375000011920928,
+            3.059999942779541,
+            1.2999999523162844
+          ],
+          "exclusion": [
+            -8.1,
+            -6.3,
+            -2.5,
+            1.5
+          ],
+          "contained": true
+        },
+        {
+          "id": "lab",
+          "min": [
+            -2.25,
+            -0.010000011883676052,
+            -5.099999976158142
+          ],
+          "max": [
+            4.25,
+            3.3450000286102295,
+            -2.2700000000000005
+          ],
+          "exclusion": [
+            -2.4,
+            4.4,
+            -5.2,
+            -2.2
+          ],
+          "contained": true
+        }
+      ]
+    },
+    "pixelRatio": 1,
+    "camera": [
+      11.063310917897164,
+      12.18823414980122,
+      13.044966388766673
+    ],
+    "target": [
+      1,
+      1.6675000083632767,
+      -2.049999988079071
+    ],
+    "manualCamera": false,
+    "cameraError": 3.076740298213702e-15,
+    "screenActive": false,
+    "drawCalls": 30,
+    "triangles": 31728,
+    "geometries": 33,
+    "textures": 7,
+    "textureBytes": 9437184,
+    "p95FrameMs": 12.199999999999818,
+    "frameSamples": 464,
+    "lastRenderMs": 1.3999999999068677,
+    "stations": [
+      {
+        "id": "overview",
+        "min": [
+          -1.899999976158142,
+          0.029999995604157448,
+          6.899999976158142
+        ],
+        "max": [
+          1.899999976158142,
+          1.0699999332427979,
+          8.100000023841858
+        ]
+      },
+      {
+        "id": "kaatchi",
+        "min": [
+          -8.024999988079072,
+          0.01500002108514309,
+          -2.299999952316284
+        ],
+        "max": [
+          -6.375000011920928,
+          3.059999942779541,
+          1.2999999523162844
+        ]
+      },
+      {
+        "id": "lab",
+        "min": [
+          -2.25,
+          -0.010000011883676052,
+          -5.099999976158142
+        ],
+        "max": [
+          4.25,
+          3.3450000286102295,
+          -2.2700000000000005
+        ]
+      }
+    ],
+    "pickPoints": [
+      {
+        "id": "overview",
+        "x": 113.39823552260384,
+        "y": 352.00675734459077
+      },
+      {
+        "id": "kaatchi",
+        "x": 163.4334840103219,
+        "y": 168.961783832245
+      },
+      {
+        "id": "lab",
+        "x": 359.5429421583139,
+        "y": 190.6522478807569
+      }
+    ],
+    "renderer": "WebKit WebGL"
+  }
+}

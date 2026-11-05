@@ -1,0 +1,20 @@
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 28 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/foundry-phase1/foundry.html                          0.82 kB │ gzip:   0.49 kB
+dist/foundry-phase1/licenses/IBMPlexSans-OFL.txt          4.45 kB │ gzip:   2.00 kB
+dist/foundry-phase1/licenses/SpaceGrotesk-OFL.txt         4.49 kB │ gzip:   2.02 kB
+dist/foundry-phase1/assets/SpaceGrotesk-BhU9QXUp.woff2   22.28 kB
+dist/foundry-phase1/assets/IBMPlexSans-IvpUvPa2.woff2    45.71 kB
+dist/foundry-phase1/assets/foundry-btqDAHLr.css           9.24 kB │ gzip:   2.76 kB
+dist/foundry-phase1/assets/foundry-CDwj-x4s.js           73.31 kB │ gzip:  25.01 kB
+dist/foundry-phase1/assets/world-D-wYx-BQ.js            579.34 kB │ gzip: 146.80 kB
+
+✓ built in 564ms
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
