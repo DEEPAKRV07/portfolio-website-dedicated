@@ -1,11 +1,19 @@
 import { element as el, safeLink } from "./dom.js";
 export class ProjectPreview {
-  constructor(host, record, config) {
+  constructor(host, record, config, { inWorld = false } = {}) {
     this.host = host;
     this.record = record;
     this.config = config;
+    this.inWorld = inWorld;
+    host.classList.toggle("screen-preview-host", inWorld);
     this.attempt = 0;
-    this.mode = "desktop";
+    this.mode = inWorld
+      ? innerWidth < 700
+        ? "mobile"
+        : innerWidth < 1024
+          ? "tablet"
+          : "desktop"
+      : "desktop";
     this.state = "idle";
     this.frame = null;
     this.abort = new AbortController();
@@ -16,6 +24,11 @@ export class ProjectPreview {
       { type: "button", onclick: () => this.start() },
       "Try website preview",
     );
+    this.caseStudyButton = el("button", {
+      type: "button",
+      class: "preview-case-toggle",
+      onclick: () => this.showCaseStudy(!this.caseStudyVisible),
+    }, "Show case study");
     const buttons = el("div", {
       class: "preview-modes",
       role: "group",
@@ -43,21 +56,30 @@ export class ProjectPreview {
     });
     this.window = el("div", { class: "preview-window" });
     this.viewport.append(this.window);
+    const hasImages = (record.media ?? []).some((media) => media.type === "image"),
+      hasRepository = (record.links ?? []).some((link) => /(?:github|gitlab)\.com/i.test(link.url));
+    const notes = [];
+    if (!hasImages) notes.push("No project screenshots were supplied.");
+    if (!hasRepository) notes.push("No public source-repository link was supplied.");
     this.fallback = el(
       "div",
       { class: "preview-fallback" },
       el("span", { class: "eyebrow" }, "CASE STUDY ALWAYS AVAILABLE"),
       el("h3", {}, record.title),
       el("p", {}, record.summary),
-      el(
-        "p",
-        { class: "muted" },
-        "Walkthrough not supplied. No project screenshots or source-repository link have been supplied.",
-      ),
+      ...(record.sections ?? []).map((section) => {
+        const details = el("section", {}, el("h4", {}, section.heading ?? "Project details"));
+        if (section.content) details.append(el("p", {}, section.content));
+        if (section.bullets?.length)
+          details.append(el("ul", {}, ...section.bullets.map((bullet) => el("li", {}, bullet))));
+        return details;
+      }),
+      notes.length ? el("p", { class: "muted" }, notes.join(" ")) : null,
     );
     this.window.append(this.fallback);
-    host.append(buttons, this.status, this.retry, this.viewport);
+    host.append(buttons, this.status, this.retry, this.caseStudyButton, this.viewport);
     this.setMode(this.mode);
+    this.showCaseStudy(true);
     this.setState(navigator.onLine ? "idle" : "offline");
     window.addEventListener(
       "offline",
@@ -82,6 +104,7 @@ export class ProjectPreview {
           return;
         clearTimeout(this.loadTimer);
         this.setState("ready");
+        this.showCaseStudy(false);
       },
       options,
     );
@@ -89,11 +112,12 @@ export class ProjectPreview {
   setMode(mode) {
     this.mode = mode;
     const [w, h] = {
-      desktop: [1280, 800],
+      desktop: this.inWorld ? [1080, 640] : [1280, 800],
       tablet: [768, 1024],
       mobile: [390, 844],
     }[mode];
-    this.window.style.width = `${w}px`;
+    this.frameWidth = w;
+    this.window.style.width = this.frame && !this.caseStudyVisible ? w + "px" : "100%";
     this.window.style.minHeight = "300px";
     this.window.dataset.viewport = `${w}×${h}`;
     if (this.frame) {
@@ -110,7 +134,7 @@ export class ProjectPreview {
     this.state = state;
     this.host.dataset.previewState = state;
     this.status.textContent = {
-      idle: "External preview is optional. The case study remains available below.",
+      idle: "External preview is optional. The published case study stays available.",
       loading:
         "Loading external website. Its availability has not been confirmed.",
       unconfirmed:
@@ -127,6 +151,18 @@ export class ProjectPreview {
       : "Retry preview";
     this.retry.disabled =
       state === "loading" || state === "offline" || !this.config;
+    if (["timeout", "blocked", "offline"].includes(state)) this.showCaseStudy(true);
+  }
+  showCaseStudy(show) {
+    this.caseStudyVisible = Boolean(show) || !this.frame;
+    this.caseStudyButton.hidden = !this.frame;
+    this.window.style.width = this.caseStudyVisible ? "100%" : this.frameWidth + "px";
+    this.fallback.hidden = this.frame ? !this.caseStudyVisible : false;
+    if (this.frame) this.frame.hidden = this.caseStudyVisible;
+    this.caseStudyButton.textContent = this.caseStudyVisible
+      ? "Show website screen"
+      : "Show case study";
+    this.host.dataset.caseStudy = String(this.caseStudyVisible);
   }
   start() {
     this.clearFrame();
@@ -176,6 +212,10 @@ export class ProjectPreview {
     this.window.prepend(this.frame);
     this.setMode(this.mode);
     this.setState("loading");
+    // Keep the published record visible while a remote iframe is unverified.
+    // Visitors opt into the live frame, so a slow or blocked site never leaves
+    // the workstation screen blank.
+    this.showCaseStudy(true);
     this.loadTimer = setTimeout(() => {
       if (attempt === this.attempt && this.state === "loading")
         this.setState("timeout");

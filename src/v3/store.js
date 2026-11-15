@@ -241,9 +241,13 @@ export class ContentStore {
       if (!user?.id || !/^[0-9a-f-]{36}$/i.test(user.id)) throw new Error('The service returned an invalid user.');
       const owners = await this.request(`/rest/v1/portfolio_owners?user_id=eq.${encodeURIComponent(user.id)}&select=user_id`);
       if (!owners.some(owner => owner.user_id === user.id)) throw new Error('This account is not an authorized portfolio owner.');
+      await this.prepareOwnerSession?.(user);
       this.user = user;
-      const drafts = await this.request('/rest/v1/portfolio_drafts?id=eq.portfolio&select=snapshot', { owner: true });
-      if (drafts[0]?.snapshot) this.draft = migrateSnapshot(drafts[0].snapshot);
+      if (this.loadOwnerDraft) await this.loadOwnerDraft();
+      else {
+        const drafts = await this.request('/rest/v1/portfolio_drafts?id=eq.portfolio&select=snapshot', { owner: true });
+        if (drafts[0]?.snapshot) this.draft = migrateSnapshot(drafts[0].snapshot);
+      }
       this.emit();
       return clone(user);
     } catch (error) {

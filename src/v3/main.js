@@ -258,7 +258,9 @@ async function renderRoute() {
     try {
       const { mountStudio } = await import('./studio.js');
       if (token !== renderToken) return;
-      studioCleanup = await mountStudio(app, { store, snapshot, onExit: () => go('home') }) || (() => {});
+      studioCleanup = await mountStudio(app, { store, snapshot, onExit: () => go('home'),
+        loadGraphEngine: () => import('./engine/SceneEngine.js'),
+      }) || (() => {});
     } catch (err) { app.replaceChildren(el('main', { class: 'fatal-error' }, el('h1', {}, 'Studio could not open'), el('p', {}, err.message), link('Return to portfolio', '#/home'))); }
     return;
   }
@@ -283,7 +285,7 @@ async function renderRoute() {
     content.replaceChildren(makeHero(route.world), sceneControls, renderCards(route.world));
     if(route.world==='resume'){
       resumeCleanup?.();
-      const upload=resumeUpload({result:resumeResult,onReady:result=>{resumeResult=result;engine?.setData(result.graph);lastWorld=null;if(route.slug)go('resume');else renderRoute().catch(showFailure);},onClear:()=>{resumeResult=null;engine?.setData(sceneSnapshot());lastWorld=null;go('resume');renderRoute().catch(showFailure);}});
+      const upload=resumeUpload({result:resumeResult,onReady:result=>{resumeResult=result;engine?.setData(result.graph);lastWorld=null;if(route.slug)go('resume');else renderRoute().catch(showFailure);},onClear:()=>{resumeResult=null;engine?.dispose();engine=null;sceneToken++;lastWorld=null;go('resume');renderRoute().catch(showFailure);}});
       resumeCleanup=upload.dispose;content.prepend(upload.element);
       content.classList.toggle('resume-empty',!resumeResult);
       if(resumeResult){content.querySelector('.hero h1').textContent='Your extracted network.';content.querySelector('.hero-description').textContent='Select a node to inspect its source text. This graph is private and temporary.';}
@@ -299,7 +301,10 @@ async function renderRoute() {
   }
   // A second route may arrive while the first is importing the renderer.
   // Every route awaits the same initialization before choosing branch/dialog UI.
-  if (!engine) await startScene();
+  // The empty resume route intentionally has no visible scene. Do not create
+  // and suspend a renderer inside display:none; create it after a real document
+  // supplies nodes, so its first frame and projected labels start in-view.
+  if (!engine && (route.world !== 'resume' || resumeResult)) await startScene();
   if (token !== renderToken) return;
   document.title = `${route.world === 'home' ? snapshot.profile.title : route.world[0].toUpperCase() + route.world.slice(1)} — ${snapshot.profile.name}`;
   if (route.slug) {
@@ -316,6 +321,7 @@ async function renderRoute() {
     content.querySelector('.hero')?.classList.remove('branch-active','branch-compact');
     if(wasFocused||(previous?.slug&&previous.world===route.world)){engine?.resetCamera();window.scrollTo({top:0,behavior:'instant'});}
   }
+  engine?.refreshVisibility();
 }
 window.addEventListener('keydown', event => {
   const current=parseRoute();

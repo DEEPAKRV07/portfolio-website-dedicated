@@ -15,8 +15,17 @@ export function element(tag, attrs = {}, ...children) {
 }
 export function safeLink(url) {
   try {
-    const u = new URL(url, location.href);
-    return u.protocol === "https:" ? u.href : null;
+    if (typeof url !== "string" || /[\r\n]/.test(url)) return null;
+    const raw = url.trim();
+    if (/^mailto:[^\s@]+@[^\s@]+\.[^\s@]+$/i.test(raw)) return raw;
+    const decoded = raw.replace(/%2e/gi, ".").replace(/%5c/gi, "\\");
+    if (decoded.split(/[\\/]/).includes("..")) return null;
+    const u = new URL(raw, location.href);
+    if (u.username || u.password) return null;
+    if (u.protocol === "https:") return u.href;
+    if ((u.protocol === "http:" || u.protocol === "https:") && u.origin === location.origin)
+      return u.href;
+    return null;
   } catch {
     return null;
   }

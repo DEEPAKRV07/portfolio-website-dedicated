@@ -102,9 +102,7 @@ export class SceneEngine {
     this.resizeObserver.observe(container);
     if (globalThis.IntersectionObserver) {
       this.intersectionObserver = new IntersectionObserver(([entry]) => {
-        this.visible = entry.isIntersecting;
-        if (!this.visible) this.stop();
-        else { this.lastFrameTime = 0; this.invalidate(); }
+        this.setVisibility(entry.isIntersecting);
       }, { rootMargin: '100px' });
       this.intersectionObserver.observe(container);
     }
@@ -629,6 +627,26 @@ export class SceneEngine {
   stop() {
     if (this.frame) cancelAnimationFrame(this.frame);
     this.frame = null;
+  }
+
+  setVisibility(visible) {
+    this.visible = Boolean(visible) && !document.hidden;
+    if (!this.visible) this.stop();
+    else { this.lastFrameTime = 0; this.invalidate(); }
+  }
+
+  // A hidden resume workspace can become visible without replacing its scene
+  // host. Recheck synchronously after that transition instead of waiting for
+  // an IntersectionObserver delivery before entrance labels can finish.
+  refreshVisibility() {
+    if (this.disposed) return;
+    const bounds = this.container.getBoundingClientRect();
+    const style = getComputedStyle(this.container);
+    const visible = style.display !== 'none' && style.visibility !== 'hidden'
+      && bounds.width > 1 && bounds.height > 1
+      && bounds.bottom > -100 && bounds.top < innerHeight + 100
+      && bounds.right > -100 && bounds.left < innerWidth + 100;
+    this.setVisibility(visible);
   }
 
   render(time) {

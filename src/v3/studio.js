@@ -1,5 +1,4 @@
 import './studio.css';
-import { SceneEngine } from './engine/SceneEngine.js';
 import { syncSkillRelationships } from './skillsGraph.js';
 import { safeUrl, validateSnapshot } from './schema.js';
 import { createMediaResolver } from './localMedia.js';
@@ -35,7 +34,8 @@ const field = (label, name, value, opts = {}) => {
 };
 
 /** The editor and the public portfolio share the same content snapshot and scene engine. */
-export async function mountStudio(container, { store, snapshot, onExit = () => {} }) {
+export async function mountStudio(container, { store, snapshot, onExit = () => {}, onPreview, renderWorkshopEditor, resolveHosted, loadGraphEngine }) {
+  const foundry = !loadGraphEngine;
   let data = clone(store.getDraft?.() || snapshot);
   let currentType = 'project';
   let selectedId = data.records.find((record) => record.type === currentType)?.id || null;
@@ -46,7 +46,7 @@ export async function mountStudio(container, { store, snapshot, onExit = () => {
   let world = 'projects';
   let nodeId = data.nodes.find((node) => node.world === world)?.id || null;
   let engine = null;
-  const mediaResolver = createMediaResolver();
+  const mediaResolver = createMediaResolver(resolveHosted);
   const hydrateMedia = () => { container.querySelectorAll('[data-media-source]').forEach(element => { const source = safeUrl(element.dataset.mediaSource, { media: true }); if (source) mediaResolver.resolve(source).then(url => { if (element.isConnected) element.src = url; }).catch(() => { element.alt = 'Media missing from this browser. Reattach the file.'; }); }); };
   const mediaObserver = new MutationObserver(hydrateMedia);
   mediaObserver.observe(container, { childList: true, subtree: true });
@@ -129,12 +129,13 @@ export async function mountStudio(container, { store, snapshot, onExit = () => {
     if (!capabilities.canEdit) { container.innerHTML = `<main class="studio-login"><div class="studio-login-card"><p class="studio-eyebrow">PORTFOLIO STUDIO</p><h1>Owner workspace</h1><p>Cloud editing is not configured for this deployment. Run the local development workspace to edit drafts, or configure Supabase authentication and publishing.</p>${button('exit', 'Back to portfolio')}</div></main>`; return; }
     container.innerHTML = `
       <header class="studio-topbar">
-        <a class="studio-brand" href="#/admin" aria-label="Portfolio Studio"><span class="studio-mark">D<span>·</span></span><span>PORTFOLIO <b>STUDIO</b><small>CONTENT & SCENE WORKSPACE</small></span></a>
+        <a class="studio-brand" href="${foundry ? '?studio' : '#/admin'}" aria-label="Portfolio Studio"><span class="studio-mark">D<span>·</span></span><span>${foundry ? 'FOUNDRY' : 'PORTFOLIO'} <b>STUDIO</b><small>CONTENT & SCENE WORKSPACE</small></span></a>
         <div class="studio-save-indicator"><i></i><span data-save-state>${dirty ? 'Unsaved changes' : 'Draft workspace'}</span></div>
         <div class="studio-toolbar">
           ${button('undo', '↶', 'aria-label="Undo last edit" title="Undo (Ctrl+Z)"')}
           ${button('redo', '↷', 'aria-label="Redo last edit" title="Redo (Ctrl+Shift+Z)"')}
           ${button('save', 'Save draft')}
+          ${onPreview ? button('preview-draft', 'Preview draft') : ''}
           ${button('publish', 'Publish <span aria-hidden="true">↗</span>', '', 'studio-primary')}
           ${button('exit', 'View portfolio', '', 'studio-quiet')}
         </div>
@@ -143,7 +144,7 @@ export async function mountStudio(container, { store, snapshot, onExit = () => {
         <aside class="studio-sidebar" aria-label="Studio navigation">
           <p class="studio-eyebrow">WORKSPACE</p>
           <button type="button" class="studio-nav ${mode === 'content' ? 'active' : ''}" data-action="content"><span>▤</span> Content library <i>${data.records.length}</i></button>
-          <button type="button" class="studio-nav ${mode === 'graph' ? 'active' : ''}" data-action="graph"><span>⌘</span> Scene & connections <i>${data.nodes.length}</i></button>
+          ${foundry ? (renderWorkshopEditor ? '<button type="button" class="studio-nav" data-action="workshop">Workshop layout</button>' : '') : `<button type="button" class="studio-nav ${mode === 'graph' ? 'active' : ''}" data-action="graph"><span>⌘</span> Scene & connections <i>${data.nodes.length}</i></button>`}
           <button type="button" class="studio-nav ${mode === 'profile' ? 'active' : ''}" data-action="profile"><span>◎</span> Identity & profile</button>
           <p class="studio-eyebrow studio-collection-heading">COLLECTIONS</p>
           <div class="studio-collections">${TYPES.map(([type, label, icon]) => `<button type="button" class="studio-nav ${mode === 'content' && currentType === type ? 'active' : ''}" data-action="collection" data-type="${type}"><span>${icon}</span>${label}<i>${data.records.filter((r) => r.type === type).length}</i></button>`).join('')}</div>
@@ -174,6 +175,10 @@ export async function mountStudio(container, { store, snapshot, onExit = () => {
       const action = item.dataset.action;
       item.classList.toggle('active', action === mode || (action === 'collection' && mode === 'content' && item.dataset.type === currentType));
     });
+    if (mode === 'workshop' && renderWorkshopEditor) {
+      renderWorkshopEditor(main, data, layout => changed(() => { data.settings.workshop = layout; }), store);
+      return;
+    }
     if (mode === 'graph') { renderGraph(main); return; }
     if (mode === 'profile') { renderProfile(main); return; }
     const records = filteredRecords();
@@ -239,20 +244,25 @@ export async function mountStudio(container, { store, snapshot, onExit = () => {
     const related = data.records.filter((r) => (item.relatedIds || []).includes(r.id));
     const available = data.records.filter((r) => r.id !== item.id && !(item.relatedIds || []).includes(r.id) && r.status !== 'archived');
     const nodes = data.nodes.filter((n) => n.contentId === item.id);
-    return `<div class="studio-section-heading"><div><h3>Connected content</h3><p>Associate skills, projects, experience, and related stories.</p></div></div><div class="studio-inline-controls"><label for="studio-related-record">Related record</label><select id="studio-related-record" data-related-record>${options(available.map((r) => [r.id, `${human(r.type)} · ${r.title}`]), '')}</select>${button('add-relation', '+ Connect', available.length ? '' : 'disabled')}</div><div class="studio-related-list">${related.map((r) => `<div><span><small>${escape(r.type)}</small><strong>${escape(r.title)}</strong></span>${button('remove-relation', '×', `data-id="${escape(r.id)}" aria-label="Remove relation to ${escape(r.title)}"`, 'studio-quiet')}</div>`).join('') || '<p class="studio-hint">No related records. Connect a skill to show the technology behind a project.</p>'}</div><div class="studio-section-heading"><div><h3>Scene presence</h3><p>Each node places this record inside an explorable world.</p></div>${button('add-record-node', '+ Create node')}</div>${nodes.map((n) => `<div class="studio-node-summary"><span><small>${escape(n.world)} WORLD</small><strong>${escape(n.label)}</strong></span><em>${n.visible === false ? 'Hidden' : 'Visible'}</em>${button('open-node', 'Edit in scene ↗', `data-id="${escape(n.id)}"`)}</div>`).join('') || '<p class="studio-hint">This record has no scene node. It remains available in the content collection.</p>'}`;
+    const connections = `<div class="studio-section-heading"><div><h3>Connected content</h3><p>Associate skills, projects, experience, and related stories.</p></div></div><div class="studio-inline-controls"><label for="studio-related-record">Related record</label><select id="studio-related-record" data-related-record>${options(available.map((r) => [r.id, `${human(r.type)} · ${r.title}`]), '')}</select>${button('add-relation', '+ Connect', available.length ? '' : 'disabled')}</div><div class="studio-related-list">${related.map((r) => `<div><span><small>${escape(r.type)}</small><strong>${escape(r.title)}</strong></span>${button('remove-relation', '×', `data-id="${escape(r.id)}" aria-label="Remove relation to ${escape(r.title)}"`, 'studio-quiet')}</div>`).join('') || '<p class="studio-hint">No related records. Connect a skill to show the technology behind a project.</p>'}</div>`;
+    if (foundry) return connections;
+    return connections + `<div class="studio-section-heading"><div><h3>Scene presence</h3><p>Each node places this record inside an explorable world.</p></div>${button('add-record-node', '+ Create node')}</div>${nodes.map((n) => `<div class="studio-node-summary"><span><small>${escape(n.world)} WORLD</small><strong>${escape(n.label)}</strong></span><em>${n.visible === false ? 'Hidden' : 'Visible'}</em>${button('open-node', 'Edit in scene ↗', `data-id="${escape(n.id)}"`)}</div>`).join('') || '<p class="studio-hint">This record has no scene node. It remains available in the content collection.</p>'}`;
   }
   function renderProfile(main) {
     const profile = data.profile || {};
     main.innerHTML = `<div class="studio-page-heading"><div><p class="studio-eyebrow">THE PERSON BEHIND THE WORK</p><h1>Identity & profile</h1><p>Your introduction, contact details, and resume.</p></div></div><section class="studio-profile-card"><div class="studio-fields">${field('Display name', 'name', profile.name, { scope: 'profile', required: true, wide: true })}${field('Professional headline', 'title', profile.title, { scope: 'profile', wide: true })}${field('Short introduction', 'summary', profile.summary, { scope: 'profile', area: true, wide: true, rows: 5 })}${field('Email', 'email', profile.email, { scope: 'profile', type: 'email' })}${field('Location', 'location', profile.location, { scope: 'profile' })}${field('GitHub URL', 'githubUrl', profile.githubUrl, { scope: 'profile' })}${field('LinkedIn URL', 'linkedinUrl', profile.linkedinUrl, { scope: 'profile' })}${field('Resume URL', 'resumeUrl', profile.resumeUrl, { scope: 'profile', wide: true, hint: 'Use a PDF URL or an existing public asset path.' })}</div></section>`;
   }
-  function renderGraph(main) {
+  async function renderGraph(main) {
     if (!nodeId || !data.nodes.some((n) => n.id === nodeId && n.world === world)) nodeId = data.nodes.find((n) => n.world === world)?.id || null;
     main.innerHTML = `<div class="studio-page-heading"><div><p class="studio-eyebrow">DESIGN YOUR CONSTELLATION</p><h1>Scene & connections</h1><p>Arrange the same world your visitors explore.</p></div>${button('add-node', '+ Add node', '', 'studio-primary')}</div>
       <div class="studio-scene-toolbar"><label for="studio-world">World</label><select id="studio-world" data-world>${options(worlds(), world)}</select><label for="studio-layout">Layout</label><select id="studio-layout" data-layout>${options(['network', 'radial', 'hierarchical', 'timeline', 'force', 'manual'], data.settings.layouts[world] || 'radial')}</select>${button('recalculate', 'Recalculate')}${button('reset-layout', 'Reset positions')}${button('reset-camera', 'Frame scene')}</div>
       <div class="studio-graph-grid"><section class="studio-scene-panel" aria-label="Interactive scene preview"><div class="studio-scene-canvas"></div><div class="studio-scene-caption"><span><i></i> LIVE SCENE PREVIEW</span><p data-scene-status>Loading scene…</p><small>Drag a node to place it. Drag empty space to orbit. Scroll to zoom.</small></div><div class="studio-scene-nodes"><label for="studio-node-picker">Selected node</label><select id="studio-node-picker" data-node-picker><option value="">Choose a node</option>${options(data.nodes.filter((n) => n.world === world).map((n) => [n.id, n.label || n.id]), nodeId)}</select></div></section><aside class="studio-node-inspector" aria-label="Scene node inspector">${renderNode()}</aside></div>`;
     try {
+      const canvas = main.querySelector('.studio-scene-canvas');
+      const { SceneEngine } = await loadGraphEngine();
+      if (disposed || !canvas.isConnected) return;
       engine = new SceneEngine({
-        container: main.querySelector('.studio-scene-canvas'),
+        container: canvas,
         editable: true,
         onSelect: (nextId) => { nodeId = nextId; refreshNodeInspector(); },
         onStatus: ({ message }) => { const el = container.querySelector('[data-scene-status]'); if (el) el.textContent = message; },
@@ -392,6 +402,19 @@ export async function mountStudio(container, { store, snapshot, onExit = () => {
         item[parent][child] = value;
         if (key === 'layout.mode') item.layout.position = value === 'auto' ? null : item.layout.position || [0, 0, 0];
       } else item[key] = key === 'parentId' && !value ? null : value;
+      if (foundry && scope === 'profile') {
+        const about = data.records.find(r => r.id === 'profile');
+        const profileField = { name:'title', title:'subtitle', summary:'summary' }[key];
+        if (about && profileField) about[profileField] = value;
+        const contactId = { email:'email', resumeUrl:'resume', githubUrl:'github', linkedinUrl:'linkedin' }[key];
+        const contact = data.records.find(r => r.id === contactId);
+        if (contact) {
+          const url = key === 'email' ? (value ? 'mailto:' + value : '') : value;
+          if (contact.links[0]) contact.links[0].url = url;
+          if (key === 'email') { contact.summary = value; contact.subtitle = value; data.profile.emailUrl = url; }
+          if (key === 'resumeUrl' && about?.links[0]) about.links[0].url = url;
+        }
+      }
       if(scope==='node'&&key==='parentId'&&item.graphRole==='technology'){
         const parent=data.nodes.find(n=>n.id===value&&n.graphRole==='domain');
         if(parent)data.records.find(r=>r.id===item.contentId).category=parent.contentId;
@@ -411,9 +434,11 @@ export async function mountStudio(container, { store, snapshot, onExit = () => {
     const index = Number(target.dataset.index);
     const item = record();
     switch (action) {
+      case 'preview-draft': if (onPreview && (!dirty || await save())) onPreview(); break;
       case 'exit': if (dirty && !(await save())) break; onExit(); break;
       case 'content': mode = 'content'; renderWorkspace(); break;
-      case 'graph': mode = 'graph'; renderWorkspace(); break;
+      case 'workshop': if (renderWorkshopEditor) { mode = 'workshop'; renderWorkspace(); } break;
+      case 'graph': if (foundry) break; mode = 'graph'; renderWorkspace(); break;
       case 'profile': mode = 'profile'; renderWorkspace(); break;
       case 'collection': currentType = target.dataset.type; mode = 'content'; selectedId = null; query = ''; statusFilter = 'all'; tab = 'details'; renderWorkspace(); break;
       case 'select-record': selectedId = target.dataset.id; tab = 'details'; refreshRecordList(); container.querySelector('.studio-editor').innerHTML = renderRecord(); break;
@@ -468,7 +493,7 @@ export async function mountStudio(container, { store, snapshot, onExit = () => {
       }
       case 'remove-relation': changed(() => { item.relatedIds = item.relatedIds.filter((r) => r !== target.dataset.id); }, { render: true }); break;
       case 'add-record-node': addNode(item.id, item.type === 'section' ? item.id : item.type === 'project' ? 'projects' : item.type === 'skill' || item.type === 'category' ? 'skills' : WORLDS.includes(item.type) ? item.type : 'about'); break;
-      case 'open-node': nodeId = target.dataset.id; world = node().world; mode = 'graph'; renderWorkspace(); break;
+      case 'open-node': if (foundry) break; nodeId = target.dataset.id; world = node().world; mode = 'graph'; renderWorkspace(); break;
       case 'add-node': showDialog('Add a scene node', `<p>Place an existing content record inside the <strong>${escape(world)}</strong> world.</p><label for="studio-node-content">Content record</label><select id="studio-node-content" data-new-node-content>${options(data.records.filter((r) => r.status !== 'archived').map((r) => [r.id, `${human(r.type)} · ${r.title}`]), '')}</select>`, [{ action: 'confirm-add-node', label: 'Create node', primary: true }]); break;
       case 'confirm-add-node': { const contentId = container.querySelector('[data-new-node-content]').value; closeDialog(); addNode(contentId); break; }
       case 'delete-node': {

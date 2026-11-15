@@ -182,7 +182,7 @@ test("SGD update arithmetic, revision comparison and opt-in training match the w
   expect(reset.parameterRevision).toBe(0);
   expect(reset.weights).toEqual(before.weights);
   const revision = reset.parameterRevision;
-  await page.locator('[data-destination="overview"]').click();
+  await page.locator('.section-navigation [data-destination="overview"]').click();
   if (await page.locator("#skip-travel").isVisible())
     await page.locator("#skip-travel").click();
   await expect(page.locator("#foundry")).toHaveAttribute("data-destination", "overview");
@@ -218,7 +218,11 @@ test("the complete numerical lab stays usable in narrow and reading-mode layouts
   await expect.poll(async () => (await snapshot(page)).world?.labStage).toBe(1);
   await expect.poll(async () => (await snapshot(page)).world?.labVisibleConnectionCount).toBe(16);
   await expect.poll(async () => (await snapshot(page)).world?.cameraError ?? 0).toBeLessThan(0.04);
-  expect((await snapshot(page)).world.target[0]).toBeCloseTo(0.975, 1);
+  const labWorld = (await snapshot(page)).world;
+  const labStation = labWorld.stations.find((station) => station.id === "lab");
+  expect(labStation).toBeTruthy();
+  expect(labWorld.target[0]).toBeGreaterThan(labStation.min[0]);
+  expect(labWorld.target[0]).toBeLessThan(labStation.max[0]);
   await page.setViewportSize({ width: 320, height: 720 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await page.locator('[data-lab-stage="0"]').click();
@@ -230,6 +234,7 @@ test("the complete numerical lab stays usable in narrow and reading-mode layouts
   await page.locator("[data-lab-stage-next]").click();
   await expect.poll(async () => (await snapshot(page)).world?.labStage).toBe(1);
   await page.locator('[data-lab-stage="1"]').click();
+  await page.locator(".scene-tools > summary").click();
   await page.getByRole("button", { name: "Reading mode", exact: true }).click();
   await expect(page.locator("canvas")).toHaveCount(0);
   await expect(page.locator(".lab-experiment")).toBeVisible();

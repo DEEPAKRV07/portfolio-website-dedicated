@@ -1,6 +1,6 @@
 import { chromium, expect } from "@playwright/test";
 import fs from "node:fs/promises";
-const out = "docs/neural-foundry/phase1",
+const out = process.env.FOUNDRY_EVIDENCE_DIR || "docs/neural-foundry/candidate",
   browser = await chromium.launch({ channel: "msedge", headless: true }),
   runs = [];
 for (const [name, width, height, mbps, latency, cpu] of [
@@ -76,7 +76,7 @@ for (const [name, width, height, mbps, latency, cpu] of [
     };
   });
   const initialBytes = transfer;
-  await page.locator('button[data-destination="kaatchi"]').click();
+  await page.locator('.section-navigation [data-destination="kaatchi"]').click();
   await expect(page.locator("#foundry")).toHaveAttribute(
     "data-navigation",
     "docked",
@@ -113,7 +113,7 @@ for (const [name, width, height, mbps, latency, cpu] of [
     paints,
     initialEncodedBytes: initialBytes,
     cameraErrorAfterSettleWorldUnits: state.world.cameraError,
-    world: state.world,
+    world: Object.fromEntries(["pixelRatio", "drawCalls", "triangles", "textureBytes", "p95FrameMs", "frameSamples", "geometries", "textures"].map(key => [key,state.world[key]])),
     renderer: debug,
     errors,
     responses,

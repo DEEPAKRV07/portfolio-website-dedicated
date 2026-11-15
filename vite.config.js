@@ -6,6 +6,10 @@ export default defineConfig({
   server: {
     watch: {
       ignored: [
+        '**/dist/**',
+        '**/dist-foundry/**',
+        '**/test-results/**',
+        '**/tmp/**',
         '**/refimgs/**',
         '**/.git/**',
         '**/*.zip',

@@ -1,8 +1,8 @@
 import { el } from './dom.js';
 import { safeUrl } from './schema.js';
 import { createMediaResolver } from './localMedia.js';
-export function mediaGallery(items = []) {
-  const resolver = createMediaResolver();
+export function mediaGallery(items = [], resolveHosted) {
+  const resolver = createMediaResolver(resolveHosted);
   const visible = [...items].filter(m => m.visible !== false).sort((a, b) => (a.order || 0) - (b.order || 0));
   const section = el('section', { class: 'media-gallery', 'aria-label': 'Project media' });
   section.disposeMedia = () => resolver.dispose();

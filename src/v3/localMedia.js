@@ -35,11 +35,11 @@ export async function readLocalMedia(source) {
     });
   } finally { database.close(); }
 }
-export function createMediaResolver() {
+export function createMediaResolver(resolveHosted = source => source) {
   const owned = new Map(); let disposed = false;
   return {
     async resolve(source) {
-      if (!LOCAL_MEDIA.test(source)) return source;
+      if (!LOCAL_MEDIA.test(source)) return resolveHosted(source);
       if (owned.has(source)) return owned.get(source);
       const blob = await readLocalMedia(source);
       if (disposed) throw new Error('Media view was closed.');

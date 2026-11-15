@@ -26,7 +26,7 @@ function connectionLabel(edge) {
 export function mountNeuralLab(
   host,
   controller,
-  { onSelection = () => {}, onStageChange = () => {} } = {},
+  { onSelection = () => {}, onStageChange = () => {}, initialStage = 0 } = {},
 ) {
   let selectedUnit = 0;
   let selectedEdge = XOR_CONNECTIONS[0].id;
@@ -607,6 +607,7 @@ export function mountNeuralLab(
     }
   }
 
+  if (initialStage) setStage(initialStage, { announceChange: false });
   const unsubscribe = controller.subscribe?.(render);
   if (controller.snapshot()) render(controller.snapshot());
   return {

@@ -53,8 +53,8 @@ export function validateWorld(data) {
       throw Error("Invalid waypoint");
   for (const p of data.places) {
     if (
-      !["arrival", "workstation", "lab"].includes(p.kind) ||
-      !["overview", "openProject", "openLab"].includes(p.action)
+      !["arrival", "workstation", "lab", "developer", "archive"].includes(p.kind) ||
+      !["overview", "openProject", "openLab", "openDeveloper", "openSection"].includes(p.action)
     )
       throw Error("Unsupported station preset or interaction");
     if (
@@ -66,6 +66,8 @@ export function validateWorld(data) {
       throw Error("Invalid transform/bounds");
     if (p.recordId && !recs.has(p.recordId))
       throw Error("Dangling record reference");
+    if (p.recordIds?.some((id) => !recs.has(id)))
+      throw Error("Dangling station record reference");
     if (!data.docks.some((d) => d.id === p.dockId && d.placeId === p.id))
       throw Error("Missing station dock");
   }

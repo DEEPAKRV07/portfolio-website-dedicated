@@ -14,7 +14,7 @@ const context = await browser.newContext({
 });
 const page = await context.newPage(),
   steps = [];
-const choose = (id) => page.locator(`button[data-destination="${id}"]`).click();
+const choose = (id) => page.locator(`a[data-destination="${id}"]`).click();
 const note = async (label) =>
   steps.push({
     label,

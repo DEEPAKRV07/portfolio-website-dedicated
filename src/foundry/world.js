@@ -1,13 +1,17 @@
 import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { CSS3DObject, CSS3DRenderer } from "three/addons/renderers/CSS3DRenderer.js";
 import { materials, makeRoom, makeStation, makeRover } from "./geometry.js";
 import { ROVER_RADIUS } from "./navigation.js";
 import { createLabNetwork } from "./lab-geometry.js";
+import { courtyardSurround } from "./finishes.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 export class WorldRuntime {
-  constructor(host, data, { onSelect, onManual, onLabSelect, labels }) {
+  constructor(host, data, { onSelect, onManual, onLabSelect, labels, resolveHosted }) {
     this.host = host;
     this.data = data;
+    this.resolveExhibitMedia = resolveHosted;
     this.labels = labels;
     this.onManual = onManual;
     this.onLabSelect = onLabSelect;
@@ -17,6 +21,11 @@ export class WorldRuntime {
     this.motion = true;
     this.mobile = host.clientWidth < 700;
     this.screenActive = false;
+    this.screenFocused = false;
+    this.cssRenderer = null;
+    this.screenObject = null;
+    this.screenDisplay = null;
+    this.pendingScreen = null;
     this.gestures = false;
     this.targetId = "overview";
     this.activeRelations = [];
@@ -37,17 +46,26 @@ export class WorldRuntime {
     this.renderer.setClearColor(0xf2eee6);
     this.renderer.outputColorSpace = T.SRGBColorSpace;
     this.renderer.toneMapping = T.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.16;
+    this.renderer.toneMappingExposure = 0.99;
     this.renderer.shadowMap.enabled = !this.mobile;
     this.renderer.shadowMap.type = T.PCFShadowMap;
     canvas.tabIndex = 0;
     canvas.setAttribute(
       "aria-label",
-      "3D workshop. Select a destination with the buttons. Arrow keys orbit, plus and minus zoom, R resets.",
+      "3D workshop. Select a station to travel. Arrow keys change destinations, plus and minus zoom, and R resets the view.",
     );
     host.prepend(canvas);
     this.scene = new T.Scene();
-    this.scene.background = new T.Color(0xf2eee6);
+    this.scene.background = new T.Color(0xe4e9e7);
+    this.scene.fog = new T.Fog(0xdfe6e6, 55, 115);
+    const studioLight = new RoomEnvironment();
+    const generator = new T.PMREMGenerator(this.renderer);
+    this.lightProbe = generator.fromScene(studioLight, 0.04, 0.1, 100, { size: this.mobile ? 64 : 128 });
+    studioLight.dispose();
+    generator.dispose();
+    this.scene.environment = this.lightProbe.texture;
+    this.scene.environmentIntensity = 0.62;
+    this.scene.add(courtyardSurround(this.mobile));
     this.camera = new T.PerspectiveCamera(38, 1, 0.1, 180);
     this.camera.position.set(21, 23, 28);
     this.controls = new OrbitControls(this.camera, canvas);
@@ -64,10 +82,10 @@ export class WorldRuntime {
       this.onManual?.();
     });
     this.controls.addEventListener("change", () => this.clampCamera());
-    const hemi = new T.HemisphereLight(0xffffff, 0x8c93a0, 2.5);
+    const hemi = new T.HemisphereLight(0xd8e6fa, 0xae8868, 1.06);
     this.scene.add(hemi);
-    const sun = new T.DirectionalLight(0xfff3df, 4.1);
-    sun.position.set(-6, 14, 9);
+    const sun = new T.DirectionalLight(0xffddb0, 3.05);
+    sun.position.set(-11, 10, -7);
     sun.castShadow = true;
     sun.shadow.mapSize.set(1024, 1024);
     Object.assign(sun.shadow.camera, {
@@ -80,7 +98,7 @@ export class WorldRuntime {
     });
     sun.shadow.normalBias = 0.03;
     this.scene.add(sun);
-    const fill = new T.DirectionalLight(0xd6e1ff, 1.5);
+    const fill = new T.DirectionalLight(0xd6e1ff, 0.74);
     fill.position.set(10, 7, -6);
     this.scene.add(fill);
     this.mats = materials();
@@ -123,28 +141,79 @@ export class WorldRuntime {
     this.semanticGroup = new T.Group();
     this.scene.add(this.semanticGroup);
     this.semanticPaths = [];
-    for (const [i, e] of data.relationships.entries()) {
-      const p = data.places.find((p) => p.recordId === e.source);
-      if (!p) continue;
-      const start = new T.Vector3(...p.position).add(new T.Vector3(0, 3.2, 0)),
-        end = start
-          .clone()
-          .add(new T.Vector3(1.7, 0.2 + i * 0.32, -1 + i * 0.4));
+    const placeByRecord = new Map();
+    for (const place of data.places)
+      for (const id of [place.recordId, ...(place.recordIds ?? [])])
+        if (id) placeByRecord.set(id, place);
+    const relationSlots = new Map();
+    const worldPoint = (place, x, y, z) =>
+      new T.Vector3(...place.position).add(
+        new T.Vector3(x, y, z).applyAxisAngle(
+          new T.Vector3(0, 1, 0),
+          place.yaw,
+        ),
+      );
+    const pathwayMaterial = new T.MeshBasicMaterial({
+      color: 0xaa5834,
+      transparent: true,
+      opacity: 0.62,
+    });
+    const pulseMaterial = new T.MeshBasicMaterial({ color: 0x365bd6 });
+    const markerGeometry = new T.OctahedronGeometry(0.075, 0);
+    for (const e of data.relationships) {
+      const sourcePlace = placeByRecord.get(e.source),
+        targetPlace = placeByRecord.get(e.target),
+        anchorPlace = sourcePlace ?? targetPlace;
+      // Relationships stay attached to the project screen when both records
+      // share a workstation. Records without a dedicated physical station use
+      // a deterministic, floor-level endpoint outside that workstation.
+      if (!anchorPlace) continue;
+      let start, end, control, route;
+      if (sourcePlace && targetPlace && sourcePlace.id !== targetPlace.id) {
+        route = "overhead";
+        // Cross-station content relationships use a high-level routing bus.
+        // Ports sit above each assembly so paths never cut through monitors,
+        // labels, or the visitor's workstation view.
+        start = worldPoint(sourcePlace, 0, 3.3, -0.06);
+        end = worldPoint(targetPlace, 0, 3.3, -0.06);
+        control = start.clone().lerp(end, 0.5).add(new T.Vector3(0, 1.6, 0));
+      } else {
+        route = "bezel-to-desk";
+        const slot = relationSlots.get(anchorPlace.id) ?? 0;
+        relationSlots.set(anchorPlace.id, slot + 1);
+        const col = slot % 5,
+          row = Math.floor(slot / 5);
+        const x = -0.9 + col * 0.45,
+          side = x < 0 ? -1 : x > 0 ? 1 : slot % 2 ? 1 : -1;
+        // Exit from the corresponding bezel side, then curve below the screen
+        // before reaching a relationship pin on the desk. Starting these
+        // edges at display center made copper paths visibly cross project text.
+        start = worldPoint(anchorPlace, side * 1.28, 2.24, -0.06);
+        end = worldPoint(
+          anchorPlace,
+          x,
+          0.14,
+          1.12 + row * 0.16,
+        );
+        control = worldPoint(anchorPlace, side * 1.42, 1.28, 0.46);
+      }
       const curve = new T.QuadraticBezierCurve3(
         start,
-        start.clone().add(new T.Vector3(0.5, 1, 0)),
+        control,
         end,
       );
       const line = new T.Mesh(
-        new T.TubeGeometry(curve, 24, 0.014, 5, false),
-        new T.MeshBasicMaterial({ color: 0xaa5834 }),
+        new T.TubeGeometry(curve, 24, 0.009, 5, false),
+        pathwayMaterial,
       );
       const bead = new T.Mesh(
         new T.BoxGeometry(0.07, 0.07, 0.07),
-        new T.MeshBasicMaterial({ color: 0x365bd6 }),
+        pulseMaterial,
       );
-      this.semanticGroup.add(line, bead);
-      this.semanticPaths.push({ edge: e, curve, line, bead });
+      const pin = new T.Mesh(markerGeometry, pulseMaterial);
+      pin.position.copy(end);
+      this.semanticGroup.add(line, bead, pin);
+      this.semanticPaths.push({ edge: e, curve, line, bead, pin, route, placeId: anchorPlace.id });
     }
     this.scene.updateMatrixWorld(true);
     const roverBox = new T.Box3().setFromObject(this.rover);
@@ -310,9 +379,15 @@ export class WorldRuntime {
     let hit = null,
       near = Infinity;
     for (const [id, box] of this.stationBounds) {
-      const p = this.raycaster.ray.intersectBox(box, new T.Vector3());
-      if (p && p.distanceTo(this.camera.position) < near) {
-        near = p.distanceTo(this.camera.position);
+      if (!this.raycaster.ray.intersectsBox(box)) continue;
+      // A foreground desk's empty bounding volume must not intercept a visible monitor behind it.
+      const hits = this.raycaster.intersectObject(this.stations.get(id), true);
+      const surface = hits.find(({object}) => {
+        for (let part = object; part; part = part.parent) if (!part.visible) return false;
+        return object.isMesh && object.material?.visible !== false;
+      });
+      if (surface && surface.distance < near) {
+        near = surface.distance;
         hit = id;
       }
     }
@@ -350,6 +425,7 @@ export class WorldRuntime {
     return nearest;
   }
   clampCamera() {
+    if (this.screenActive || this.screenFocused) return;
     const t = this.controls.target;
     t.x = T.MathUtils.clamp(t.x, -11, 11);
     t.z = T.MathUtils.clamp(t.z, -8, 8);
@@ -373,14 +449,199 @@ export class WorldRuntime {
   }
   setScreen(active) {
     this.screenActive = active;
+    this.setScreenPointerEvents(active);
     if (this.labNetwork)
       this.labNetwork.group.visible = this.targetId === "lab" && Boolean(this.labSnapshot) && !active;
     this.setGestures(this.gestures);
     for (const [id, station] of this.stations)
-      if (station.userData.screen)
-        station.userData.screen.material.color.set(
-          active && id === this.targetId ? 0xb6c8ff : 0xffffff,
-        );
+      for (const display of station.userData.screens ?? [station.userData.screen])
+        if (display)
+          display.material.color.set(
+            active && id === this.targetId ? 0xb6c8ff : 0xffffff,
+          );
+  }
+  setPlaceRecord(id, record) {
+    this.stations.get(id)?.userData.setRecord?.(record);
+  }
+  mountScreen(id, element) {
+    this.clearScreen();
+    const station = this.stations.get(id);
+    const display = station?.userData.screens?.[1] ?? station?.userData.screen;
+    if (!station || !display || !element) return false;
+    this.pendingScreen = { id, element };
+    // Mount the actual screen at its world transform immediately. It travels
+    // with the monitor during the camera ease, avoiding a blank/static monitor
+    // if a manually adjusted camera prevents the transition callback settling.
+    this.attachPendingScreen();
+    return true;
+  }
+  setScreenPointerEvents(active) {
+    if (!this.cssRenderer) return;
+    // CSS3DRenderer places the DOM inside three transformed wrappers. Keep
+    // those wrappers hit-testable only while the screen is active; the stage
+    // below also proxies pointer taps because Chromium can report the
+    // transformed screen root instead of its small child controls.
+    let layer = this.cssRenderer.domElement;
+    for (let depth = 0; layer && depth < 3; depth++, layer = layer.firstElementChild)
+      layer.style.pointerEvents = active ? "auto" : "none";
+    this.cssRenderer.domElement.style.touchAction = active ? "none" : "";
+  }
+  screenControlAt(x, y) {
+    if (!this.screenActive || !this.screenObject?.element) return null;
+    const controls = this.screenObject.element.querySelectorAll(
+      "button:not(:disabled), select:not(:disabled), a[href], input:not(:disabled), summary",
+    );
+    for (const control of controls) {
+      const viewport = control.closest(".screen-reading-content, .preview-scroll");
+      if (viewport) {
+        const clip = viewport.getBoundingClientRect();
+        if (x < clip.left || x > clip.right || y < clip.top || y > clip.bottom) continue;
+      }
+      const rect = control.getBoundingClientRect();
+      if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom)
+        return control;
+    }
+    return null;
+  }
+  screenScrollAt(x, y) {
+    if (!this.screenActive || !this.screenObject?.element) return null;
+    const areas = this.screenObject.element.querySelectorAll(
+      ".screen-reading-content, .screen-preview-host .preview-scroll",
+    );
+    for (const area of areas) {
+      const rect = area.getBoundingClientRect();
+      if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom)
+        return area;
+    }
+    return null;
+  }
+  proxyScreenControl(e) {
+    const down = this.screenPointerDown;
+    this.screenPointerDown = null;
+    if (!down || e.type !== "pointerup" || e.pointerId !== down.pointerId) return;
+    if (down.scrolling) return;
+    if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 7) return;
+    const control = this.screenControlAt(e.clientX, e.clientY);
+    if (!control || control !== down.control) return;
+    const actual = e.target instanceof Element
+      ? e.target.closest("button, select, a[href], input, summary")
+      : null;
+    if (actual && this.screenObject.element.contains(actual)) return;
+    // CSS3DRenderer can paint the DOM correctly while hit-testing its outer
+    // transformed plane. Resolve the pointer against the real DOM control and
+    // forward the activation so the in-monitor case study remains interactive.
+    e.preventDefault();
+    e.stopPropagation();
+    if (control instanceof HTMLSelectElement) control.focus({ preventScroll: true });
+    control.click();
+  }
+  attachPendingScreen() {
+    if (!this.pendingScreen) return false;
+    const { id, element } = this.pendingScreen;
+    const station = this.stations.get(id);
+    const display = station?.userData.screens?.[1] ?? station?.userData.screen;
+    if (!station || !display) return false;
+    this.cssRenderer ??= (() => {
+      const renderer = new CSS3DRenderer();
+      renderer.domElement.className = "world-css3d-layer";
+      renderer.domElement.setAttribute("aria-label", "Interactive workstation display");
+      this.host.append(renderer.domElement);
+      this.host.addEventListener("pointerdown", (event) => {
+        if (!this.screenActive) return;
+        this.screenPointerDown = {
+          x: event.clientX,
+          y: event.clientY,
+          lastX: event.clientX,
+          lastY: event.clientY,
+          pointerId: event.pointerId,
+          control: this.screenControlAt(event.clientX, event.clientY),
+          scrollTarget: event.target.closest?.("input, textarea, select, video") ? null : this.screenScrollAt(event.clientX, event.clientY),
+        };
+      }, { capture: true, signal: this.abort.signal });
+      this.host.addEventListener("pointermove", (event) => {
+        const down = this.screenPointerDown;
+        if (!this.screenActive || !down || event.pointerId !== down.pointerId || !down.scrollTarget)
+          return;
+        if (Math.hypot(event.clientX - down.x, event.clientY - down.y) > 5)
+          down.scrolling = true;
+        if (!down.scrolling) return;
+        event.preventDefault();
+        down.scrollTarget.scrollLeft += down.lastX - event.clientX;
+        down.scrollTarget.scrollTop += down.lastY - event.clientY;
+        down.lastX = event.clientX;
+        down.lastY = event.clientY;
+      }, { capture: true, passive: false, signal: this.abort.signal });
+      this.host.addEventListener("pointerup", (event) => this.proxyScreenControl(event), {
+        capture: true,
+        signal: this.abort.signal,
+      });
+      this.host.addEventListener("wheel", (event) => {
+        const target = this.screenScrollAt(event.clientX, event.clientY);
+        if (!target) return;
+        event.preventDefault();
+        target.scrollLeft += event.deltaX;
+        target.scrollTop += event.deltaY;
+      }, { capture: true, passive: false, signal: this.abort.signal });
+      this.host.addEventListener("pointercancel", () => { this.screenPointerDown = null; }, {
+        capture: true,
+        signal: this.abort.signal,
+      });
+      return renderer;
+    })();
+    element.style.pointerEvents = "auto";
+    const object = new CSS3DObject(element);
+    object.quaternion.copy(display.quaternion);
+    object.userData.screenDisplay = true;
+    station.add(object);
+    display.visible = false;
+    this.screenObject = object;
+    this.screenDisplay = display;
+    this.screenBezel = new T.Mesh(new T.BoxGeometry(), this.mats.ink);
+    station.add(this.screenBezel);
+    this.syncMountedScreenResolution();
+    this.pendingScreen = null;
+    this.cssRenderer.setSize(this.host.clientWidth, this.host.clientHeight);
+    this.setScreenPointerEvents(this.screenActive);
+    return true;
+  }
+  screenCssWidth() {
+    return this.mobile ? 360 : this.host.clientWidth < 1000 ? 660 : 1160;
+  }
+  displayFrame(display) {
+    const { width, height } = display.geometry.parameters;
+    const aspect = this.camera.aspect;
+    const portraitHeight = aspect < 0.86 ? width * Math.min(1.55, 0.7 / aspect) : height;
+    const fittedHeight = Math.max(height, portraitHeight);
+    return { width, height: fittedHeight, lift: (fittedHeight - height) / 2 };
+  }
+  syncMountedScreenResolution() {
+    if (!this.screenObject || !this.screenDisplay) return;
+    const { width, height, lift } = this.displayFrame(this.screenDisplay);
+    const cssWidth = this.screenCssWidth(), unit = width / cssWidth;
+    const screen = this.screenObject;
+    screen.element.style.width = cssWidth + "px";
+    screen.element.style.height = height / unit + "px";
+    screen.scale.set(unit, unit, 1);
+    screen.position.copy(this.screenDisplay.position);
+    screen.position.y += lift;
+    this.screenBezel.visible = lift > 0;
+    this.screenBezel.position.copy(screen.position);
+    this.screenBezel.position.z -= width * 0.016;
+    this.screenBezel.scale.set(width * 1.035, height + width * 0.035, width * 0.025);
+  }
+  clearScreen() {
+    if (this.screenBezel) {
+      this.screenBezel.removeFromParent();
+      this.screenBezel.geometry.dispose();
+      this.screenBezel = null;
+    }
+    if (this.screenObject?.parent) this.screenObject.parent.remove(this.screenObject);
+    this.screenObject?.element?.remove();
+    this.screenObject = null;
+    this.pendingScreen?.element?.remove();
+    this.pendingScreen = null;
+    if (this.screenDisplay) this.screenDisplay.visible = true;
+    this.screenDisplay = null;
   }
   resize() {
     const w = this.host.clientWidth,
@@ -389,18 +650,23 @@ export class WorldRuntime {
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h);
+    this.cssRenderer?.setSize(w, h);
     this.mobile = w < 700;
+    this.syncMountedScreenResolution();
     this.labNetwork?.setMobileStage(this.mobile && this.labStage < 3 ? this.labStage : null);
     this.renderer.shadowMap.enabled = !this.mobile;
     this.renderer.setPixelRatio(
       Math.min(devicePixelRatio, this.mobile ? 1.25 : 1.5),
     );
-    if (!this.manual) this.focus(this.targetId, true);
+    if (!this.manual) {
+      if (this.screenFocused) this.focusScreen(this.targetId, true);
+      else this.focus(this.targetId, true);
+    }
     else this.controls.update();
   }
   frameFor(id, roverPose) {
     const box = id === "overview"
-      ? (this.mobile ? this.contentBounds : this.overviewBounds).clone()
+      ? this.contentBounds.clone()
       : id === "lab" && this.labNetwork
         ? this.mobile && this.labStage < 3
           ? this.labStageBounds(this.labStage)
@@ -434,6 +700,8 @@ export class WorldRuntime {
     const direction =
       id === "overview" && this.mobile
         ? new T.Vector3(0.12, 1.8, 1.1).normalize()
+        : id === "overview"
+          ? new T.Vector3(0.70, 0.56, 1.78).normalize()
         : id === "kaatchi"
           ? new T.Vector3(1.4, 1.1, 1.65).normalize()
           : id === "lab"
@@ -455,9 +723,28 @@ export class WorldRuntime {
           depth = Math.max(depth, Math.abs(v.dot(direction)));
         }
     const fov = Math.tan(T.MathUtils.degToRad(this.camera.fov / 2)),
+      reserveInspector = id === "lab" && !this.mobile && this.host.clientWidth >= 900,
+      fitAspect = this.camera.aspect * (reserveInspector ? 0.88 : 1),
       distance =
-        Math.max(extentY / fov, extentX / (fov * this.camera.aspect)) * 1.06 +
+        Math.max(extentY / fov, extentX / (fov * fitAspect)) * 1.06 +
         depth;
+    if (id === "overview" && !this.mobile) {
+      // Fit the eight projected corners, including their individual depth.
+      // The visitor can see the full floor without distant bounds shrinking the exhibits.
+      let fit = 0;
+      for (const x of [-0.5, 0.5]) for (const y of [-0.5, 0.5]) for (const z of [-0.5, 0.5]) {
+        const corner = new T.Vector3(size.x*x, size.y*y, size.z*z);
+        const visible = Math.max(Math.abs(corner.dot(right)) / (fov * fitAspect * 0.89),
+          Math.abs(corner.dot(up)) / (fov * 0.74));
+        fit = Math.max(fit, visible + corner.dot(direction));
+      }
+      return { center, position: center.clone().addScaledVector(direction, fit) };
+    }
+    // The lab's right-side reading controls cover part of the canvas on desktop.
+    // Shift its computed frame into the remaining visible stage instead of letting
+    // the output layer sit behind the inspector.
+    if (reserveInspector)
+      center.addScaledVector(right, distance * fov * this.camera.aspect * 0.16);
     return {
       center,
       position: center.clone().addScaledVector(direction, distance),
@@ -482,8 +769,20 @@ export class WorldRuntime {
     this.labNetwork?.setMobileStage(this.mobile && stage < 3 ? stage : null);
     if (this.targetId === "lab" && this.mobile) this.focus("lab", !this.motion);
   }
+  async selectExhibit(id) {
+    const place = this.data.places.find(p => p.id === id);
+    if (!place?.exhibit) { this.exhibit?.clear(); return; }
+    const { StationExhibit } = await import("./exhibit.js");
+    if (this.abort.signal.aborted || this.targetId !== id) return;
+    this.exhibit ??= new StationExhibit(this.stations, this.resolveExhibitMedia ?? (url => url));
+    this.exhibit.show(place, this.mobile);
+  }
   focus(id, instant = false, roverPose) {
     this.targetId = id;
+    this.selectExhibit(id);
+    this.screenFocused = false;
+    this.screenTransition = false;
+    this.controls.maxPolarAngle = Math.PI * 0.47;
     if (this.labNetwork)
       this.labNetwork.group.visible = id === "lab" && Boolean(this.labSnapshot) && !this.screenActive;
     this.manual = false;
@@ -500,6 +799,60 @@ export class WorldRuntime {
       this.controls.target.copy(this.goal.center);
       this.controls.update();
     }
+  }
+  focusScreen(id, instant = false) {
+    const station = this.stations.get(id);
+    const display = station?.userData.screens?.[1] ?? station?.userData.screen;
+    if (!display) return false;
+    this.scene.updateMatrixWorld(true);
+    const center = display.getWorldPosition(new T.Vector3());
+    const normal = display.getWorldDirection(new T.Vector3()).normalize();
+    const { width, height, lift } = this.displayFrame(display);
+    center.y += lift;
+    const tangent = Math.tan(T.MathUtils.degToRad(this.camera.fov / 2));
+    const tallViewport = this.camera.aspect < 1.15,
+      // Portrait screens give the in-world monitor most of the viewport;
+      // its compact control rail sits below the display instead of beside it.
+      screenFraction = this.mobile ? 0.92 : tallViewport ? 0.86 : 0.77;
+    const distance = Math.max(
+      width / (2 * tangent * this.camera.aspect * screenFraction),
+      height / (2 * tangent * screenFraction),
+      0.34,
+    );
+    // The project content lives on the monitor itself, so center that screen
+    // across the immersive stage instead of reserving room for a duplicate
+    // side inspector. Portrait layouts keep a little headroom for the controls.
+    const target = center.clone();
+    if (tallViewport) target.y += height * 0.095;
+    else target.y -= 0.12;
+    const position = target
+      .clone()
+      .addScaledVector(normal, distance)
+      .add(new T.Vector3(0, 0.03, 0));
+    this.targetId = id;
+    this.selectExhibit(id);
+    this.screenFocused = true;
+    this.manual = false;
+    // The monitor faces horizontally; the overview orbit limit stopped the
+    // camera 5.4° above its surface normal and left the screen visibly offset.
+    this.controls.maxPolarAngle = Math.PI * 0.58;
+    this.screenTransition = !instant && this.motion;
+    this.goal = { center: target, position };
+    this.screenMinDistance = Math.max(0.6, distance * 0.72);
+    this.screenMaxDistance = Math.max(distance * 1.4, this.controls.maxDistance);
+    // OrbitControls clamps the camera-target radius. During the eased flight,
+    // the interpolated camera and target can briefly approach more closely
+    // than the final screen zoom, leaving the camera stranded off-frame.
+    // Temporarily open its radius limits, then restore the deliberate range
+    // after the transition snaps to the monitor framing.
+    this.controls.minDistance = this.screenTransition ? 0.1 : this.screenMinDistance;
+    this.controls.maxDistance = this.screenTransition ? 100 : this.screenMaxDistance;
+    if (!this.screenTransition) {
+      this.camera.position.copy(position);
+      this.controls.target.copy(target);
+    }
+    this.controls.update();
+    return true;
   }
   setLabSnapshot(snapshot) {
     this.labSnapshot = snapshot;
@@ -527,24 +880,40 @@ export class WorldRuntime {
     this.rover.position.set(nav.pose.x, 0, nav.pose.z);
     this.rover.rotation.y = nav.pose.yaw;
     this.selection.position.set(nav.pose.x, 0.028, nav.pose.z);
+    const developerStation = this.stations.get("developer");
+    const developerActive = this.motion && this.targetId === "developer" && nav.status === "docked" && !this.screenActive;
+    for (const arm of developerStation?.userData.armPivots ?? [])
+      arm.pivot.rotation.z = developerActive
+        ? Math.sin(performance.now() / 520 + arm.phase) * 0.11
+        : 0;
     if (!this.manual && nav.status === "travelling")
       this.goal = this.frameFor(nav.destination, nav.pose);
-    if (this.goal && !this.manual && !this.screenActive) {
+    if (this.goal && !this.manual && (!this.screenActive || this.screenTransition)) {
       const t = this.motion ? 1 - Math.exp(-dt * 4) : 1;
       this.camera.position.lerp(this.goal.position, t);
       this.controls.target.lerp(this.goal.center, t);
       this.controls.update();
+      if (this.screenTransition && this.camera.position.distanceTo(this.goal.position) < 0.025) {
+        this.camera.position.copy(this.goal.position);
+        this.controls.target.copy(this.goal.center);
+        this.screenTransition = false;
+        this.controls.minDistance = this.screenMinDistance;
+        this.controls.maxDistance = this.screenMaxDistance;
+        this.attachPendingScreen();
+      }
     }
     for (const p of this.semanticPaths) {
-      const active = activeIds.includes(p.edge.id);
-      p.line.visible = p.bead.visible = active;
+      const active = activeIds.includes(p.edge.id) && !this.screenActive;
+      p.line.visible = p.bead.visible = p.pin.visible = active;
       if (active)
         p.bead.position.copy(
           p.curve.getPoint(this.motion ? (performance.now() / 3000) % 1 : 0.5),
         );
     }
+    if (this.motion && !this.screenActive) this.exhibit?.mixer?.update(dt);
     this.labNetwork?.animate(performance.now(), this.motion);
     this.renderer.render(this.scene, this.camera);
+    this.cssRenderer?.render(this.scene, this.camera);
     this.projectLabels();
     this.lastRender = performance.now() - began;
     if (elapsed > 0) {
@@ -565,12 +934,16 @@ export class WorldRuntime {
     const w = this.host.clientWidth,
       h = this.host.clientHeight,
       used = [];
-    for (const p of this.data.places) {
-      const el = this.labels.get(p.id),
-        box = this.stationBounds.get(p.id),
-        v = box.getCenter(new T.Vector3());
-      v.y = box.max.y + 0.3;
-      v.project(this.camera);
+    // Place higher projections first so a rear station never borrows a foreground label.
+    const anchors = this.data.places.map(place => {
+      const box = this.stationBounds.get(place.id);
+      const point = box.getCenter(new T.Vector3());
+      point.y = box.max.y + 0.24;
+      return { place, projection: point.project(this.camera) };
+    }).sort((a, b) => b.projection.y - a.projection.y);
+    const screens = this.pickPoints();
+    for (const { place: p, projection: v } of anchors) {
+      const el = this.labels.get(p.id);
       if (
         (this.targetId === "lab" && p.id === "lab") ||
         (this.targetId !== "overview" && p.id !== this.targetId) ||
@@ -588,25 +961,33 @@ export class WorldRuntime {
         eh = size?.h ?? 48;
       x = T.MathUtils.clamp(x, ew / 2 + 8, w - ew / 2 - 8);
       y = T.MathUtils.clamp(y - eh - 8, 44, h - eh - 12);
-      for (const r of used)
-        if (
-          Math.abs(x - r.x) < (ew + r.w) / 2 + 6 &&
-          Math.abs(y - r.y) < eh + 6
-        )
-          y = r.y + eh + 8;
-      el.hidden = y >= h - eh - 4;
+      // Try nearby callout positions and reserve the physical monitor centres
+      // for ray picking. World labels and geometry must both remain usable.
+      const gap = 8, dx = ew * .64 + gap, dy = eh + gap;
+      const offsets = [[0,0],[-dx,0],[dx,0],[0,-dy],[-dx,-dy],[dx,-dy],
+        [-dx,dy],[dx,dy],[0,dy],[-2*dx,0],[2*dx,0],[0,-2*dy]];
+      let placed = false;
+      for (const [ox,oy] of offsets) {
+        const cx = x + ox, top = y + oy;
+        if (cx-ew/2<4 || cx+ew/2>w-4 || top<40 || top+eh>h-4) continue;
+        if (used.some(r => Math.abs(cx-r.x)<(ew+r.w)/2+5 && top<r.y+r.h+5 && top+eh>r.y-5)) continue;
+        if (screens.some(s => Math.abs(cx-s.x)<ew/2+10 && s.y>top-10 && s.y<top+eh+10)) continue;
+        x = cx; y = top; placed = true; break;
+      }
+      el.hidden = !placed;
+      if (!placed) continue;
       const left = `${x.toFixed(1)}px`,
         top = `${y.toFixed(1)}px`;
       if (el.style.left !== left) el.style.left = left;
       if (el.style.top !== top) el.style.top = top;
-      used.push({ x, y, w: ew });
+      used.push({ x, y, w: ew, h: eh });
       el.classList.toggle("hovered", this.hoverId === p.id);
     }
   }
   snapshot() {
     const info = this.renderer.info,
       ts = [...this.frameTimes].sort((a, b) => a - b);
-    let textureBytes = 0;
+    let textureBytes = this.lightProbe.width * this.lightProbe.height * 8;
     const textures = new Set();
     this.scene.traverse((o) => {
       if (o.material) {
@@ -633,6 +1014,9 @@ export class WorldRuntime {
         ? this.camera.position.distanceTo(this.goal.position)
         : 0,
       screenActive: this.screenActive,
+      screenFocused: this.screenFocused,
+      exhibit: this.exhibit?.group ? { station: this.targetId, model: this.exhibit.model.name || "Exhibit" } : null,
+      screenTransition: this.screenTransition,
       labRevision: this.labNetwork?.revision ?? -1,
       labVisible: Boolean(this.labNetwork?.group.visible),
       labUnitCount: this.labNetwork?.units.length ?? 0,
@@ -658,6 +1042,19 @@ export class WorldRuntime {
         min: b.min.toArray(),
         max: b.max.toArray(),
       })),
+      relationshipPaths: this.semanticPaths.map(({ edge, curve, route, placeId }) => {
+        const station = this.stations.get(placeId);
+        return {
+          id: edge.id,
+          route,
+          placeId,
+          localSamples: Array.from({ length: 17 }, (_, index) => {
+            const point = curve.getPoint(index / 16);
+            station?.worldToLocal(point);
+            return point.toArray();
+          }),
+        };
+      }),
       pickPoints: this.pickPoints(),
       renderer: this.renderer
         .getContext()
@@ -666,8 +1063,8 @@ export class WorldRuntime {
   }
   pickPoints() {
     return [...this.stationBounds].map(([id, box]) => {
-      const point = box.getCenter(new T.Vector3());
-      point.y = 0.8;
+      const screen = this.stations.get(id)?.userData.screen;
+      const point = screen ? screen.getWorldPosition(new T.Vector3()) : box.getCenter(new T.Vector3());
       point.project(this.camera);
       return {
         id,
@@ -691,7 +1088,9 @@ export class WorldRuntime {
     });
   }
   dispose() {
+    this.exhibit?.clear();
     this.labNetwork?.dispose();
+    this.clearScreen();
     this.resizeObserver.disconnect();
     this.labelObserver.disconnect();
     this.abort.abort();
@@ -710,7 +1109,9 @@ export class WorldRuntime {
     geometries.forEach((g) => g.dispose());
     textures.forEach((t) => t.dispose());
     mats.forEach((m) => m.dispose());
+    this.lightProbe.dispose();
     this.renderer.dispose();
     this.renderer.domElement.remove();
+    this.cssRenderer?.domElement.remove();
   }
 }

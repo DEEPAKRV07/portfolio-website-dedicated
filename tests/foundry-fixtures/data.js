@@ -18,32 +18,22 @@ export function withFixture(data) {
     title: "Extension fixture",
     eyebrow: "TEST / DATA EXTENSION",
     kind: "workstation",
-    position: [8, 0, 1.7],
-    yaw: -Math.PI / 2,
+    position: [8.5, 0, 7],
+    yaw: 0,
     dockId: "fixture-dock",
     route: "#/projects/extension-fixture",
     action: "openProject",
     recordId: "extension-fixture",
-    bounds: [7.1, 8.9, -0.3, 3.7],
+    bounds: [6.6, 10.4, 6.2, 8],
     style: "copper",
   });
-  d.waypoints.push({ id: "fixture-waypoint", x: 5.5, z: 1.7 });
-  d.walkways = d.walkways.filter((e) => e.id !== "ne-se");
+  d.waypoints.push(
+    { id: "fixture-approach", x: 11, z: 5.2 },
+    { id: "fixture-waypoint", x: 11, z: 7 },
+  );
   d.walkways.push(
-    {
-      id: "ne-fixture",
-      from: "ne",
-      to: "fixture-waypoint",
-      width: 1.4,
-      enabled: true,
-    },
-    {
-      id: "fixture-se",
-      from: "fixture-waypoint",
-      to: "se",
-      width: 1.4,
-      enabled: true,
-    },
+    { id: "ds-fixture-approach", from: "ds", to: "fixture-approach", width: 1.4, enabled: true },
+    { id: "fixture-approach-dock", from: "fixture-approach", to: "fixture-waypoint", width: 1.4, enabled: true },
   );
   d.docks.push({
     id: "fixture-dock",

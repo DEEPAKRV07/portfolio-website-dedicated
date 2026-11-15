@@ -275,5 +275,13 @@ export function publishedSnapshot(snapshot) {
   publicSnapshot.nodes.forEach(node => { if (!nodeIds.has(node.parentId)) node.parentId = null; });
   publicSnapshot.edges = publicSnapshot.edges.filter(edge => nodeIds.has(edge.source) && nodeIds.has(edge.target));
   for (const world of hiddenWorlds) delete publicSnapshot.settings.layouts[world];
+  const workshop = publicSnapshot.settings.workshop;
+  if (Array.isArray(workshop?.archives)) {
+    for (const archive of workshop.archives.filter(a => !a.visible)) {
+      for (const group of ["stations","waypoints","exhibits"]) if (workshop[group]) delete workshop[group][archive.id];
+      if (workshop.paths) delete workshop.paths["aisle-"+archive.id];
+    }
+    workshop.archives = workshop.archives.filter(a => a.visible);
+  }
   return publicSnapshot;
 }
