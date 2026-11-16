@@ -1,6 +1,5 @@
 import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { CSS3DObject, CSS3DRenderer } from "three/addons/renderers/CSS3DRenderer.js";
 import { materials, makeRoom, makeStation, makeRover } from "./geometry.js";
 import { ROVER_RADIUS } from "./navigation.js";
 import { createLabNetwork } from "./lab-geometry.js";
@@ -22,7 +21,11 @@ export class WorldRuntime {
     this.mobile = host.clientWidth < 700;
     this.screenActive = false;
     this.screenFocused = false;
-    this.cssRenderer = null;
+    this.screenLayer = null;
+    this.screenClip = new T.Matrix4();
+    this.screenOrigin = new T.Vector4();
+    this.screenX = new T.Vector4();
+    this.screenY = new T.Vector4();
     this.screenObject = null;
     this.screenDisplay = null;
     this.pendingScreen = null;
@@ -476,15 +479,9 @@ export class WorldRuntime {
     return true;
   }
   setScreenPointerEvents(active) {
-    if (!this.cssRenderer) return;
-    // CSS3DRenderer places the DOM inside three transformed wrappers. Keep
-    // those wrappers hit-testable only while the screen is active; the stage
-    // below also proxies pointer taps because Chromium can report the
-    // transformed screen root instead of its small child controls.
-    let layer = this.cssRenderer.domElement;
-    for (let depth = 0; layer && depth < 3; depth++, layer = layer.firstElementChild)
-      layer.style.pointerEvents = active ? "auto" : "none";
-    this.cssRenderer.domElement.style.touchAction = active ? "none" : "";
+    if (!this.screenLayer) return;
+    this.screenLayer.style.pointerEvents = active ? "auto" : "none";
+    this.screenLayer.style.touchAction = active ? "none" : "";
   }
   screenControlAt(x, y) {
     if (!this.screenActive || !this.screenObject?.element) return null;
@@ -527,9 +524,7 @@ export class WorldRuntime {
       ? e.target.closest("button, select, a[href], input, summary")
       : null;
     if (actual && this.screenObject.element.contains(actual)) return;
-    // CSS3DRenderer can paint the DOM correctly while hit-testing its outer
-    // transformed plane. Resolve the pointer against the real DOM control and
-    // forward the activation so the in-monitor case study remains interactive.
+    // Forward a tap on a projected wrapper to its visible native control.
     e.preventDefault();
     e.stopPropagation();
     if (control instanceof HTMLSelectElement) control.focus({ preventScroll: true });
@@ -541,11 +536,11 @@ export class WorldRuntime {
     const station = this.stations.get(id);
     const display = station?.userData.screens?.[1] ?? station?.userData.screen;
     if (!station || !display) return false;
-    this.cssRenderer ??= (() => {
-      const renderer = new CSS3DRenderer();
-      renderer.domElement.className = "world-css3d-layer";
-      renderer.domElement.setAttribute("aria-label", "Interactive workstation display");
-      this.host.append(renderer.domElement);
+    this.screenLayer ??= (() => {
+      const layer = document.createElement("div");
+      layer.className = "world-css3d-layer";
+      layer.setAttribute("aria-label", "Interactive workstation display");
+      this.host.append(layer);
       this.host.addEventListener("pointerdown", (event) => {
         if (!this.screenActive) return;
         this.screenPointerDown = {
@@ -586,10 +581,11 @@ export class WorldRuntime {
         capture: true,
         signal: this.abort.signal,
       });
-      return renderer;
+      return layer;
     })();
-    element.style.pointerEvents = "auto";
-    const object = new CSS3DObject(element);
+    const object = new T.Object3D();
+    object.element = element;
+    this.screenLayer.append(element);
     object.quaternion.copy(display.quaternion);
     object.userData.screenDisplay = true;
     station.add(object);
@@ -600,8 +596,8 @@ export class WorldRuntime {
     station.add(this.screenBezel);
     this.syncMountedScreenResolution();
     this.pendingScreen = null;
-    this.cssRenderer.setSize(this.host.clientWidth, this.host.clientHeight);
     this.setScreenPointerEvents(this.screenActive);
+    this.projectScreen();
     return true;
   }
   screenCssWidth() {
@@ -619,6 +615,7 @@ export class WorldRuntime {
     const { width, height, lift } = this.displayFrame(this.screenDisplay);
     const cssWidth = this.screenCssWidth(), unit = width / cssWidth;
     const screen = this.screenObject;
+    this.screenSize = {width:cssWidth, height:height / unit};
     screen.element.style.width = cssWidth + "px";
     screen.element.style.height = height / unit + "px";
     screen.scale.set(unit, unit, 1);
@@ -629,7 +626,34 @@ export class WorldRuntime {
     this.screenBezel.position.z -= width * 0.016;
     this.screenBezel.scale.set(width * 1.035, height + width * 0.035, width * 0.025);
   }
+  projectScreen() {
+    const screen = this.screenObject;
+    if (!screen) return;
+    // Project DOM pixels through the same camera and physical monitor plane as
+    // WebGL. A single transformation also keeps WebKit's pointer bounds aligned.
+    screen.updateWorldMatrix(true, false);
+    const matrix = this.screenClip.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse)
+      .multiply(screen.matrixWorld);
+    const {width, height} = this.screenSize;
+    const origin = this.screenOrigin.set(-width / 2, height / 2, 0, 1).applyMatrix4(matrix);
+    const dx = this.screenX.set(1, 0, 0, 0).applyMatrix4(matrix);
+    const dy = this.screenY.set(0, -1, 0, 0).applyMatrix4(matrix);
+    const nearest = origin.w + Math.min(0, dx.w * width) + Math.min(0, dy.w * height);
+    screen.element.style.visibility = nearest > this.camera.near ? "visible" : "hidden";
+    if (nearest <= this.camera.near) return;
+    const sx = this.renderer.domElement.clientWidth / (2 * origin.w);
+    const sy = this.renderer.domElement.clientHeight / (2 * origin.w);
+    const a = (dx.x + dx.w) * sx, b = (dx.w - dx.y) * sy;
+    const c = (dy.x + dy.w) * sx, d = (dy.w - dy.y) * sy;
+    const x = (origin.x + origin.w) * sx, y = (origin.w - origin.y) * sy;
+    const transform = `matrix3d(${a},${b},0,${dx.w/origin.w},${c},${d},0,${dy.w/origin.w},0,0,1,0,${x},${y},0,1)`;
+    if (this.lastScreenTransform !== transform) {
+      screen.element.style.transform = transform;
+      this.lastScreenTransform = transform;
+    }
+  }
   clearScreen() {
+    this.lastScreenTransform = null;
     if (this.screenBezel) {
       this.screenBezel.removeFromParent();
       this.screenBezel.geometry.dispose();
@@ -650,7 +674,6 @@ export class WorldRuntime {
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h);
-    this.cssRenderer?.setSize(w, h);
     this.mobile = w < 700;
     this.syncMountedScreenResolution();
     this.labNetwork?.setMobileStage(this.mobile && this.labStage < 3 ? this.labStage : null);
@@ -913,7 +936,7 @@ export class WorldRuntime {
     if (this.motion && !this.screenActive) this.exhibit?.mixer?.update(dt);
     this.labNetwork?.animate(performance.now(), this.motion);
     this.renderer.render(this.scene, this.camera);
-    this.cssRenderer?.render(this.scene, this.camera);
+    this.projectScreen();
     this.projectLabels();
     this.lastRender = performance.now() - began;
     if (elapsed > 0) {
@@ -1112,6 +1135,6 @@ export class WorldRuntime {
     this.lightProbe.dispose();
     this.renderer.dispose();
     this.renderer.domElement.remove();
-    this.cssRenderer?.domElement.remove();
+    this.screenLayer?.remove();
   }
 }

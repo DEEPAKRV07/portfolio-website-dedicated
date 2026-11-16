@@ -1,0 +1,1597 @@
+{
+  "profile": {
+    "name": "Deepak R V",
+    "title": "AI / ML Engineer & Software Developer",
+    "summary": "Computer Science graduate specializing in Artificial Intelligence and Machine Learning, with hands-on experience in computer vision, AI systems, XR integration, software development, and experiment-driven R&D.",
+    "location": "Chennai, India",
+    "email": "deepakvetrivelan@gmail.com",
+    "phone": "+91 78452 10074",
+    "emailUrl": "mailto:deepakvetrivelan@gmail.com",
+    "githubUrl": "https://github.com/DEEPAKRV07",
+    "linkedinUrl": "https://www.linkedin.com/in/deepakrv07/",
+    "resumeUrl": "my_resume.pdf"
+  },
+  "records": [
+    {
+      "subtitle": "A practice built around experimentation.",
+      "summary": "Computer vision, AI systems, XR integration, and thoughtful software engineering.",
+      "sections": [],
+      "tags": [],
+      "links": [],
+      "media": [],
+      "relatedIds": [],
+      "status": "published",
+      "order": 0,
+      "id": "about",
+      "slug": "about",
+      "type": "section",
+      "title": "About"
+    },
+    {
+      "subtitle": "Ideas tested in the real world.",
+      "summary": "Assistive vision, sports analytics, data pipelines, web platforms, and a personal restoration study.",
+      "sections": [],
+      "tags": [],
+      "links": [],
+      "media": [],
+      "relatedIds": [],
+      "status": "published",
+      "order": 1,
+      "id": "projects",
+      "slug": "projects",
+      "type": "section",
+      "title": "Projects"
+    },
+    {
+      "subtitle": "Connected tools. Applied knowledge.",
+      "summary": "Explore technologies through the projects and engineering work where they are used.",
+      "sections": [],
+      "tags": [],
+      "links": [],
+      "media": [],
+      "relatedIds": [],
+      "status": "published",
+      "order": 2,
+      "id": "skills",
+      "slug": "skills",
+      "type": "section",
+      "title": "Skills"
+    },
+    {
+      "subtitle": "Learning through building.",
+      "summary": "Computer vision R&D, frontend engineering, and embedded systems.",
+      "sections": [],
+      "tags": [],
+      "links": [],
+      "media": [],
+      "relatedIds": [],
+      "status": "published",
+      "order": 3,
+      "id": "experience",
+      "slug": "experience",
+      "type": "section",
+      "title": "Experience"
+    },
+    {
+      "subtitle": "The foundations of the practice.",
+      "summary": "Computer Science and Engineering, with an AI/ML specialization.",
+      "sections": [],
+      "tags": [],
+      "links": [],
+      "media": [],
+      "relatedIds": [],
+      "status": "published",
+      "order": 4,
+      "id": "education",
+      "slug": "education",
+      "type": "section",
+      "title": "Education"
+    },
+    {
+      "subtitle": "Start a conversation.",
+      "summary": "Email, professional profiles, and the latest resume.",
+      "sections": [],
+      "tags": [],
+      "links": [],
+      "media": [],
+      "relatedIds": [],
+      "status": "published",
+      "order": 5,
+      "id": "contact",
+      "slug": "contact",
+      "type": "section",
+      "title": "Contact"
+    },
+    {
+      "subtitle": "AI / ML Engineer · Software Developer",
+      "summary": "Computer Science graduate specializing in Artificial Intelligence and Machine Learning, with hands-on experience in computer vision, AI systems, XR integration, software development, and experiment-driven R&D.",
+      "sections": [
+        {
+          "heading": "Professional summary",
+          "content": "Computer Science graduate specializing in Artificial Intelligence and Machine Learning, with hands-on experience in computer vision, AI systems, XR integration, software development, and experiment-driven R&D. Strong problem-solving skills with experience developing, validating, debugging, and optimizing real-world technical prototypes."
+        },
+        {
+          "heading": "Recent work",
+          "bullets": [
+            "Computer Vision / AI R&D Intern at BOA XR, iTNT Hub, Anna University, Guindy (September–October 2026).",
+            "Frontend Developer at FORCRUX, a four-member startup initiative (May–July 2026); developed the Kaatchi Media client website.",
+            "Embedded Systems Intern at MSME, Guindy, Chennai (August–September 2024)."
+          ]
+        },
+        {
+          "heading": "Programming",
+          "content": "Python, SQL, C++, C, Dart, JavaScript, HTML5, CSS3."
+        },
+        {
+          "heading": "AI / ML",
+          "content": "Machine Learning, Deep Learning, Computer Vision, Object Detection, Semantic Segmentation, Multi-Object Tracking, YOLOv8, Fast-SCNN, TensorFlow, TensorFlow Lite, OCR, K-Means Clustering."
+        },
+        {
+          "heading": "Computer vision & geometry",
+          "content": "Camera Calibration, Image Analysis, Geometric Measurement, Stereo Vision, 3D Geometry, Feature Extraction, Ground-Truth Validation, Error Analysis."
+        },
+        {
+          "heading": "XR & software",
+          "content": "Unity, XR/MR Integration, Spatial Feedback, Real-Time Hardware Validation, Flutter, React, Next.js, TypeScript, Django, OpenCV, Google ML Kit, REST APIs."
+        },
+        {
+          "heading": "Generative AI & exposure",
+          "content": "LLMs, RAG, LangChain, LangGraph, Prompt Engineering, Embeddings, Vector Databases, AI Agents."
+        },
+        {
+          "heading": "Engineering & tools",
+          "content": "Git, GitHub, Regression Testing, Performance Profiling, Root-Cause Analysis, Experiment Design, Technical Documentation, Android Studio, Playwright, Chromium, Three.js, GSAP, SQL Server, SQLite3, Power BI."
+        },
+        {
+          "heading": "Education",
+          "content": "B.E. Computer Science and Engineering (AI/ML Specialization), S.A. Engineering College, Chennai, 2022–2026. CGPA: 7.99 / 10."
+        }
+      ],
+      "tags": [
+        "Computer Vision",
+        "AI / ML",
+        "XR",
+        "Software Engineering"
+      ],
+      "links": [
+        {
+          "label": "Read resume",
+          "url": "my_resume.pdf"
+        }
+      ],
+      "media": [],
+      "relatedIds": [
+        "boa-xr-exp",
+        "education-degree",
+        "sightmate"
+      ],
+      "status": "published",
+      "order": 0,
+      "id": "profile",
+      "slug": "deepak-r-v",
+      "type": "about",
+      "title": "Deepak R V"
+    },
+    {
+      "subtitle": "Premium Digital Engineering & Technology Studio Platform",
+      "summary": "FORCRUX is a premium digital engineering and technology studio platform designed to present the company’s software services, team, portfolio, case studies, and client conversion pipelines through an interactive digital web experience.",
+      "sections": [
+        {
+          "heading": "OVERVIEW",
+          "content": "FORCRUX is a premium digital engineering and technology studio platform designed to present the company’s software services, team, portfolio, case studies, and client conversion pipelines through an interactive digital web experience."
+        },
+        {
+          "heading": "MY ROLE & RESPONSIBILITIES",
+          "content": "Frontend architecture and design-system work for a private technology studio platform. This retained V2 case study is separate from the dated FORCRUX / Kaatchi Media client engagement in the experience timeline."
+        },
+        {
+          "heading": "TECHNICAL ARCHITECTURE",
+          "content": "Full-stack platform built with Next.js App Router, React, TypeScript, Payload CMS v3, and PostgreSQL. Features CMS-decoupled section providers, custom GSAP motion tokens, responsive viewport-specific video framing, and integer-pixel GPU compositing."
+        },
+        {
+          "heading": "TECHNOLOGY STACK",
+          "bullets": [
+            "Next.js & React — Component Architecture & App Router",
+            "TypeScript — Strict Type Safety & System Interfaces",
+            "GSAP & ScrollTrigger — Centralized Motion Design System",
+            "Payload CMS v3 & PostgreSQL — Content & Data Management",
+            "WebM / MP4 / WebP — GPU-Accelerated Responsive Streaming"
+          ]
+        }
+      ],
+      "tags": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "GSAP",
+        "Payload CMS",
+        "PostgreSQL",
+        "Design Systems",
+        "Private Case Study"
+      ],
+      "links": [],
+      "media": [],
+      "relatedIds": [
+        "sqlite",
+        "concurrency",
+        "pandas"
+      ],
+      "status": "published",
+      "order": 5,
+      "id": "forcrux",
+      "slug": "forcrux",
+      "type": "project",
+      "title": "FORCRUX",
+      "category": "PRIVATE PROJECT / CASE STUDY",
+      "featured": false,
+      "role": "Developer",
+      "projectStatus": "Private case study",
+      "source": "Existing V2 portfolio; roles reconciled with latest supplied resume"
+    },
+    {
+      "subtitle": "Production-Grade Automated Discovery & Contact Enrichment Pipeline",
+      "summary": "A production-grade Python/Playwright platform that automates multi-category, multi-location business discovery from Google Maps, enriches leads through concurrent website crawling, validates data, persists state in SQLite, and ranks prospects using contactability scoring.",
+      "sections": [
+        {
+          "heading": "OVERVIEW",
+          "content": "A production-grade Python/Playwright platform that automates multi-category, multi-location business discovery from Google Maps, enriches leads through concurrent website crawling, validates data, persists state in SQLite, and ranks prospects using contactability scoring."
+        },
+        {
+          "heading": "SYSTEM ARCHITECTURE",
+          "content": "Multi-stage data pipeline: Round-robin multi-category scheduler → Playwright Google Maps harvesting → SQLite master database & item-level queue engine → ThreadPoolExecutor multithreaded website contact crawler → Data validation & normalization → Lead scoring (A+ to D) → FORCRUX AI digital-gap analyzer → HTML/Excel dashboards & CRM exporters."
+        },
+        {
+          "heading": "KEY FEATURES & CAPABILITIES",
+          "bullets": [
+            "Multi-Category Interleaved Round-Robin Scheduler",
+            "SQLite Item-Level Resume System (Category → Location → Business Index)",
+            "Persistent Work Queues & Duplicate URL Filtering",
+            "Multithreaded Email, Social (FB, IG, LinkedIn, WhatsApp) & Form Crawling",
+            "Contactability Lead Prioritization Scoring (A+ to D)",
+            "FORCRUX AI Website Digital-Gap & Sales Pitch Analysis",
+            "Standalone Dark HTML & Excel Dashboards + HubSpot/Zoho/Salesforce CSV Exporters"
+          ]
+        },
+        {
+          "heading": "TECHNOLOGY STACK",
+          "bullets": [
+            "Python — Pipeline Automation & Business Logic",
+            "Playwright & Chromium — Headless Browser Automation",
+            "SQLite — Persistent Master Database & Stateful Work Queue",
+            "ThreadPoolExecutor — Parallel Concurrent Website Enrichment",
+            "Pandas — Data Processing & Multi-Format Reporting",
+            "AI Engine — Digital Gap Analysis & Pitch Recommendation"
+          ]
+        }
+      ],
+      "tags": [
+        "Python",
+        "Playwright",
+        "SQLite",
+        "Pandas",
+        "Concurrency",
+        "Data Engineering",
+        "Lead Generation",
+        "CRM Automation"
+      ],
+      "links": [
+        {
+          "label": "VIEW GITHUB REPO",
+          "url": "https://github.com/DEEPAKRV07/Google-Maps-Lead-Generator"
+        }
+      ],
+      "media": [],
+      "relatedIds": [
+        "playwright",
+        "data-automation"
+      ],
+      "status": "published",
+      "order": 2,
+      "id": "google-maps",
+      "slug": "google-maps",
+      "type": "project",
+      "title": "Google Maps Lead Intelligence Platform",
+      "category": "DATA ENGINEERING & AUTOMATION",
+      "featured": true,
+      "role": "Developer",
+      "projectStatus": "Portfolio project",
+      "source": "Existing V2 portfolio; roles reconciled with latest supplied resume"
+    },
+    {
+      "subtitle": "Mobile Vision, Spatial Reasoning & Spoken Accessibility System",
+      "summary": "SightMate is an AI-powered mobile assistive application built in Flutter to help visually impaired users perceive their surroundings through real-time camera-based vision, spatial danger fusion, OCR text reading, voice commands, and spoken guidance.",
+      "sections": [
+        {
+          "heading": "OVERVIEW",
+          "content": "SightMate is an AI-powered mobile assistive application built in Flutter to help visually impaired users perceive their surroundings through real-time camera-based vision, spatial danger fusion, OCR text reading, voice commands, and spoken guidance."
+        },
+        {
+          "heading": "SYSTEM ARCHITECTURE",
+          "content": "On-device mobile processing pipeline using TensorFlow Lite. Camera frames are processed concurrently by YOLOv8 for bounding-box object detection and Fast-SCNN for semantic scene segmentation. The Navigation Fusion Service evaluates Left/Center/Right danger regions to produce actionable guidance."
+        },
+        {
+          "heading": "KEY FEATURES & CAPABILITIES",
+          "bullets": [
+            "On-Device YOLOv8 Object Detection & Bounding-Box Identification",
+            "Fast-SCNN Semantic Scene & Traversable Path Segmentation",
+            "Navigation Decision Fusion Engine (Move Left / Move Right / Path Clear / Obstacle Ahead)",
+            "Google ML Kit OCR Spoken Text Reader with Duplicate Suppression",
+            "Voice Command Controller for Hands-Free Navigation",
+            "Touch-Based 6-Dot Braille Input Keyboard",
+            "Google ML Kit Speech Translation Module",
+            "Spoken Battery, Time, Date & Location Telemetry Feedback"
+          ]
+        },
+        {
+          "heading": "TECHNOLOGY STACK",
+          "bullets": [
+            "Flutter & Dart — Cross-Platform Mobile Application Framework",
+            "YOLOv8 & TensorFlow Lite — On-Device Object Detection Inference",
+            "Fast-SCNN — Real-Time Semantic Scene Segmentation",
+            "Google ML Kit — OCR Text Recognition & Language Translation",
+            "Speech-to-Text & Text-to-Speech — Voice Control & Audio Guidance"
+          ]
+        }
+      ],
+      "tags": [
+        "Flutter",
+        "Dart",
+        "YOLOv8",
+        "TensorFlow",
+        "Fast-SCNN",
+        "ML Kit",
+        "Computer Vision",
+        "Accessibility"
+      ],
+      "links": [
+        {
+          "label": "VIEW GITHUB REPO",
+          "url": "https://github.com/DEEPAKRV07/SightMate-AI-Assistant"
+        }
+      ],
+      "media": [],
+      "relatedIds": [
+        "yolov8",
+        "bytetrack",
+        "opencv",
+        "pytorch",
+        "ml-kit",
+        "flutter",
+        "semantic-segmentation"
+      ],
+      "status": "published",
+      "order": 0,
+      "id": "sightmate",
+      "slug": "sightmate",
+      "type": "project",
+      "title": "SightMate — AI Navigation Assistant",
+      "category": "AI ASSISTIVE VISION PLATFORM",
+      "featured": true,
+      "role": "Developer",
+      "projectStatus": "Portfolio project",
+      "source": "Existing V2 portfolio; roles reconciled with latest supplied resume"
+    },
+    {
+      "subtitle": "End-to-End Deep Learning & Spatial Video Analytics Pipeline",
+      "summary": "Computer vision pipeline for automated football match video analysis, identifying players, referees, and the ball, maintaining tracking IDs across frames, compensating for camera motion, classifying team jersey colors, and calculating spatial match metrics.",
+      "sections": [
+        {
+          "heading": "OVERVIEW",
+          "content": "Computer vision pipeline for automated football match video analysis, identifying players, referees, and the ball, maintaining tracking IDs across frames, compensating for camera motion, classifying team jersey colors, and calculating spatial match metrics."
+        },
+        {
+          "heading": "SYSTEM PIPELINE ARCHITECTURE",
+          "content": "Video Frames → YOLOv8 Object Detection → ByteTrack Multi-Object Tracking → Optical Flow Camera Motion Compensation → Planar Homography View Transformation → Ball Position Interpolation → K-Means Team Jersey Classification → Speed, Distance & Possession Analytics → OpenCV Overlay Video Generation."
+        },
+        {
+          "heading": "KEY FEATURES & CAPABILITIES",
+          "bullets": [
+            "YOLOv8 & ByteTrack Multi-Object Player & Ball Tracking",
+            "Optical Flow Camera-Motion Compensation for True Movement Metrics",
+            "Planar Homography View Transformation to Top-Down 2D Pitch Representation",
+            "Linear Ball Trajectory Interpolation for Missing Detection Handling",
+            "K-Means Color Clustering for Automatic Team Jersey Assignment",
+            "Player Speed Estimation & Total Distance Travelled Metrics",
+            "Player-Ball Assignment & Team Possession Percentage Calculation",
+            "OpenCV Video Output with Visual Radar Overlays & Player Statistics"
+          ]
+        },
+        {
+          "heading": "TECHNOLOGY STACK",
+          "bullets": [
+            "Python — Pipeline Logic & Analytics Engine",
+            "YOLOv8 — Deep Learning Object Detection",
+            "ByteTrack — Persistent Multi-Object Tracking",
+            "OpenCV — Optical Flow, Homography & Video Annotation",
+            "K-Means & Scikit-Learn — Jersey Color Team Classification",
+            "Pandas & NumPy — Spatial Positional & Trajectory Analytics"
+          ]
+        }
+      ],
+      "tags": [
+        "Python",
+        "YOLOv8",
+        "ByteTrack",
+        "OpenCV",
+        "K-Means",
+        "Optical Flow",
+        "Pandas",
+        "Sports Analytics"
+      ],
+      "links": [
+        {
+          "label": "VIEW GITHUB REPO",
+          "url": "https://github.com/DEEPAKRV07/Football-Analysis-System"
+        }
+      ],
+      "media": [],
+      "relatedIds": [
+        "yolov8",
+        "bytetrack",
+        "opencv",
+        "tensorflow",
+        "ml-kit",
+        "kmeans",
+        "playwright",
+        "multi-object-tracking"
+      ],
+      "status": "published",
+      "order": 1,
+      "id": "football",
+      "slug": "football",
+      "type": "project",
+      "title": "Football Match Video Analysis System",
+      "category": "COMPUTER VISION & SPORTS ANALYTICS",
+      "featured": true,
+      "role": "Developer",
+      "projectStatus": "Portfolio project",
+      "source": "Existing V2 portfolio; roles reconciled with latest supplied resume"
+    },
+    {
+      "subtitle": "Official Media & Photography Portfolio Platform",
+      "summary": "Official digital media portfolio platform for Kaatchi Media (kaatchimedia.com), presenting professional photography collections, media production capabilities, client testimonials, and contact lead workflows through a cinematic dark visual interface.",
+      "sections": [
+        {
+          "heading": "OVERVIEW",
+          "content": "Official digital media portfolio platform for Kaatchi Media (kaatchimedia.com), presenting professional photography collections, media production capabilities, client testimonials, and contact lead workflows through a cinematic dark visual interface."
+        },
+        {
+          "heading": "MY ROLE & RESPONSIBILITIES",
+          "content": "Frontend Developer within the four-member FORCRUX team. Developed the Kaatchi Media client website based on business, design, and content requirements, and contributed to testing, debugging, performance optimization, collaboration, and production deployment."
+        },
+        {
+          "heading": "KEY FEATURES & IMPLEMENTATION",
+          "bullets": [
+            "Modular ES JavaScript Architecture (navigation, galleries, lightbox, filtering, contact)",
+            "Responsive Photography Collections (Professionals, Behind the Scenes, My Favorites)",
+            "Interactive Portfolio Category Filtering",
+            "Fullscreen Image Lightbox with Touch & Keyboard Navigation",
+            "IntersectionObserver Reveal Animations & Photography Page Entrance Transitions",
+            "Responsive Testimonial Carousel with Desktop Arrows & Mobile Touch Swipe",
+            "Web3Forms Asynchronous Client Contact & Lead Submission Integration"
+          ]
+        },
+        {
+          "heading": "TECHNOLOGY STACK",
+          "bullets": [
+            "HTML5 & CSS3 — Responsive Layouts, CSS Grid & Flexbox",
+            "JavaScript ES6+ — Modular ES Architecture & DOM APIs",
+            "IntersectionObserver — Reveal Animations & Navigation Visibility",
+            "Web3Forms — Asynchronous Form Validation & Lead Capture",
+            "Git & GitHub — Feature Branch Workflow & Production Deployment"
+          ]
+        }
+      ],
+      "tags": [
+        "HTML5",
+        "CSS3",
+        "JavaScript ES6+",
+        "Responsive UX",
+        "Web3Forms",
+        "Photography Galleries",
+        "Live Site"
+      ],
+      "links": [
+        {
+          "label": "VISIT LIVE WEBSITE",
+          "url": "https://kaatchimedia.com/"
+        }
+      ],
+      "media": [],
+      "relatedIds": [
+        "sqlite"
+      ],
+      "status": "published",
+      "order": 3,
+      "id": "kaatchi",
+      "slug": "kaatchi",
+      "type": "project",
+      "title": "Kaatchi Media",
+      "category": "MEDIA PORTFOLIO & WEB ENGINEERING",
+      "featured": false,
+      "role": "Frontend Developer",
+      "projectStatus": "Portfolio project",
+      "source": "Existing V2 portfolio; roles reconciled with latest supplied resume"
+    },
+    {
+      "subtitle": "Legacy Unity Android restoration & ARM64 porting study",
+      "summary": "A personal, fan-driven compatibility study migrating a legacy Unity 3.5.7f6 Android game to Unity 2022.3.62f3.",
+      "sections": [
+        {
+          "heading": "The study",
+          "content": "Analyzing a legacy Unity 3.5.7f6 Android game and migrating its project to Unity 2022.3.62f3. The repository is private."
+        },
+        {
+          "heading": "Validated work",
+          "bullets": [
+            "Built and installed an ARM64/IL2CPP APK while preserving the original package identity and existing saved career data.",
+            "Fixed Training Center prefab loading linked to duplicate serialized IDs and corrected inter-round camera timing.",
+            "Validated selected gameplay flows on a physical Android device."
+          ]
+        },
+        {
+          "heading": "Current limitations",
+          "content": "Restoration remains in progress. Mega Punch activation, character presentation, complete career progression, and broader gameplay validation are unresolved. No public APK is being claimed."
+        }
+      ],
+      "tags": [
+        "Unity",
+        "C#",
+        "Android",
+        "IL2CPP",
+        "ARM64",
+        "APK Analysis",
+        "ADB",
+        "PowerShell",
+        "Git",
+        "GitHub Actions"
+      ],
+      "links": [],
+      "media": [],
+      "relatedIds": [
+        "unity",
+        "engineering-validation",
+        "nextjs"
+      ],
+      "status": "published",
+      "order": 4,
+      "id": "punch-hero",
+      "slug": "punch-hero",
+      "type": "project",
+      "title": "Punch Hero",
+      "category": "Personal compatibility study",
+      "role": "Independent study",
+      "projectStatus": "In progress"
+    },
+    {
+      "subtitle": "BOA XR · iTNT Hub",
+      "summary": "Hands-on computer vision and AI R&D for a confidential real-time XR prototype.",
+      "sections": [
+        {
+          "heading": "Context",
+          "content": "Confidential real-time XR prototype at iTNT Hub, Anna University, Guindy. The public description is limited to the experience disclosed in the supplied resume."
+        },
+        {
+          "heading": "Research & engineering",
+          "bullets": [
+            "Analyzed an inherited codebase, validated baseline behavior, and used controlled experiments to identify technical limitations.",
+            "Developed and evaluated vision-based physical measurement workflows involving camera calibration, object localization, segmentation, geometric analysis, and independent ground-truth validation.",
+            "Integrated computer-vision processing with Unity-based XR workflows and real hardware, validating perception, spatial feedback, and runtime behavior under device conditions.",
+            "Performed failure analysis across detection, segmentation, geometry, recognition, tracking, and runtime stages; applied regression testing and documented fixes, limitations, and findings.",
+            "Profiled live pipeline behavior, identified bottlenecks, and implemented runtime optimizations while verifying expected system behavior."
+          ]
+        }
+      ],
+      "tags": [
+        "Computer Vision",
+        "AI R&D",
+        "Unity",
+        "XR",
+        "Camera Calibration",
+        "Regression Testing",
+        "Performance Profiling"
+      ],
+      "links": [],
+      "media": [],
+      "relatedIds": [
+        "opencv",
+        "unity",
+        "camera-calibration",
+        "engineering-validation",
+        "kmeans",
+        "semantic-segmentation",
+        "spatial-geometry"
+      ],
+      "status": "published",
+      "order": 0,
+      "id": "boa-xr-exp",
+      "slug": "boa-xr-exp",
+      "type": "experience",
+      "title": "Computer Vision / AI R&D Intern",
+      "organization": "BOA XR",
+      "role": "Computer Vision / AI R&D Intern",
+      "startDate": "2026-09",
+      "endDate": "2026-10",
+      "current": false,
+      "location": "iTNT Hub, Anna University, Guindy",
+      "employmentType": "Internship"
+    },
+    {
+      "subtitle": "FORCRUX · Four-member startup initiative",
+      "summary": "Frontend development for the Kaatchi Media client website as part of a four-member team.",
+      "sections": [
+        {
+          "heading": "Responsibilities & contribution",
+          "bullets": [
+            "Developed the Kaatchi Media client website based on business, design, and content requirements.",
+            "Built responsive interfaces, photography galleries, portfolio filtering, animations, reusable UI components, and interactive navigation.",
+            "Contributed to testing, debugging, performance optimization, Git/GitHub collaboration, and production deployment."
+          ]
+        }
+      ],
+      "tags": [
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "Responsive UI",
+        "Git",
+        "GitHub"
+      ],
+      "links": [
+        {
+          "label": "Kaatchi Media",
+          "url": "https://kaatchimedia.com/"
+        }
+      ],
+      "media": [],
+      "relatedIds": [
+        "kaatchi",
+        "sqlite",
+        "engineering-validation",
+        "nextjs"
+      ],
+      "status": "published",
+      "order": 1,
+      "id": "forcrux-exp",
+      "slug": "forcrux-exp",
+      "type": "experience",
+      "title": "Frontend Developer",
+      "organization": "FORCRUX",
+      "role": "Frontend Developer",
+      "startDate": "2026-05",
+      "endDate": "2026-07",
+      "current": false,
+      "employmentType": "Part-time"
+    },
+    {
+      "subtitle": "Merged into FORCRUX experience",
+      "summary": "The latest resume identifies this work as a client engagement through FORCRUX. See the published FORCRUX entry.",
+      "sections": [],
+      "tags": [],
+      "links": [],
+      "media": [],
+      "relatedIds": [
+        "forcrux-exp",
+        "kaatchi"
+      ],
+      "status": "archived",
+      "order": 4,
+      "id": "kaatchi-exp",
+      "slug": "kaatchi-exp",
+      "type": "experience",
+      "title": "Kaatchi Media client engagement",
+      "organization": "FORCRUX"
+    },
+    {
+      "subtitle": "MSME · Guindy, Chennai",
+      "summary": "Automation prototypes using Arduino boards and IoT components for real-time monitoring and control.",
+      "sections": [
+        {
+          "heading": "Hands-on engineering",
+          "bullets": [
+            "Developed automation projects using Arduino boards and IoT components for real-time monitoring and control.",
+            "Programmed sensors and output modules; worked on microcontroller integration, circuit debugging, and prototype testing.",
+            "Gained practical exposure to embedded hardware workflows, troubleshooting, and real-time control applications."
+          ]
+        }
+      ],
+      "tags": [
+        "Embedded Systems",
+        "Arduino",
+        "Sensors",
+        "IoT",
+        "Hardware Debugging"
+      ],
+      "links": [],
+      "media": [],
+      "relatedIds": [
+        "embedded-systems"
+      ],
+      "status": "published",
+      "order": 2,
+      "id": "msme-exp",
+      "slug": "msme-exp",
+      "type": "experience",
+      "title": "Intern — Embedded Systems",
+      "organization": "MSME",
+      "role": "Embedded Systems Intern",
+      "startDate": "2024-08",
+      "endDate": "2024-09",
+      "current": false,
+      "location": "Guindy, Chennai",
+      "employmentType": "Internship"
+    },
+    {
+      "subtitle": "Quality Threads",
+      "summary": "Worked with a team on two small school-clothing deals, handling the digital media and social-media side of the work.",
+      "sections": [
+        {
+          "heading": "OVERVIEW",
+          "content": "Worked with a team on two small school-clothing deals, handling the digital media and social-media side of the work."
+        },
+        {
+          "heading": "MY CONTRIBUTION",
+          "bullets": [
+            "Small business collaboration on two school-clothing deals",
+            "Handled digital media assets & social-media promotion",
+            "Created visual content for clothing presentation",
+            "Supported digital channel communication"
+          ]
+        }
+      ],
+      "tags": [
+        "Digital Media",
+        "Social Media",
+        "Content Creation",
+        "Small Business Collaboration"
+      ],
+      "links": [],
+      "media": [],
+      "relatedIds": [],
+      "status": "published",
+      "order": 3,
+      "id": "quality-exp",
+      "slug": "quality-exp",
+      "type": "experience",
+      "title": "Digital Media Collaboration",
+      "organization": "Quality Threads",
+      "role": "Digital media collaboration",
+      "employmentType": "Collaboration",
+      "source": "Retained existing portfolio contribution; dates not supplied"
+    },
+    {
+      "subtitle": "AI / ML Specialization",
+      "summary": "S.A. Engineering College, Chennai · 2022–2026 · CGPA 7.99 / 10",
+      "sections": [
+        {
+          "heading": "Qualification",
+          "content": "Bachelor of Engineering in Computer Science and Engineering, AI/ML Specialization. CGPA: 7.99 / 10."
+        },
+        {
+          "heading": "Activities & societies",
+          "bullets": [
+            "IEEE Student Member.",
+            "Coordinated a department-level hackathon.",
+            "Participated in technical events and project exhibitions."
+          ]
+        },
+        {
+          "heading": "Coursework",
+          "content": "Data Structures, Algorithms, Database Management Systems, Machine Learning, Artificial Intelligence, Computer Vision."
+        }
+      ],
+      "tags": [
+        "Computer Science",
+        "AI/ML",
+        "IEEE",
+        "Engineering"
+      ],
+      "links": [],
+      "media": [],
+      "relatedIds": [
+        "yolov8",
+        "opencv"
+      ],
+      "status": "published",
+      "order": 0,
+      "id": "education-degree",
+      "slug": "education-degree",
+      "type": "education",
+      "title": "B.E. Computer Science & Engineering",
+      "institution": "S.A. Engineering College",
+      "location": "Chennai",
+      "degree": "Bachelor of Engineering",
+      "course": "Computer Science and Engineering",
+      "specialization": "AI/ML",
+      "startDate": "2022",
+      "endDate": "2026",
+      "year": "2022–2026",
+      "grade": "7.99 / 10"
+    },
+    {
+      "subtitle": "",
+      "summary": "AI / ML: Machine Learning, Deep Learning, TensorFlow, PyTorch.",
+      "sections": [],
+      "tags": [],
+      "links": [],
+      "media": [],
+      "relatedIds": [
+        "yolov8",
+        "bytetrack",
+        "pytorch",
+        "tensorflow"
+      ],
+      "status": "published",
+      "order": 0,
+      "id": "cv-category",
+      "slug": "cv-category",
+      "type": "category",
+      "title": "AI / ML"
+    },
+    {
+      "subtitle": "AI / ML",
+      "summary": "Machine Learning is part of Deepak’s technical skills and project experience.",
+      "sections": [
+        {
+          "heading": "Practice & context",
+          "content": "Machine Learning: Algorithms, Model Training, Scikit-Learn."
+        }
+      ],
+      "tags": [
+        "Algorithms",
+        "Model Training",
+        "Scikit-Learn"
+      ],
+      "links": [],
+      "media": [],
+      "relatedIds": [
+        "sightmate",
+        "football"
+      ],
+      "status": "published",
+      "order": 0,
+      "id": "yolov8",
+      "slug": "yolov8",
+      "type": "skill",
+      "title": "Machine Learning",
+      "category": "cv-category"
+    },
+    {
+      "subtitle": "AI / ML",
+      "summary": "Deep Learning is part of Deepak’s technical skills and project experience.",
+      "sections": [
+        {
+          "heading": "Practice & context",
+          "content": "Deep Learning: Neural Networks, Spatial Reasoning."
+        }
+      ],
+      "tags": [
+        "Neural Networks",
+        "Spatial Reasoning"
+      ],
+      "links": [],
+      "media": [],
+      "relatedIds": [
+        "sightmate",
+        "football"
+      ],
+      "status": "published",
+      "order": 1,
+      "id": "bytetrack",
+      "slug": "bytetrack",
+      "type": "skill",
+      "title": "Deep Learning",
+      "category": "cv-category"
+    },
+    {
+      "subtitle": "Computer Vision",
+      "summary": "Computer Vision is part of Deepak’s technical skills and project experience.",
+      "sections": [
+        {
+          "heading": "Practice & context",
+          "content": "Computer Vision: Real-Time Vision, Frame Processing."
+        }
+      ],
+      "tags": [
+        "Real-Time Vision",
+        "Frame Processing"
+      ],
+      "links": [],
+      "media": [],
+      "relatedIds": [
+        "sightmate",
+        "football",
+        "boa-xr-exp"
+      ],
+      "status": "published",
+      "order": 2,
+      "id": "opencv",
+      "slug": "opencv",
+      "type": "skill",
+      "title": "Computer Vision",
+      "category": "vision-geometry"
+    },
+    {
+      "subtitle": "Generative AI",
+      "summary": "Generative AI is part of Deepak’s technical skills and project experience.",
+      "sections": [
+        {
+          "heading": "Practice & context",
+          "content": "Generative AI: LLMs, Prompt Engineering, RAG."
+        }
+      ],
+      "tags": [
+        "LLMs",
+        "Prompt Engineering",
+        "RAG"
+      ],
+      "links": [],
+      "media": [],
+      "relatedIds": [],
+      "status": "published",
+      "order": 3,
+      "id": "fast-scnn",
+      "slug": "fast-scnn",
+      "type": "skill",
+      "title": "Generative AI",
+      "category": "dl-category"
+    },
+    {
+      "subtitle": "",
+      "summary": "Generative AI: Generative AI.",
+      "sections": [],
+      "tags": [],
+      "links": [],
+      "media": [],
+      "relatedIds": [
+        "fast-scnn"
+      ],
+      "status": "published",
+      "order": 3,
+      "id": "dl-category",
+      "slug": "dl-category",
+      "type": "category",
+      "title": "Generative AI"
+    },
+    {
+      "subtitle": "AI / ML",
+      "summary": "TensorFlow is part of Deepak’s technical skills and project experience.",
+      "sections": [
+        {
+          "heading": "Practice & context",
+          "content": "TensorFlow: On-Device Inference, TFLite."
+        }
+      ],
+      "tags": [
+        "On-Device Inference",
+        "TFLite"
+      ],
+      "links": [],
+      "media": [],
+      "relatedIds": [
+        "sightmate"
+      ],
+      "status": "published",
+      "order": 10,
+      "id": "pytorch",
+      "slug": "pytorch",
+      "type": "skill",
+      "title": "TensorFlow",
+      "category": "cv-category"
+    },
+    {
+      "subtitle": "AI / ML",
+      "summary": "PyTorch is part of Deepak’s technical skills and project experience.",
+      "sections": [
+        {
+          "heading": "Practice & context",
+          "content": "PyTorch: Model Training, Deep Learning."
+        }
+      ],
+      "tags": [
+        "Model Training",
+        "Deep Learning"
+      ],
+      "links": [],
+      "media": [],
+      "relatedIds": [
+        "football"
+      ],
+      "status": "published",
+      "order": 11,
+      "id": "tensorflow",
+      "slug": "tensorflow",
+      "type": "skill",
+      "title": "PyTorch",
+      "category": "cv-category"
+    },
+    {
+      "subtitle": "Computer Vision",
+      "summary": "YOLOv8 is part of Deepak’s technical skills and project experience.",
+      "sections": [
+        {
+          "heading": "Practice & context",
+          "content": "YOLOv8: Object Detection, Real-Time Vision."
+        }
+      ],
+      "tags": [
+        "Object Detection",
+        "Real-Time Vision"
+      ],
+      "links": [],
+      "media": [],
+      "relatedIds": [
+        "sightmate",
+        "football"
+      ],
+      "status": "published",
+      "order": 12,
+      "id": "ml-kit",
+      "slug": "ml-kit",
+      "type": "skill",
+      "title": "YOLOv8",
+      "category": "vision-geometry"
+    },
+    {
+      "subtitle": "Computer Vision",
+      "summary": "OpenCV is part of Deepak’s technical skills and project experience.",
+      "sections": [
+        {
+          "heading": "Practice & context",
+          "content": "OpenCV: Image Geometry, Video Processing."
+        }
+      ],
+      "tags": [
+        "Image Geometry",
+        "Video Processing"
+      ],
+      "links": [],
+      "media": [],
+      "relatedIds": [
+        "football",
+        "boa-xr-exp"
+      ],
+      "status": "published",
+      "order": 13,
+      "id": "kmeans",
+      "slug": "kmeans",
+      "type": "skill",
+      "title": "OpenCV",
+      "category": "vision-geometry"
+    },
+    {
+      "subtitle": "",
+      "summary": "Software Development: Python, JavaScript, React, Next.js, Three.js.",
+      "sections": [],
+      "tags": [],
+      "links": [],
+      "media": [],
+      "relatedIds": [
+        "playwright",
+        "sqlite",
+        "concurrency",
+        "pandas",
+        "python"
+      ],
+      "status": "published",
+      "order": 1,
+      "id": "systems-category",
+      "slug": "systems-category",
+      "type": "category",
+      "title": "Software Development"
+    },
+    {
+      "subtitle": "Software Development",
+      "summary": "Python is part of Deepak’s technical skills and project experience.",
+      "sections": [
+        {
+          "heading": "Practice & context",
+          "content": "Python: Core Language, AI/ML Engineering."
+        }
+      ],
+      "tags": [
+        "Core Language",
+        "AI/ML Engineering"
+      ],
+      "links": [],
+      "media": [],
+      "relatedIds": [
+        "google-maps",
+        "football"
+      ],
+      "status": "published",
+      "order": 20,
+      "id": "playwright",
+      "slug": "playwright",
+      "type": "skill",
+      "title": "Python",
+      "category": "systems-category"
+    },
+    {
+      "subtitle": "Software Development",
+      "summary": "JavaScript is part of Deepak’s technical skills and project experience.",
+      "sections": [
+        {
+          "heading": "Practice & context",
+          "content": "JavaScript: ES6+, Async/Await, DOM Logic."
+        }
+      ],
+      "tags": [
+        "ES6+",
+        "Async/Await",
+        "DOM Logic"
+      ],
+      "links": [],
+      "media": [],
+      "relatedIds": [
+        "kaatchi",
+        "forcrux"
+      ],
+      "status": "published",
+      "order": 21,
+      "id": "sqlite",
+      "slug": "sqlite",
+      "type": "skill",
+      "title": "JavaScript",
+      "category": "systems-category"
+    },
+    {
+      "subtitle": "Software Development",
+      "summary": "React is part of Deepak’s technical skills and project experience.",
+      "sections": [
+        {
+          "heading": "Practice & context",
+          "content": "React: UI Components, State Management."
+        }
+      ],
+      "tags": [
+        "UI Components",
+        "State Management"
+      ],
+      "links": [],
+      "media": [],
+      "relatedIds": [
+        "forcrux"
+      ],
+      "status": "published",
+      "order": 22,
+      "id": "concurrency",
+      "slug": "concurrency",
+      "type": "skill",
+      "title": "React",
+      "category": "systems-category"
+    },
+    {
+      "subtitle": "Software Development",
+      "summary": "Next.js is part of Deepak’s technical skills and project experience.",
+      "sections": [
+        {
+          "heading": "Practice & context",
+          "content": "Next.js: Full-Stack, SSR, App Router."
+        }
+      ],
+      "tags": [
+        "Full-Stack",
+        "SSR",
+        "App Router"
+      ],
+      "links": [],
+      "media": [],
+      "relatedIds": [
+        "forcrux"
+      ],
+      "status": "published",
+      "order": 23,
+      "id": "pandas",
+      "slug": "pandas",
+      "type": "skill",
+      "title": "Next.js",
+      "category": "systems-category"
+    },
+    {
+      "subtitle": "",
+      "summary": "Mobile & XR: Flutter / Dart, Unity & XR.",
+      "sections": [],
+      "tags": [],
+      "links": [],
+      "media": [],
+      "relatedIds": [
+        "flutter",
+        "unity"
+      ],
+      "status": "published",
+      "order": 5,
+      "id": "lang-category",
+      "slug": "lang-category",
+      "type": "category",
+      "title": "Mobile & XR"
+    },
+    {
+      "subtitle": "Software Development",
+      "summary": "Three.js is part of Deepak’s technical skills and project experience.",
+      "sections": [
+        {
+          "heading": "Practice & context",
+          "content": "Three.js: WebGL, 3D Scene Graph, Shaders."
+        }
+      ],
+      "tags": [
+        "WebGL",
+        "3D Scene Graph",
+        "Shaders"
+      ],
+      "links": [],
+      "media": [],
+      "relatedIds": [],
+      "status": "published",
+      "order": 30,
+      "id": "python",
+      "slug": "python",
+      "type": "skill",
+      "title": "Three.js",
+      "category": "systems-category"
+    },
+    {
+      "subtitle": "Mobile & XR",
+      "summary": "Flutter / Dart is part of Deepak’s technical skills and project experience.",
+      "sections": [
+        {
+          "heading": "Practice & context",
+          "content": "Flutter / Dart: Cross-Platform UI, Mobile Apps."
+        }
+      ],
+      "tags": [
+        "Cross-Platform UI",
+        "Mobile Apps"
+      ],
+      "links": [],
+      "media": [],
+      "relatedIds": [
+        "sightmate"
+      ],
+      "status": "published",
+      "order": 31,
+      "id": "flutter",
+      "slug": "flutter",
+      "type": "skill",
+      "title": "Flutter / Dart",
+      "category": "lang-category"
+    },
+    {
+      "subtitle": "Automation & Engineering",
+      "summary": "Git & GitHub is part of Deepak’s technical skills and project experience.",
+      "sections": [
+        {
+          "heading": "Practice & context",
+          "content": "Git & GitHub: Version Control, DevOps, CI/CD."
+        }
+      ],
+      "tags": [
+        "Version Control",
+        "DevOps",
+        "CI/CD"
+      ],
+      "links": [],
+      "media": [],
+      "relatedIds": [
+        "forcrux-exp",
+        "punch-hero"
+      ],
+      "status": "published",
+      "order": 32,
+      "id": "nextjs",
+      "slug": "nextjs",
+      "type": "skill",
+      "title": "Git & GitHub",
+      "category": "engineering-practice"
+    },
+    {
+      "subtitle": "",
+      "summary": "Computer Vision: Computer Vision, YOLOv8, OpenCV, Camera Calibration, Semantic Segmentation, Multi-Object Tracking, 3D Geometry.",
+      "sections": [],
+      "tags": [],
+      "links": [],
+      "media": [],
+      "relatedIds": [
+        "opencv",
+        "ml-kit",
+        "kmeans",
+        "camera-calibration",
+        "semantic-segmentation",
+        "multi-object-tracking",
+        "spatial-geometry"
+      ],
+      "status": "published",
+      "order": 2,
+      "id": "vision-geometry",
+      "slug": "vision-geometry",
+      "type": "category",
+      "title": "Computer Vision"
+    },
+    {
+      "subtitle": "Computer Vision",
+      "summary": "Camera Calibration applied in practical projects and engineering work.",
+      "sections": [],
+      "tags": [
+        "Calibration",
+        "Geometric Measurement",
+        "Ground-Truth Validation"
+      ],
+      "links": [],
+      "media": [],
+      "relatedIds": [
+        "boa-xr-exp"
+      ],
+      "status": "published",
+      "order": 40,
+      "id": "camera-calibration",
+      "slug": "camera-calibration",
+      "type": "skill",
+      "title": "Camera Calibration",
+      "category": "vision-geometry"
+    },
+    {
+      "subtitle": "Computer Vision",
+      "summary": "Semantic Segmentation applied in practical projects and engineering work.",
+      "sections": [],
+      "tags": [
+        "Fast-SCNN",
+        "Scene Understanding"
+      ],
+      "links": [],
+      "media": [],
+      "relatedIds": [
+        "sightmate",
+        "boa-xr-exp"
+      ],
+      "status": "published",
+      "order": 41,
+      "id": "semantic-segmentation",
+      "slug": "semantic-segmentation",
+      "type": "skill",
+      "title": "Semantic Segmentation",
+      "category": "vision-geometry"
+    },
+    {
+      "subtitle": "Computer Vision",
+      "summary": "Multi-Object Tracking applied in practical projects and engineering work.",
+      "sections": [],
+      "tags": [
+        "ByteTrack",
+        "Tracking",
+        "Optical Flow"
+      ],
+      "links": [],
+      "media": [],
+      "relatedIds": [
+        "football"
+      ],
+      "status": "published",
+      "order": 42,
+      "id": "multi-object-tracking",
+      "slug": "multi-object-tracking",
+      "type": "skill",
+      "title": "Multi-Object Tracking",
+      "category": "vision-geometry"
+    },
+    {
+      "subtitle": "Computer Vision",
+      "summary": "3D Geometry applied in practical projects and engineering work.",
+      "sections": [],
+      "tags": [
+        "Stereo Vision",
+        "Spatial Feedback",
+        "Image Analysis"
+      ],
+      "links": [],
+      "media": [],
+      "relatedIds": [
+        "boa-xr-exp"
+      ],
+      "status": "published",
+      "order": 43,
+      "id": "spatial-geometry",
+      "slug": "spatial-geometry",
+      "type": "skill",
+      "title": "3D Geometry",
+      "category": "vision-geometry"
+    },
+    {
+      "subtitle": "",
+      "summary": "Automation & Engineering: Embedded Systems, Data Automation, Validation & Profiling, Git & GitHub.",
+      "sections": [],
+      "tags": [],
+      "links": [],
+      "media": [],
+      "relatedIds": [
+        "embedded-systems",
+        "data-automation",
+        "engineering-validation",
+        "nextjs"
+      ],
+      "status": "published",
+      "order": 4,
+      "id": "engineering-practice",
+      "slug": "engineering-practice",
+      "type": "category",
+      "title": "Automation & Engineering"
+    },
+    {
+      "subtitle": "Mobile & XR",
+      "summary": "Unity & XR applied in practical projects and engineering work.",
+      "sections": [],
+      "tags": [
+        "C#",
+        "Unity",
+        "XR/MR",
+        "Android"
+      ],
+      "links": [],
+      "media": [],
+      "relatedIds": [
+        "boa-xr-exp",
+        "punch-hero"
+      ],
+      "status": "published",
+      "order": 50,
+      "id": "unity",
+      "slug": "unity",
+      "type": "skill",
+      "title": "Unity & XR",
+      "category": "lang-category"
+    },
+    {
+      "subtitle": "Automation & Engineering",
+      "summary": "Validation & Profiling applied in practical projects and engineering work.",
+      "sections": [],
+      "tags": [
+        "Regression Testing",
+        "Root-Cause Analysis",
+        "Experiment Design"
+      ],
+      "links": [],
+      "media": [],
+      "relatedIds": [
+        "boa-xr-exp",
+        "punch-hero",
+        "forcrux-exp"
+      ],
+      "status": "published",
+      "order": 51,
+      "id": "engineering-validation",
+      "slug": "engineering-validation",
+      "type": "skill",
+      "title": "Validation & Profiling",
+      "category": "engineering-practice"
+    },
+    {
+      "subtitle": "Automation & Engineering",
+      "summary": "Embedded Systems applied in practical projects and engineering work.",
+      "sections": [],
+      "tags": [
+        "Arduino",
+        "IoT",
+        "Sensors"
+      ],
+      "links": [],
+      "media": [],
+      "relatedIds": [
+        "msme-exp"
+      ],
+      "status": "published",
+      "order": 52,
+      "id": "embedded-systems",
+      "slug": "embedded-systems",
+      "type": "skill",
+      "title": "Embedded Systems",
+      "category": "engineering-practice"
+    },
+    {
+      "subtitle": "Automation & Engineering",
+      "summary": "Data Automation applied in practical projects and engineering work.",
+      "sections": [],
+      "tags": [
+        "Playwright",
+        "SQLite3",
+        "SQL",
+        "Concurrency"
+      ],
+      "links": [],
+      "media": [],
+      "relatedIds": [
+        "google-maps"
+      ],
+      "status": "published",
+      "order": 53,
+      "id": "data-automation",
+      "slug": "data-automation",
+      "type": "skill",
+      "title": "Data Automation",
+      "category": "engineering-practice"
+    },
+    {
+      "subtitle": "deepakvetrivelan@gmail.com",
+      "summary": "deepakvetrivelan@gmail.com",
+      "sections": [],
+      "tags": [],
+      "links": [
+        {
+          "label": "Open email",
+          "url": "mailto:deepakvetrivelan@gmail.com"
+        }
+      ],
+      "media": [],
+      "relatedIds": [],
+      "status": "published",
+      "order": 0,
+      "id": "email",
+      "slug": "email",
+      "type": "contact",
+      "title": "Email",
+      "contactType": "email"
+    },
+    {
+      "subtitle": "Source code & engineering projects",
+      "summary": "Source code & engineering projects",
+      "sections": [],
+      "tags": [],
+      "links": [
+        {
+          "label": "Open github",
+          "url": "https://github.com/DEEPAKRV07"
+        }
+      ],
+      "media": [],
+      "relatedIds": [],
+      "status": "published",
+      "order": 1,
+      "id": "github",
+      "slug": "github",
+      "type": "contact",
+      "title": "Github",
+      "contactType": "github"
+    },
+    {
+      "subtitle": "Professional profile",
+      "summary": "Professional profile",
+      "sections": [],
+      "tags": [],
+      "links": [
+        {
+          "label": "Open linkedin",
+          "url": "https://www.linkedin.com/in/deepakrv07/"
+        }
+      ],
+      "media": [],
+      "relatedIds": [],
+      "status": "published",
+      "order": 2,
+      "id": "linkedin",
+      "slug": "linkedin",
+      "type": "contact",
+      "title": "Linkedin",
+      "contactType": "linkedin"
+    },
+    {
+      "subtitle": "Latest resume · October 2026",
+      "summary": "Latest resume · October 2026",
+      "sections": [],
+      "tags": [],
+      "links": [
+        {
+          "label": "Read resume PDF",
+          "url": "my_resume.pdf"
+        }
+      ],
+      "media": [],
+      "relatedIds": [],
+      "status": "published",
+      "order": 3,
+      "id": "resume",
+      "slug": "resume",
+      "type": "contact",
+      "title": "Resume",
+      "contactType": "resume"
+    }
+  ]
+}

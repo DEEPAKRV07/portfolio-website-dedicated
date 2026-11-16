@@ -206,7 +206,8 @@ test("Workstation website is rendered in its monitor; section records and destin
   expect(screenBounds.y + screenBounds.height).toBeLessThanOrEqual(stageBounds.y + stageBounds.height + 2);
   await expect(monitor.locator("iframe")).toHaveCount(0);
   await expect(monitor.locator(".preview-modes")).toBeVisible();
-  await expect(monitor.locator(".preview-status")).toContainText(/unconfirmed|loading|preview/i);
+  await expect(monitor.locator("[data-preview-state]")).toHaveAttribute("data-preview-state", "idle");
+  await expect(monitor.locator(".preview-status")).toHaveText("Case study available.");
   await expect(monitor.locator(".preview-fallback")).toBeVisible();
 
   await page.getByRole("link", { name: "Experience", exact: true }).click();

@@ -1,6 +1,6 @@
 import { element as el, safeLink } from "./dom.js";
 import { WorldEvents, RoverNavigation } from "./navigation.js";
-import { mediaGallery } from "../v3/media.js";
+import { mediaGallery } from "../content/media.js";
 import { ProjectPreview } from "./preview.js";
 import { NeuralLabController } from "./lab-controller.js";
 import { mountNeuralLab } from "./lab-panel.js";
@@ -50,7 +50,7 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
     <header class="foundry-header">
       <a class="wordmark" href="#/overview" aria-label="Neural Foundry overview"><span class="brand-mark" aria-hidden="true">N/F</span><span><strong class="brand-name"></strong><small>NEURAL FOUNDRY</small></span></a>
       <p>AI / ML ENGINEER<br><span>SOFTWARE DEVELOPER</span></p>
-      <span class="phase-badge">${draftPreview ? "LOCAL DRAFT PREVIEW" : "LOCAL PREVIEW"}</span>
+      ${draftPreview || import.meta.env.DEV ? '<span class="phase-badge">' + (draftPreview ? 'Draft preview' : 'LOCAL PREVIEW') + '</span>' : ''}
     </header>
     <nav class="section-navigation" aria-label="Portfolio and workshop navigation">
       <a href="#/overview" data-section="overview" data-destination="overview">Home</a>
@@ -439,6 +439,10 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
     updateStatus();
   }
   function readLocation(path = location.hash || "#/overview") {
+    if (path === "#/projects" || path === "#/projects/") {
+      navigate("kaatchi", { fromHistory:true });
+      return;
+    }
     const skillMatch = path.match(/^#\/skills(?:\/([^/]+))?$/);
     if (skillMatch) {
       const skill = data.records.find(
@@ -752,7 +756,7 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
     body.append(
       el("span", { class: "eyebrow" }, "CASE STUDY / PUBLISHED PROJECT RECORD"),
       el("h2", {}, record.title),
-      el("p", { class: "screen-summary" }, record.summary),
+      el("p", { class: "screen-summary" }, record.sections?.[0]?.content === record.summary ? record.subtitle : record.summary),
     );
     if (record.tags?.length)
       body.append(el("div", { class: "tags" }, ...record.tags.map((tag) => el("span", {}, tag))));

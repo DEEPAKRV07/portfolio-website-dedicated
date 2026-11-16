@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { PGlite } from "@electric-sql/pglite";
-import { createSeed } from "../src/v3/data.js";
+import { createSeed } from "../src/content/data.js";
 
 // Runs the actual migrations and PostgreSQL grants, policies and transactions.
 // The session claims and Storage catalogue substitute for hosted Auth and Storage.

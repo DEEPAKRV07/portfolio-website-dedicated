@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createFoundryData } from "../src/foundry/data.js";
-import { createSeed } from "../src/v3/data.js";
+import { createSeed } from "../src/content/data.js";
 import {
   validateWorld,
   planRoute,

@@ -1,7 +1,8 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import fs from "node:fs/promises";
-const evidence = "docs/neural-foundry/phase1";
+const evidence = "test-results/phase1";
+test.beforeAll(() => fs.mkdir(evidence, { recursive:true }));
 const snapshot = (page) => page.evaluate(() => window.__foundry.snapshot());
 const destination = (page, id) =>
   page.locator(`a[data-destination="${id}"]`);

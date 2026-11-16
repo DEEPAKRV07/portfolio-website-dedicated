@@ -55,7 +55,7 @@ for (const [name, width, height, mbps, latency, cpu] of [
   await cdp.send("Emulation.setCPUThrottlingRate", { rate: cpu });
   cdp.on("Network.loadingFinished", (e) => (transfer += e.encodedDataLength));
   await page.goto(
-    "http://127.0.0.1:4175/portfolio-website-dedicated/foundry.html",
+    process.env.TEST_BASE_URL || "http://127.0.0.1:4175/portfolio-website-dedicated/",
     { waitUntil: "domcontentloaded" },
   );
   await page.locator("h1").waitFor({ state: "visible" });
@@ -112,6 +112,7 @@ for (const [name, width, height, mbps, latency, cpu] of [
       "Browser paint timing and in-page MutationObserver marks. Frame intervals are collected by the runtime; no repeated snapshot polling runs during the measured transition.",
     paints,
     initialEncodedBytes: initialBytes,
+    totalEncodedBytesThroughDock: transfer,
     cameraErrorAfterSettleWorldUnits: state.world.cameraError,
     world: Object.fromEntries(["pixelRatio", "drawCalls", "triangles", "textureBytes", "p95FrameMs", "frameSamples", "geometries", "textures"].map(key => [key,state.world[key]])),
     renderer: debug,

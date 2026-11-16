@@ -1,5 +1,5 @@
 import { applyWorkshopLayout } from "./layout.js";
-import { createSeed } from "../v3/data.js";
+import { createSeed } from "../content/data.js";
 
 const PROJECT_STATIONS = [
   {
@@ -164,7 +164,8 @@ export function createFoundryData(source = createSeed(), { draft = false } = {})
   );
   places.sort((a, b) => destinationOrder.get(a.id) - destinationOrder.get(b.id));
   const waypoints = [
-    ["a", 0, 5.5],
+    // Park beside the arrival display, visible from both overview cameras.
+    ["a", 2.25, 5.5],
     ["sw", -4.5, 5.5],
     ["se", 5.5, 5.5],
     ["sm", -2.7, 5.5],

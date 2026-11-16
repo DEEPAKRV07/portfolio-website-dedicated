@@ -1,0 +1,822 @@
+{
+  "clearance": {
+    "roverRadius": 0.56,
+    "roverGround": 3.5762786065873797e-9,
+    "roverMeasuredRadius": 0.5448853166465092,
+    "stations": [
+      {
+        "id": "overview",
+        "min": [
+          -1.899999976158142,
+          0.029999995604157448,
+          6.899999976158142
+        ],
+        "max": [
+          1.899999976158142,
+          3.0250000953674316,
+          8.100000023841858
+        ],
+        "exclusion": [
+          -2,
+          2,
+          6.8,
+          8.4
+        ],
+        "contained": true
+      },
+      {
+        "id": "experience",
+        "min": [
+          -7.899999904632568,
+          5.9604645663569045e-9,
+          2.4749999761581423
+        ],
+        "max": [
+          -3.7000000953674315,
+          2.924999952316284,
+          3.925000023841858
+        ],
+        "exclusion": [
+          -8,
+          -3.6,
+          2.35,
+          4.15
+        ],
+        "contained": true
+      },
+      {
+        "id": "education",
+        "min": [
+          3.7000000953674315,
+          5.9604645663569045e-9,
+          2.4749999761581423
+        ],
+        "max": [
+          7.899999904632568,
+          2.924999952316284,
+          3.925000023841858
+        ],
+        "exclusion": [
+          3.6,
+          8,
+          2.35,
+          4.15
+        ],
+        "contained": true
+      },
+      {
+        "id": "kaatchi",
+        "min": [
+          -8.024999988079072,
+          0.01500002108514309,
+          -2.299999952316284
+        ],
+        "max": [
+          -6.375000011920928,
+          3.059999942779541,
+          1.2999999523162844
+        ],
+        "exclusion": [
+          -8.1,
+          -6.3,
+          -2.5,
+          1.5
+        ],
+        "contained": true
+      },
+      {
+        "id": "developer",
+        "min": [
+          5.324999904632568,
+          0.07999999076128006,
+          -0.8999999761581421
+        ],
+        "max": [
+          9.875000095367431,
+          2.380000114440918,
+          1.399999976158142
+        ],
+        "exclusion": [
+          5.2,
+          10,
+          -1,
+          1.55
+        ],
+        "contained": true
+      },
+      {
+        "id": "lab",
+        "min": [
+          2.75,
+          -0.04500000178813934,
+          -6.699999976158142
+        ],
+        "max": [
+          9.25,
+          3.3450000286102295,
+          -3.7600000381469725
+        ],
+        "exclusion": [
+          2.45,
+          9.55,
+          -6.85,
+          -3.65
+        ],
+        "contained": true
+      }
+    ]
+  },
+  "journeys": [
+    {
+      "journeyId": 0,
+      "destination": "overview",
+      "status": "docked",
+      "visible": true,
+      "pose": {
+        "x": 2.25,
+        "z": 5.5,
+        "yaw": 3.141592653589793
+      },
+      "route": [],
+      "index": 1,
+      "error": ""
+    },
+    {
+      "journeyId": 1,
+      "destination": "kaatchi",
+      "status": "travelling",
+      "visible": true,
+      "pose": {
+        "x": 1.3776890499999996,
+        "z": 5.5,
+        "yaw": 4.71238898038469
+      },
+      "route": [
+        {
+          "x": 2.25,
+          "z": 5.5
+        },
+        {
+          "x": -4.5,
+          "z": 5.5
+        },
+        {
+          "x": -2.7,
+          "z": 5.5
+        },
+        {
+          "x": -2.7,
+          "z": 1
+        },
+        {
+          "x": -4.5,
+          "z": -0.5
+        }
+      ],
+      "index": 1,
+      "error": ""
+    },
+    {
+      "journeyId": 1,
+      "destination": "kaatchi",
+      "status": "docked",
+      "visible": true,
+      "pose": {
+        "x": -4.5,
+        "z": -0.5,
+        "yaw": -1.5707963267948966
+      },
+      "route": [
+        {
+          "x": 2.25,
+          "z": 5.5
+        },
+        {
+          "x": -4.5,
+          "z": 5.5
+        },
+        {
+          "x": -2.7,
+          "z": 5.5
+        },
+        {
+          "x": -2.7,
+          "z": 1
+        },
+        {
+          "x": -4.5,
+          "z": -0.5
+        }
+      ],
+      "index": 1,
+      "error": ""
+    },
+    {
+      "journeyId": 2,
+      "destination": "lab",
+      "status": "travelling",
+      "visible": true,
+      "pose": {
+        "x": -4.5,
+        "z": -2.5670175500000005,
+        "yaw": -3.1415926535897936
+      },
+      "route": [
+        {
+          "x": -4.5,
+          "z": -0.5
+        },
+        {
+          "x": -4.5,
+          "z": -5.7
+        },
+        {
+          "x": -4.5,
+          "z": -7.9
+        },
+        {
+          "x": 10.5,
+          "z": -7.9
+        },
+        {
+          "x": 11,
+          "z": -6
+        },
+        {
+          "x": 11,
+          "z": -3
+        },
+        {
+          "x": 6,
+          "z": -3
+        }
+      ],
+      "index": 1,
+      "error": ""
+    },
+    {
+      "journeyId": 2,
+      "destination": "lab",
+      "status": "docked",
+      "visible": true,
+      "pose": {
+        "x": 6,
+        "z": -3,
+        "yaw": 3.141592653589793
+      },
+      "route": [
+        {
+          "x": -4.5,
+          "z": -0.5
+        },
+        {
+          "x": -4.5,
+          "z": -5.7
+        },
+        {
+          "x": -4.5,
+          "z": -7.9
+        },
+        {
+          "x": 10.5,
+          "z": -7.9
+        },
+        {
+          "x": 11,
+          "z": -6
+        },
+        {
+          "x": 11,
+          "z": -3
+        },
+        {
+          "x": 6,
+          "z": -3
+        }
+      ],
+      "index": 1,
+      "error": ""
+    },
+    {
+      "journeyId": 3,
+      "destination": "overview",
+      "status": "travelling",
+      "visible": true,
+      "pose": {
+        "x": 6.519639800000001,
+        "z": -3,
+        "yaw": 1.5707963267948966
+      },
+      "route": [
+        {
+          "x": 6,
+          "z": -3
+        },
+        {
+          "x": 11,
+          "z": -3
+        },
+        {
+          "x": 11,
+          "z": -6
+        },
+        {
+          "x": 11,
+          "z": 0
+        },
+        {
+          "x": 11,
+          "z": 5.5
+        },
+        {
+          "x": 5.5,
+          "z": 5.5
+        },
+        {
+          "x": 2.25,
+          "z": 5.5
+        }
+      ],
+      "index": 1,
+      "error": ""
+    },
+    {
+      "journeyId": 3,
+      "destination": "overview",
+      "status": "docked",
+      "visible": true,
+      "pose": {
+        "x": 2.25,
+        "z": 5.5,
+        "yaw": 3.141592653589793
+      },
+      "route": [
+        {
+          "x": 6,
+          "z": -3
+        },
+        {
+          "x": 11,
+          "z": -3
+        },
+        {
+          "x": 11,
+          "z": -6
+        },
+        {
+          "x": 11,
+          "z": 0
+        },
+        {
+          "x": 11,
+          "z": 5.5
+        },
+        {
+          "x": 5.5,
+          "z": 5.5
+        },
+        {
+          "x": 2.25,
+          "z": 5.5
+        }
+      ],
+      "index": 1,
+      "error": ""
+    }
+  ],
+  "lastJourney": {
+    "navigation": {
+      "journeyId": 3,
+      "destination": "overview",
+      "status": "docked",
+      "visible": true,
+      "pose": {
+        "x": 2.25,
+        "z": 5.5,
+        "yaw": 3.141592653589793
+      },
+      "route": [
+        {
+          "x": 6,
+          "z": -3
+        },
+        {
+          "x": 11,
+          "z": -3
+        },
+        {
+          "x": 11,
+          "z": -6
+        },
+        {
+          "x": 11,
+          "z": 0
+        },
+        {
+          "x": 11,
+          "z": 5.5
+        },
+        {
+          "x": 5.5,
+          "z": 5.5
+        },
+        {
+          "x": 2.25,
+          "z": 5.5
+        }
+      ],
+      "index": 1,
+      "error": ""
+    },
+    "relationships": [],
+    "events": [
+      {
+        "eventId": 1,
+        "type": "portfolio-pathways-changed",
+        "placeId": "overview",
+        "recordId": null,
+        "recordIds": [],
+        "relationshipIds": [],
+        "journeyId": 0
+      },
+      {
+        "eventId": 2,
+        "type": "destination-selected",
+        "journeyId": 1,
+        "placeId": "kaatchi"
+      },
+      {
+        "eventId": 3,
+        "type": "portfolio-pathways-changed",
+        "placeId": "kaatchi",
+        "recordId": "kaatchi",
+        "recordIds": [
+          "kaatchi"
+        ],
+        "relationshipIds": [
+          "relation-kaatchi-sqlite",
+          "relation-forcrux-exp-kaatchi"
+        ],
+        "journeyId": 1
+      },
+      {
+        "eventId": 4,
+        "type": "travel-started",
+        "journeyId": 1,
+        "placeId": "kaatchi"
+      },
+      {
+        "eventId": 5,
+        "type": "station-arrived",
+        "journeyId": 1,
+        "placeId": "kaatchi",
+        "reason": "skipped"
+      },
+      {
+        "eventId": 6,
+        "type": "station-activated",
+        "placeId": "kaatchi",
+        "journeyId": 1
+      },
+      {
+        "eventId": 7,
+        "type": "destination-selected",
+        "journeyId": 2,
+        "placeId": "lab"
+      },
+      {
+        "eventId": 8,
+        "type": "portfolio-pathways-changed",
+        "placeId": "lab",
+        "recordId": null,
+        "recordIds": [],
+        "relationshipIds": [],
+        "journeyId": 2
+      },
+      {
+        "eventId": 9,
+        "type": "travel-started",
+        "journeyId": 2,
+        "placeId": "lab"
+      },
+      {
+        "eventId": 10,
+        "type": "station-arrived",
+        "journeyId": 2,
+        "placeId": "lab",
+        "reason": "skipped"
+      },
+      {
+        "eventId": 11,
+        "type": "station-activated",
+        "placeId": "lab",
+        "journeyId": 2
+      },
+      {
+        "eventId": 12,
+        "type": "destination-selected",
+        "journeyId": 3,
+        "placeId": "overview"
+      },
+      {
+        "eventId": 13,
+        "type": "portfolio-pathways-changed",
+        "placeId": "overview",
+        "recordId": null,
+        "recordIds": [],
+        "relationshipIds": [],
+        "journeyId": 3
+      },
+      {
+        "eventId": 14,
+        "type": "travel-started",
+        "journeyId": 3,
+        "placeId": "overview"
+      },
+      {
+        "eventId": 15,
+        "type": "station-arrived",
+        "journeyId": 3,
+        "placeId": "overview",
+        "reason": "skipped"
+      },
+      {
+        "eventId": 16,
+        "type": "station-activated",
+        "placeId": "overview",
+        "journeyId": 3
+      }
+    ]
+  },
+  "interruptions": {
+    "navigation": {
+      "journeyId": 4,
+      "destination": "overview",
+      "status": "docked",
+      "visible": true,
+      "pose": {
+        "x": 2.25,
+        "z": 5.5,
+        "yaw": 3.141592653589793
+      },
+      "route": [
+        {
+          "x": -4.5,
+          "z": -0.5
+        },
+        {
+          "x": -2.7,
+          "z": 1
+        },
+        {
+          "x": -2.7,
+          "z": 5.5
+        },
+        {
+          "x": -4.5,
+          "z": 5.5
+        },
+        {
+          "x": 2.25,
+          "z": 5.5
+        }
+      ],
+      "index": 1,
+      "error": ""
+    },
+    "relationships": [],
+    "events": [
+      {
+        "eventId": 1,
+        "type": "portfolio-pathways-changed",
+        "placeId": "overview",
+        "recordId": null,
+        "recordIds": [],
+        "relationshipIds": [],
+        "journeyId": 0
+      },
+      {
+        "eventId": 2,
+        "type": "destination-selected",
+        "journeyId": 1,
+        "placeId": "kaatchi"
+      },
+      {
+        "eventId": 3,
+        "type": "portfolio-pathways-changed",
+        "placeId": "kaatchi",
+        "recordId": "kaatchi",
+        "recordIds": [
+          "kaatchi"
+        ],
+        "relationshipIds": [
+          "relation-kaatchi-sqlite",
+          "relation-forcrux-exp-kaatchi"
+        ],
+        "journeyId": 1
+      },
+      {
+        "eventId": 4,
+        "type": "travel-started",
+        "journeyId": 1,
+        "placeId": "kaatchi"
+      },
+      {
+        "eventId": 5,
+        "type": "destination-selected",
+        "journeyId": 2,
+        "placeId": "lab"
+      },
+      {
+        "eventId": 6,
+        "type": "portfolio-pathways-changed",
+        "placeId": "lab",
+        "recordId": null,
+        "recordIds": [],
+        "relationshipIds": [],
+        "journeyId": 2
+      },
+      {
+        "eventId": 7,
+        "type": "travel-started",
+        "journeyId": 2,
+        "placeId": "lab"
+      },
+      {
+        "eventId": 8,
+        "type": "station-arrived",
+        "journeyId": 2,
+        "placeId": "lab",
+        "reason": "skipped"
+      },
+      {
+        "eventId": 9,
+        "type": "station-activated",
+        "placeId": "lab",
+        "journeyId": 2
+      },
+      {
+        "eventId": 10,
+        "type": "destination-selected",
+        "journeyId": 3,
+        "placeId": "kaatchi"
+      },
+      {
+        "eventId": 11,
+        "type": "portfolio-pathways-changed",
+        "placeId": "kaatchi",
+        "recordId": "kaatchi",
+        "recordIds": [
+          "kaatchi"
+        ],
+        "relationshipIds": [
+          "relation-kaatchi-sqlite",
+          "relation-forcrux-exp-kaatchi"
+        ],
+        "journeyId": 3
+      },
+      {
+        "eventId": 12,
+        "type": "travel-started",
+        "journeyId": 3,
+        "placeId": "kaatchi"
+      },
+      {
+        "eventId": 13,
+        "type": "station-arrived",
+        "journeyId": 3,
+        "placeId": "kaatchi",
+        "reason": "skipped"
+      },
+      {
+        "eventId": 14,
+        "type": "station-activated",
+        "placeId": "kaatchi",
+        "journeyId": 3
+      },
+      {
+        "eventId": 15,
+        "type": "destination-selected",
+        "journeyId": 4,
+        "placeId": "overview"
+      },
+      {
+        "eventId": 16,
+        "type": "portfolio-pathways-changed",
+        "placeId": "overview",
+        "recordId": null,
+        "recordIds": [],
+        "relationshipIds": [],
+        "journeyId": 4
+      },
+      {
+        "eventId": 17,
+        "type": "travel-started",
+        "journeyId": 4,
+        "placeId": "overview"
+      },
+      {
+        "eventId": 18,
+        "type": "station-arrived",
+        "journeyId": 4,
+        "placeId": "overview",
+        "reason": "skipped"
+      },
+      {
+        "eventId": 19,
+        "type": "station-activated",
+        "placeId": "overview",
+        "journeyId": 4
+      }
+    ]
+  },
+  "extension": {
+    "navigation": {
+      "journeyId": 1,
+      "destination": "extension-fixture",
+      "status": "docked",
+      "visible": true,
+      "pose": {
+        "x": 11,
+        "z": 7,
+        "yaw": 1.5707963267948966
+      },
+      "route": [
+        {
+          "x": 2.25,
+          "z": 5.5
+        },
+        {
+          "x": 5.5,
+          "z": 5.5
+        },
+        {
+          "x": 11,
+          "z": 5.5
+        },
+        {
+          "x": 11,
+          "z": 5.2
+        },
+        {
+          "x": 11,
+          "z": 7
+        }
+      ],
+      "index": 1,
+      "error": ""
+    },
+    "relationships": [
+      "fixture-js"
+    ],
+    "events": [
+      {
+        "eventId": 1,
+        "type": "portfolio-pathways-changed",
+        "placeId": "overview",
+        "recordId": null,
+        "recordIds": [],
+        "relationshipIds": [],
+        "journeyId": 0
+      },
+      {
+        "eventId": 2,
+        "type": "destination-selected",
+        "journeyId": 1,
+        "placeId": "extension-fixture"
+      },
+      {
+        "eventId": 3,
+        "type": "portfolio-pathways-changed",
+        "placeId": "extension-fixture",
+        "recordId": "extension-fixture",
+        "recordIds": [
+          "extension-fixture"
+        ],
+        "relationshipIds": [
+          "fixture-js"
+        ],
+        "journeyId": 1
+      },
+      {
+        "eventId": 4,
+        "type": "travel-started",
+        "journeyId": 1,
+        "placeId": "extension-fixture"
+      },
+      {
+        "eventId": 5,
+        "type": "station-arrived",
+        "journeyId": 1,
+        "placeId": "extension-fixture",
+        "reason": "skipped"
+      },
+      {
+        "eventId": 6,
+        "type": "station-activated",
+        "placeId": "extension-fixture",
+        "journeyId": 1
+      }
+    ]
+  }
+}

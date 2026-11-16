@@ -1,6 +1,6 @@
 import { element as el } from "./dom.js";
-import { extractSections, validateResumeFile } from "../v3/resumeGraph.js";
-import { parseResume } from "../v3/resumeParser.js";
+import { extractSections, validateResumeFile } from "../content/resume-sections.js";
+import { parseResume } from "../content/resumeParser.js";
 
 export function resumeReview(host, session) {
   let pending, active = true;

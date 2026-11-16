@@ -66,7 +66,7 @@ export class ProjectPreview {
       { class: "preview-fallback" },
       el("span", { class: "eyebrow" }, "CASE STUDY ALWAYS AVAILABLE"),
       el("h3", {}, record.title),
-      el("p", {}, record.summary),
+      el("p", {}, record.sections?.[0]?.content === record.summary ? record.subtitle : record.summary),
       ...(record.sections ?? []).map((section) => {
         const details = el("section", {}, el("h4", {}, section.heading ?? "Project details"));
         if (section.content) details.append(el("p", {}, section.content));
@@ -134,7 +134,7 @@ export class ProjectPreview {
     this.state = state;
     this.host.dataset.previewState = state;
     this.status.textContent = {
-      idle: "External preview is optional. The published case study stays available.",
+      idle: "Case study available.",
       loading:
         "Loading external website. Its availability has not been confirmed.",
       unconfirmed:

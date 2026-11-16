@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { createSeed } from "../src/v3/data.js";
+import { createSeed } from "../src/content/data.js";
 
 test("Foundry reads edited published content and exposes the existing content editor", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });

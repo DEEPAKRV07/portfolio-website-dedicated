@@ -441,6 +441,7 @@ export function makeRoom(mats, data) {
     a.group.add(sign);
   }
   for (const edge of data.walkways) {
+    if (edge.enabled === false) continue;
     const p = data.waypoints.find((w) => w.id === edge.from),
       q = data.waypoints.find((w) => w.id === edge.to);
     a.tube([p.x, 0.008, p.z], [q.x, 0.008, q.z], 0.018, "copper");

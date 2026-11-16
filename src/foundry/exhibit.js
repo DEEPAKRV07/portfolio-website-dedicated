@@ -1,6 +1,6 @@
 import { Group, Vector3, AnimationMixer } from "three";
 import { parseExhibit, releaseModel } from "./glb.js";
-import { readLocalMedia } from "../v3/localMedia.js";
+import { readLocalMedia } from "../content/localMedia.js";
 
 export class StationExhibit {
   constructor(stations, resolveMedia) { this.stations=stations; this.resolveMedia=resolveMedia; this.sequence=0; }

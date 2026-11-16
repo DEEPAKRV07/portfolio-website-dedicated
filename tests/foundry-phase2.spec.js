@@ -1,7 +1,8 @@
 import { test, expect } from "@playwright/test";
 import fs from "node:fs/promises";
 
-const evidence = "docs/neural-foundry/phase2";
+const evidence = "test-results/phase2";
+test.beforeAll(() => fs.mkdir(evidence, { recursive:true }));
 const snapshot = (page) => page.evaluate(() => window.__foundry.snapshot());
 
 async function openLab(page) {

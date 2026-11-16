@@ -33,13 +33,6 @@ as $$
 with records as (
   select r, ord from jsonb_array_elements(doc->'records') with ordinality t(r, ord)
   where r->>'status' = 'published'
-), nodes as (
-  select n, ord from jsonb_array_elements(doc->'nodes') with ordinality t(n, ord)
-  where n->>'visible' = 'true' and exists(select from records where r->>'id' = n->>'contentId')
-), edges as (
-  select e, ord from jsonb_array_elements(doc->'edges') with ordinality t(e, ord)
-  where exists(select from nodes where n->>'id' = e->>'source')
-    and exists(select from nodes where n->>'id' = e->>'target')
 )
 select jsonb_build_object(
   'schemaVersion', 3, 'profile', doc->'profile',
@@ -47,8 +40,7 @@ select jsonb_build_object(
   'records', coalesce((select jsonb_agg(r || jsonb_build_object('media',coalesce((select jsonb_agg(m order by pos) from jsonb_array_elements(r->'media') with ordinality x(m,pos) where m->>'visible' is distinct from 'false'),'[]'::jsonb),'relatedIds',
     coalesce((select jsonb_agg(rel order by pos) from jsonb_array_elements_text(r->'relatedIds') with ordinality x(rel,pos)
       where exists(select from records other where other.r->>'id' = rel)), '[]'::jsonb)) order by ord) from records),'[]'::jsonb),
-  'nodes', coalesce((select jsonb_agg(n || jsonb_build_object('parentId',case when exists(select from nodes other where other.n->>'id' = nodes.n->>'parentId') then n->>'parentId' end) order by ord) from nodes),'[]'::jsonb),
-  'edges', coalesce((select jsonb_agg(e order by ord) from edges),'[]'::jsonb))
+  'nodes', '[]'::jsonb, 'edges', '[]'::jsonb)
 $$;
 revoke all on function public.foundry_public_view(jsonb) from public, anon, authenticated;
 

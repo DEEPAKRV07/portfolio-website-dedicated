@@ -1,6 +1,6 @@
-import { saveLocalMedia } from "../v3/localMedia.js";
-import { ContentStore } from "../v3/store.js";
-import { migrateSnapshot, publishedSnapshot, MAX_MEDIA_BYTES, MEDIA_MIMES } from "../v3/schema.js";
+import { saveLocalMedia } from "../content/localMedia.js";
+import { ContentStore } from "../content/store.js";
+import { migrateSnapshot, publishedSnapshot, MAX_MEDIA_BYTES, MEDIA_MIMES } from "../content/schema.js";
 import { createFoundryData } from "./data.js";
 import { element as el } from "./dom.js";
 

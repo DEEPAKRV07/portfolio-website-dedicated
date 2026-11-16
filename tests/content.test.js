@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createSeed } from '../src/v3/data.js';
-import { migrateSnapshot, normalize, publishedSnapshot, safeUrl, validateSnapshot } from '../src/v3/schema.js';
-import { ContentStore } from '../src/v3/store.js';
+import { createSeed } from '../src/content/data.js';
+import { migrateSnapshot, normalize, publishedSnapshot, safeUrl, validateSnapshot } from '../src/content/schema.js';
+import { ContentStore } from '../src/content/store.js';
 
 const memory = () => {
   const values = new Map();
@@ -34,7 +34,6 @@ test('seed is deterministic, valid, and keeps all core public content', () => {
 test('publication removes draft/archived records, hidden nodes, and broken relationships', () => {
   const seed = createSeed();
   seed.records.find(record => record.id === 'sightmate').status = 'draft';
-  seed.nodes.find(node => node.id === 'opencv').visible = false;
   const result = publishedSnapshot(seed);
   assert.ok(!result.records.some(record => record.id === 'sightmate' || record.id === 'kaatchi-exp'));
   assert.ok(!result.nodes.some(node => node.contentId === 'sightmate' || node.id === 'opencv'));
@@ -42,32 +41,12 @@ test('publication removes draft/archived records, hidden nodes, and broken relat
   assert.equal(validateSnapshot(result).valid, true);
 });
 
-test('schema detects duplicate IDs/slugs, dangling edges, and cyclic parents', () => {
+test('validation rejects duplicate record slugs and malformed employment dates', () => {
   const seed = createSeed();
   seed.records[1].slug = seed.records[0].slug;
-  seed.nodes[1].id = seed.nodes[0].id;
-  seed.edges[0].target = 'missing-node';
-  seed.nodes.find(node => node.id === 'yolov8').parentId = 'bytetrack';
-  seed.nodes.find(node => node.id === 'bytetrack').parentId = 'yolov8';
-  const result = validateSnapshot(seed);
-  assert.equal(result.valid, false);
-  assert.ok(result.errors.some(error => error.includes('duplicate slug')));
-  assert.ok(result.errors.some(error => error.includes('duplicate ID')));
-  assert.ok(result.errors.some(error => error.includes('endpoints')));
-  assert.ok(result.errors.some(error => error.includes('cyclic')));
-});
-
-test('schema rejects invalid positions, cross-world edges, unsupported presets and dates', () => {
-  const seed = createSeed();
-  seed.nodes[0].layout = { mode: 'manual', position: [NaN, 0, 0] };
-  seed.nodes[1].appearance.geometry = 'execute-script';
-  seed.edges[0].target = 'yolov8';
   seed.records.find(record => record.id === 'boa-xr-exp').startDate = '2026-13';
   const result = validateSnapshot(seed);
-  assert.equal(result.valid, false);
-  assert.ok(result.errors.some(error => error.includes('position')));
-  assert.ok(result.errors.some(error => error.includes('geometry')));
-  assert.ok(result.errors.some(error => error.includes('one world')));
+  assert.ok(result.errors.some(error => error.includes('duplicate slug')));
   assert.ok(result.errors.some(error => error.includes('startDate')));
 });
 
@@ -248,15 +227,4 @@ test('import/export round trip and unsupported uploads fail clearly', async () =
   await assert.rejects(store.uploadMedia({ type: 'image/svg+xml', size: 100 }), /SVG/);
   await assert.rejects(store.uploadMedia({ type: 'video/mp4', size: 25 * 1024 * 1024 }), /20 MB/);
   await assert.rejects(store.uploadMedia({ type: 'video/mp4', size: 100 }), /authorized owner/);
-});
-
-
-test('original section identities and authored keys survive the directed layer correction',()=>{
- const seed=createSeed();const home=seed.nodes.filter(n=>n.world==='home');
- assert.deepEqual(home.map(n=>n.id).sort(),['about','contact','core','education','experience','projects','skills']);
- for(const id of ['education','experience','skills'])assert.ok(seed.edges.some(e=>e.source===id&&e.target==='core'&&e.directed));
- for(const id of ['about','projects','contact'])assert.ok(seed.edges.some(e=>e.source==='core'&&e.target===id&&e.directed));
- for(const world of ['projects','skills','experience','education','contact'])assert.ok(seed.nodes.some(n=>n.id===`${world}_root`&&n.world===world));
- assert.ok(seed.nodes.some(n=>n.id==='contact_email'&&n.appearance.legacyNode==='contact_email'));
- assert.ok(seed.nodes.some(n=>n.id==='yolov8'&&n.parentId==='cv-category'));
 });

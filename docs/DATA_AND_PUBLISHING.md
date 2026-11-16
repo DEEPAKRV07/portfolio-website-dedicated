@@ -1,35 +1,32 @@
-# Content, media and publishing
+# Owner setup and content publishing
 
-## Source of truth
+## Browser workspace
 
-`createSeed()` migrates the V2 case studies and reconciles the resume supplied on 20 October 2026. The public resume is the unchanged supplied PDF (129159 bytes). The new document records BOA XR R&D work (September–October 2026), the FORCRUX frontend engagement (May–July 2026), and CGPA 7.99. Dates not supplied by the sources remain absent. The personal Punch Hero restoration study explicitly remains in progress; no APK or fabricated success result is linked. Unsupported old role/metrics claims were removed from the current presentation while V2 remains in Git.
+Open `?studio` on the development server to edit projects, experience, education, skills, contact information and workshop layout. Add or edit a record, connect related records, save the draft, then select **Preview draft**. **Return to Studio** retains the session. Publish locally to see that browser’s new public snapshot. The production build with no backend serves the bundled records and disables editing.
 
-## Document contract
+The versioned JSON export includes content, layout, relationships and asset references. Keep original media files with your backup. Browser media bytes live in IndexedDB, and clearing site data removes that local copy. Earlier portfolio backups can restore their content into Foundry. The current site uses the workshop’s own geometry, topology and navigation.
 
-A schemaVersion 3 document contains `profile`, `records`, `nodes`, `edges`, and `settings.layouts`. Records have stable IDs and unique slugs, a content type, publication state, ordering, sections, tags, links, media and related IDs. Typed optional fields cover experience dates/current role/employment, qualifications, project role/status, and skills. Nodes reference records and worlds; they carry parent IDs, automatic/manual placement, bounded size/color/material/geometry, label and animation settings. Edges connect distinct existing nodes in one world. Import supports a version-2 envelope and rejects unsupported versions.
+## Configure shared owner access
 
-Validation rejects duplicate IDs/slugs, parent cycles, broken relations, cross-world edges, nonfinite/oversized positions, malformed dates, unsupported presets, dangerous keys, executable values, and unsafe URLs. Public filtering removes draft/archived content, hidden nodes and orphaned relations before rendering. The public application renders content as text, not executable HTML.
+1. Provision a dedicated Supabase project for Foundry. Enable email/password and authenticator-app MFA (TOTP enrollment and verification). Set the intended site origin and permitted redirects. Create and confirm the owner account, then disable public self-signup if it is unused.
+2. In that project's SQL editor run [the base schema](../supabase/migrations/202610200001_portfolio.sql) once, followed by [the Foundry owner migration](../supabase/foundry-owner.sql). The latter changes the write policies and storage permissions. Apply both to the dedicated project.
+3. Copy the owner UUID from Authentication → Users. Execute the following in the SQL editor after replacing the placeholder.
 
-## Browser development workspace
+```sql
+insert into public.portfolio_owners (user_id)
+values ('<owner-user-uuid>'::uuid)
+on conflict do nothing;
+```
 
-With `npm run dev` and no Supabase configuration, drafts, local publications and the last 30 versions live in localStorage. Each successful publication saves a recoverable version. Media bytes live in IndexedDB `portfolio-v3-media`, separately from the document; stable `local-media:` references survive reload in the same browser. Images, videos and PDFs up to 20 MB are supported. Object URLs are created only while viewing media and revoked during cleanup. Local publication is explicitly a preview; it does not update the hosted site or another browser.
+4. Configure `VITE_SUPABASE_URL` with the HTTPS project origin and `VITE_SUPABASE_ANON_KEY` with its **public publishable key**. For local development use an untracked `.env.local`. Restart Vite after changing configuration and rebuild before testing a release artifact. Server secrets and credentials belong outside the frontend.
+5. Sign in to Studio, add the displayed setup key to an authenticator and enter its six-digit code. Subsequent sessions ask for the existing factor. The database requires both membership and an MFA-verified session to write. Sessions live in memory. For a lost authenticator, use the project administrator's identity recovery procedure and remove the lost factor only after independently confirming the owner. Enroll a fresh factor at the next sign-in.
+6. Make a draft edit, add private media, then preview. Publish and read the new record in a second, signed-out browser. The server checks the revision, filters hidden records, and saves the publication and recoverable version in one transaction. If another session saved first, export the current edits, reopen Studio, merge and save against the fresh revision.
+7. In version history, restore a previous version to the draft, inspect it, then publish it to roll back. Repeat the guest read. Verify a non-owner, a signed-out client and an owner without MFA all fail to write. Check the draft asset cannot be read as a visitor until published, and requests for a fresh signed URL fail after unpublishing. An already issued media URL may remain valid until its one-hour expiry.
 
-Exported JSON contains content and media references, not binary files. Keep original uploaded files separately; changing browser/profile or clearing site data removes local media. Use remote storage URLs for portable backups. Importing a backup is a draft operation and does not publish automatically. A production build without a backend disables editing and publishing and ignores browser-local public snapshots.
+## Storage and models
 
-## Supabase setup (external configuration required)
+Foundry uploads under the owner's folder in the private `foundry-assets` bucket. A public record or visible workshop exhibit grants readers access to request a time-limited URL. A GLB must be self-contained. Studio validates the model, normalizes its size for the workstation, and offers a phone fallback. Files and document review stay on the device in local mode.
 
-1. Create a dedicated Supabase project. Run `supabase/migrations/202610200001_portfolio.sql` in its SQL editor once.
-2. Create the owner's email/password account using Supabase Authentication. Disable public signup if not needed. Add only its user UUID using a privileged SQL session: `insert into public.portfolio_owners(user_id) values ('OWNER-USER-UUID');`. The browser cannot add owner membership.
-3. Configure `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in the build environment. The second value is a **publishable/anon key**, never a secret or service-role key. The client refuses known secret-key forms. No backend secrets belong in Vite variables.
-4. Rebuild/deploy. Open `#/admin`, sign in, edit and save. Publish only after validation/confirmation. Open a separate unauthenticated browser and verify the latest public snapshot.
-5. Verify anonymous/non-owner writes fail, drafts/history remain private, uploaded media opens, owner logout clears editing access, and restore/publish rollback works.
+The local [verification report](neural-foundry/candidate/RESULTS.md) distinguishes browser workflows, actual database policies and hosted service checks. No hosted Foundry project has been supplied or provisioned.
 
-The schema uses owner-only RLS for drafts/history/writes, public read access only to `portfolio_public`, and an atomic `publish_portfolio` RPC. Anonymous clients cannot invoke the publish function. Uploaded portfolio media is deliberately public; never upload confidential documents. Storage paths include the owner's UUID, with a 20 MB limit and a MIME allowlist. Cloud publishing refuses browser-local media references; re-upload them to the configured cloud store first.
-
-Authentication tokens stay in memory. Reload requires signing in again; the database draft survives. Failed/expired sessions are cleared. Failed live reads use the bundled valid seed with a visible notice. Unsuccessful publication does not replace the in-memory public snapshot.
-
-## Verification boundary
-
-Unit tests use mocked HTTP responses to verify request structure, authorization rejection, session clearing, public/draft separation and rollback behavior. They do **not** prove a deployed Supabase instance or SQL policies work. No Supabase credentials/project were supplied, so live authentication, RLS enforcement, storage and cross-device publication remain unverified until the above setup and acceptance steps are performed.
-
-On 26 October 2026 the owner confirmed there is no Supabase project yet and requested documented setup. Cloud activation is intentionally deferred; no account is created automatically.
+The build writes response headers to `dist/_headers` for hosts supporting that format. The production preview serves the same policies. The frame policy permits the Kaatchi website, and the connection policy includes the configured Supabase origin at build time. On a host that ignores this file, configure these headers in its dashboard and verify the deployed responses.

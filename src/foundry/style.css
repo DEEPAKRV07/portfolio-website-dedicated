@@ -1085,7 +1085,6 @@ main {
   z-index: 2;
   overflow: hidden;
   pointer-events: none;
-  transform-style: preserve-3d;
 }
 .scene-labels,
 .scene-caption,
@@ -1093,6 +1092,10 @@ main {
   z-index: 4;
 }
 .world-css3d-layer .foundry-screen-view {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
   box-sizing: border-box;
   width: 1160px;
   height: 670px;
@@ -1204,7 +1207,7 @@ main {
   flex: 1;
   display: grid;
   grid-template-columns: auto auto 1fr;
-  grid-template-rows: 40px 38px minmax(0, 1fr);
+  grid-template-rows: minmax(40px, auto) 38px minmax(0, 1fr);
   align-items: center;
   gap: 4px 8px;
   margin: 0;
@@ -1235,11 +1238,10 @@ main {
   grid-column: 2 / 4;
   grid-row: 1;
   min-width: 0;
-  overflow: hidden;
   margin: 0;
   color: #b8c6db;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .world-css3d-layer .screen-preview-host > .preview-shell > button {
   grid-column: 1;

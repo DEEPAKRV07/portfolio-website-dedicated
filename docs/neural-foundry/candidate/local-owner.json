@@ -1,0 +1,18 @@
+{
+  "recordedAt": "2026-11-16T09:28:37.072Z",
+  "auth": "Supabase Auth v2.197.0, Windows build using a standard TCP listener in place of Unix SO_REUSEPORT",
+  "database": "PostgreSQL 18",
+  "rest": "PostgREST 16.5",
+  "browser": "157.0.4341.60",
+  "checks": {
+    "ownerPassword": true,
+    "enrollAndVerifyTOTP": true,
+    "ownerAal1WriteDenied": 403,
+    "ownerMfaDraftAndPublish": true,
+    "publicationReadInIndependentBrowser": true,
+    "anonymousDraftDenied": 401,
+    "signOut": true
+  },
+  "storage": "SQL catalogue and policies only; no Storage HTTP service",
+  "hosted": false
+}

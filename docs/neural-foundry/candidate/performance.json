@@ -1,0 +1,524 @@
+{
+  "recordedAt": "2026-11-16T09:50:03.365Z",
+  "browser": "157.0.4341.60",
+  "hardware": {
+    "cpu": "AMD Ryzen 5 6600H",
+    "gpus": [
+      "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "AMD Radeon(TM) Graphics"
+    ]
+  },
+  "conditions": "Headless Edge on Windows. Emulated phone viewport and CPU/network throttling; no physical-phone verification. Three cold contexts/cache-disabled samples per profile in one browser process; shader/OS caches may be warm on repeats. No statistical device certification.",
+  "runs": [
+    {
+      "name": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "network": {
+        "mbps": 10,
+        "latencyMs": 100
+      },
+      "cpuThrottle": 1,
+      "deviceScaleFactor": 1,
+      "domContentMs": 427.39999999990687,
+      "firstContentfulPaintMs": 628,
+      "webglReadyMs": 2519.8000000000466,
+      "fontsReadyMs": 4749.699999999953,
+      "measurementMethod": "Browser paint timing and in-page MutationObserver marks. Frame intervals are collected by the runtime; no repeated snapshot polling runs during the measured transition.",
+      "paints": [
+        {
+          "name": "first-paint",
+          "startTime": 288
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 628
+        }
+      ],
+      "initialEncodedBytes": 702896,
+      "totalEncodedBytesThroughDock": 702896,
+      "cameraErrorAfterSettleWorldUnits": 0.000002854430320411159,
+      "world": {
+        "pixelRatio": 1,
+        "drawCalls": 109,
+        "triangles": 133666,
+        "textureBytes": 49283072,
+        "p95FrameMs": 12.300000000001091,
+        "frameSamples": 600,
+        "geometries": 77,
+        "textures": 21
+      },
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "errors": [],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/index-UTq2B3M6.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/index-BTpz7z5D.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/SpaceGrotesk-BhU9QXUp.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/IBMPlexSans-IvpUvPa2.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/BufferGeometryUtils-CLtcZMj7.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/world-Bfa88lyb.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/three.module-BfdwAThP.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/meadow-D4zJc4iG.webp",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/kloofendal-DOKfijO5.webp",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "phone-emulation",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "network": {
+        "mbps": 4,
+        "latencyMs": 150
+      },
+      "cpuThrottle": 4,
+      "deviceScaleFactor": 2,
+      "domContentMs": 1031.5,
+      "firstContentfulPaintMs": 1120,
+      "webglReadyMs": 5511.300000000047,
+      "fontsReadyMs": 7570.40000000014,
+      "measurementMethod": "Browser paint timing and in-page MutationObserver marks. Frame intervals are collected by the runtime; no repeated snapshot polling runs during the measured transition.",
+      "paints": [
+        {
+          "name": "first-paint",
+          "startTime": 492
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 1120
+        }
+      ],
+      "initialEncodedBytes": 554342,
+      "totalEncodedBytesThroughDock": 554342,
+      "cameraErrorAfterSettleWorldUnits": 0.000007778219724600979,
+      "world": {
+        "pixelRatio": 1.25,
+        "drawCalls": 54,
+        "triangles": 64798,
+        "textureBytes": 19824641,
+        "p95FrameMs": 18.399999999999636,
+        "frameSamples": 600,
+        "geometries": 77,
+        "textures": 19
+      },
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "errors": [],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/index-UTq2B3M6.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/index-BTpz7z5D.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/SpaceGrotesk-BhU9QXUp.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/IBMPlexSans-IvpUvPa2.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/BufferGeometryUtils-CLtcZMj7.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/world-Bfa88lyb.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/three.module-BfdwAThP.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/meadow-D4zJc4iG.webp",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/kloofendal-phone-CDitup7o.webp",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "desktop-repeat-2",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "network": {
+        "mbps": 10,
+        "latencyMs": 100
+      },
+      "cpuThrottle": 1,
+      "deviceScaleFactor": 1,
+      "domContentMs": 395.80000000004657,
+      "firstContentfulPaintMs": 424,
+      "webglReadyMs": 1222.1000000000931,
+      "fontsReadyMs": 1668.1999999999534,
+      "measurementMethod": "Browser paint timing and in-page MutationObserver marks. Frame intervals are collected by the runtime; no repeated snapshot polling runs during the measured transition.",
+      "paints": [
+        {
+          "name": "first-paint",
+          "startTime": 288
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 424
+        }
+      ],
+      "initialEncodedBytes": 702896,
+      "totalEncodedBytesThroughDock": 702896,
+      "cameraErrorAfterSettleWorldUnits": 0.00000300061523855146,
+      "world": {
+        "pixelRatio": 1,
+        "drawCalls": 109,
+        "triangles": 133666,
+        "textureBytes": 49283072,
+        "p95FrameMs": 12.200000000000728,
+        "frameSamples": 600,
+        "geometries": 77,
+        "textures": 21
+      },
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "errors": [],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/index-UTq2B3M6.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/index-BTpz7z5D.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/SpaceGrotesk-BhU9QXUp.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/BufferGeometryUtils-CLtcZMj7.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/IBMPlexSans-IvpUvPa2.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/world-Bfa88lyb.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/three.module-BfdwAThP.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/meadow-D4zJc4iG.webp",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/kloofendal-DOKfijO5.webp",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "phone-emulation-repeat-2",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "network": {
+        "mbps": 4,
+        "latencyMs": 150
+      },
+      "cpuThrottle": 4,
+      "deviceScaleFactor": 2,
+      "domContentMs": 1024.6999999999534,
+      "firstContentfulPaintMs": 1080,
+      "webglReadyMs": 4386.59999999986,
+      "fontsReadyMs": 5071,
+      "measurementMethod": "Browser paint timing and in-page MutationObserver marks. Frame intervals are collected by the runtime; no repeated snapshot polling runs during the measured transition.",
+      "paints": [
+        {
+          "name": "first-paint",
+          "startTime": 500
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 1080
+        }
+      ],
+      "initialEncodedBytes": 554342,
+      "totalEncodedBytesThroughDock": 554342,
+      "cameraErrorAfterSettleWorldUnits": 0.000006920773152878029,
+      "world": {
+        "pixelRatio": 1.25,
+        "drawCalls": 54,
+        "triangles": 64798,
+        "textureBytes": 19824641,
+        "p95FrameMs": 18.30000000000109,
+        "frameSamples": 600,
+        "geometries": 77,
+        "textures": 19
+      },
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "errors": [],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/index-UTq2B3M6.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/index-BTpz7z5D.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/SpaceGrotesk-BhU9QXUp.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/IBMPlexSans-IvpUvPa2.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/BufferGeometryUtils-CLtcZMj7.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/world-Bfa88lyb.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/three.module-BfdwAThP.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/meadow-D4zJc4iG.webp",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/kloofendal-phone-CDitup7o.webp",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "desktop-repeat-3",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "network": {
+        "mbps": 10,
+        "latencyMs": 100
+      },
+      "cpuThrottle": 1,
+      "deviceScaleFactor": 1,
+      "domContentMs": 406.89999999990687,
+      "firstContentfulPaintMs": 432,
+      "webglReadyMs": 1250.7999999998137,
+      "fontsReadyMs": 1689.5,
+      "measurementMethod": "Browser paint timing and in-page MutationObserver marks. Frame intervals are collected by the runtime; no repeated snapshot polling runs during the measured transition.",
+      "paints": [
+        {
+          "name": "first-paint",
+          "startTime": 280
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 432
+        }
+      ],
+      "initialEncodedBytes": 702896,
+      "totalEncodedBytesThroughDock": 702896,
+      "cameraErrorAfterSettleWorldUnits": 0.000002853899917464492,
+      "world": {
+        "pixelRatio": 1,
+        "drawCalls": 109,
+        "triangles": 133666,
+        "textureBytes": 49283072,
+        "p95FrameMs": 12.200000000000728,
+        "frameSamples": 600,
+        "geometries": 77,
+        "textures": 21
+      },
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "errors": [],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/index-UTq2B3M6.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/index-BTpz7z5D.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/SpaceGrotesk-BhU9QXUp.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/IBMPlexSans-IvpUvPa2.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/BufferGeometryUtils-CLtcZMj7.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/world-Bfa88lyb.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/three.module-BfdwAThP.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/meadow-D4zJc4iG.webp",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/kloofendal-DOKfijO5.webp",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "phone-emulation-repeat-3",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "network": {
+        "mbps": 4,
+        "latencyMs": 150
+      },
+      "cpuThrottle": 4,
+      "deviceScaleFactor": 2,
+      "domContentMs": 1038.3999999999069,
+      "firstContentfulPaintMs": 1096,
+      "webglReadyMs": 4357.799999999814,
+      "fontsReadyMs": 5115.399999999907,
+      "measurementMethod": "Browser paint timing and in-page MutationObserver marks. Frame intervals are collected by the runtime; no repeated snapshot polling runs during the measured transition.",
+      "paints": [
+        {
+          "name": "first-paint",
+          "startTime": 496
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 1096
+        }
+      ],
+      "initialEncodedBytes": 554342,
+      "totalEncodedBytesThroughDock": 554342,
+      "cameraErrorAfterSettleWorldUnits": 0.000008581069142027415,
+      "world": {
+        "pixelRatio": 1.25,
+        "drawCalls": 54,
+        "triangles": 64798,
+        "textureBytes": 19824641,
+        "p95FrameMs": 18.299999999999272,
+        "frameSamples": 600,
+        "geometries": 77,
+        "textures": 19
+      },
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "errors": [],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/index-UTq2B3M6.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/index-BTpz7z5D.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/SpaceGrotesk-BhU9QXUp.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/IBMPlexSans-IvpUvPa2.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/BufferGeometryUtils-CLtcZMj7.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/world-Bfa88lyb.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/three.module-BfdwAThP.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/meadow-D4zJc4iG.webp",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:4176/portfolio-website-dedicated/assets/kloofendal-phone-CDitup7o.webp",
+          "status": 200
+        }
+      ]
+    }
+  ]
+}
