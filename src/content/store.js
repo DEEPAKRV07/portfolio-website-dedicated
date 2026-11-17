@@ -261,17 +261,31 @@ export class ContentStore {
 
   async requireOwner() {
     if (!this.authenticated) throw new Error('Sign in as the authorized owner before saving or publishing.');
-    if (this.session.expires_at && this.session.expires_at < Date.now() / 1000 + 30) {
-      try {
-        const session = await this.request('/auth/v1/token?grant_type=refresh_token', { method: 'POST', anonymous: true, body: { refresh_token: this.session.refresh_token } });
-        if (!session?.access_token) throw new Error('Session expired.');
-        this.session = { ...session, expires_at: session.expires_at ?? Math.floor(Date.now() / 1000) + session.expires_in };
-      } catch {
+    const current = this.session;
+    if (!current.expires_at || current.expires_at >= Date.now() / 1000 + 30) return;
+    if (this.pendingRefresh?.session === current) return this.pendingRefresh.promise;
+    const promise = this.refreshOwnerSession(current);
+    this.pendingRefresh = { session: current, promise };
+    try { await promise; }
+    finally { if (this.pendingRefresh?.promise === promise) this.pendingRefresh = null; }
+  }
+
+  async refreshOwnerSession(current) {
+    try {
+      const next = await this.request('/auth/v1/token?grant_type=refresh_token', {
+        method: 'POST', anonymous: true, body: { refresh_token: current.refresh_token },
+      });
+      if (this.session !== current) throw new Error('The owner session changed.');
+      if (!next?.access_token) throw new Error('Session expired.');
+      this.session = { ...next, expires_at: next.expires_at ?? Math.floor(Date.now() / 1000) + next.expires_in };
+    } catch (error) {
+      if (this.session === current) {
         this.session = null;
         this.user = null;
         this.emit();
         throw new Error('Your session expired. Sign in again; the open editor still contains your unsaved changes.');
       }
+      throw error;
     }
   }
 
