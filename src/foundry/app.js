@@ -4,6 +4,7 @@ import { mediaGallery } from "../content/media.js";
 import { ProjectPreview } from "./preview.js";
 import { NeuralLabController } from "./lab-controller.js";
 import { mountNeuralLab } from "./lab-panel.js";
+import { mountPortfolioMenu } from "./portfolio-menu.js";
 import "./style.css";
 
 export function mountFoundry(data, { editorHref = null, draftPreview = false, resolveHosted, onExitDraft } = {}) {
@@ -47,9 +48,10 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
   nav.motion = !media.matches;
   root.innerHTML = `
     <a class="skip-link" href="#content">Skip to workshop</a>
+    <button class="menu-toggle" type="button" aria-expanded="true" aria-controls="portfolio-masthead"><span class="menu-icon" aria-hidden="true"></span>Menu</button>
+    <div id="portfolio-masthead">
     <header class="foundry-header">
-      <a class="wordmark" href="#/overview" aria-label="Neural Foundry overview"><span class="brand-mark" aria-hidden="true">N/F</span><span><strong class="brand-name"></strong><small>NEURAL FOUNDRY</small></span></a>
-      <p>AI / ML ENGINEER<br><span>SOFTWARE DEVELOPER</span></p>
+      <a class="wordmark" href="#/overview"><span class="brand-mark" aria-hidden="true">RVD</span><span><strong class="brand-name"></strong><small class="brand-title"></small></span></a>
       ${draftPreview || import.meta.env.DEV ? '<span class="phase-badge">' + (draftPreview ? 'Draft preview' : 'LOCAL PREVIEW') + '</span>' : ''}
     </header>
     <nav class="section-navigation" aria-label="Portfolio and workshop navigation">
@@ -64,7 +66,8 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
       <a href="#/developer" data-section="workspace" data-destination="developer">Workspace</a>
       ${editorHref ? `<a class="studio-link" href="${editorHref}" target="_blank" rel="noopener noreferrer">Content Studio ↗</a>` : ""}
     </nav>
-    <main id="content">
+    </div>
+    <main id="content" tabindex="-1">
       <div class="intro-row"><div><h1></h1><p class="arrival-specialty"></p></div><a class="enter-projects">Explore my projects <span aria-hidden="true">↗</span></a></div>
       <div class="workspace">
         <section class="scene-column" aria-label="Interactive workshop">
@@ -78,10 +81,15 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
       <footer class="foundry-footer"><span>CONTROLLED EXPLORATION / REAL PROJECT CONTENT</span><p>Portfolio content, routes and world stations share one data source.</p></footer>
     </main>`;
   if (onExitDraft) root.querySelector(".phase-badge").replaceWith(el("button", { type:"button", class:"phase-badge", onclick:onExitDraft }, "Return to Studio"));
-  root.querySelector(".brand-name").textContent = data.profile?.title || "Deepak R V";
+  const name = data.profile?.title || "Deepak R V";
+  const headline = data.profile?.subtitle || "AI / ML Engineer · Software Developer";
+  root.querySelector(".brand-name").textContent = name;
+  root.querySelector(".brand-title").textContent = headline;
+  root.querySelector(".wordmark").setAttribute("aria-label", name + " · Home");
+  document.title = name + " · " + headline;
   root.classList.add("immersive-mode");
-  root.querySelector(".intro-row h1").textContent = data.profile?.title || "Deepak R V";
-  root.querySelector(".arrival-specialty").textContent = data.profile?.subtitle || "AI / ML engineer and software developer";
+  root.querySelector(".intro-row h1").textContent = name;
+  root.querySelector(".arrival-specialty").textContent = headline;
   const enterProjects = root.querySelector(".enter-projects");
   if (firstProject) enterProjects.href = "#/projects/" + firstProject.slug + "/screen";
   else enterProjects.hidden = true;
@@ -96,6 +104,11 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
     back = root.querySelector("#back");
   const compactControls = matchMedia("(max-width: 900px)"),
     onControlsWidthChange = (event) => { controlsPanel.open = !event.matches; };
+  const menu = mountPortfolioMenu(root);
+  root.querySelector(".skip-link").addEventListener("click", event => {
+    event.preventDefault();
+    root.querySelector("main").focus({ preventScroll: true });
+  });
   controlsPanel.open = !compactControls.matches;
   compactControls.addEventListener("change", onControlsWidthChange);
   const action = (label, fn, attrs = {}) =>
@@ -195,6 +208,7 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
   }
   function setMotion(on) {
     nav.motion = on;
+    root.classList.toggle("motion-paused", !on);
     if (!on) setDeveloperRunning(false);
     labController?.setMotion(on);
     if (world) {
@@ -486,6 +500,7 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
       historyDepth++;
     }
     readLocation(path);
+    if (event.detail > 0) menu.close();
   });
   function goBack() {
     if (screen) {
@@ -515,6 +530,10 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
   window.addEventListener("hashchange", onPop);
   const onKey = (e) => {
     const target = e.target instanceof Element ? e.target : null;
+    if (e.key === "Escape" && menu.dismissFrom(target)) {
+      e.preventDefault();
+      return;
+    }
     const typing = target?.closest("input, textarea, select, [contenteditable='true'], iframe");
     if (typing) return;
     if (e.altKey && !e.ctrlKey && !e.metaKey && /^[0-8]$/.test(e.key)) {
@@ -591,9 +610,10 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
       content.querySelector("[data-activate]")?.focus({ preventScroll: true });
     } else if (nav.destination !== "overview" || sectionView !== null) {
       navigate("overview");
-      sectionNav
-        .querySelector('[data-destination="overview"]')
-        .focus({ preventScroll: true });
+      const homeControl = root.classList.contains("menu-folded")
+        ? root.querySelector(".menu-toggle")
+        : sectionNav.querySelector('[data-destination="overview"]');
+      homeControl.focus({ preventScroll: true });
     } else if (world?.gestures) {
       world.setGestures(false);
       gesture.setAttribute("aria-pressed", "false");
@@ -696,7 +716,7 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
     });
     shell.append(
       el("div", { class: "screen-topline" },
-        el("span", {}, "NEURAL FOUNDRY / PROJECT WORKSTATION"),
+        el("span", {}, "Project workstation"),
         el("span", {}, "DOCUMENTED PROJECT"),
       ),
     );
@@ -784,7 +804,7 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
     });
     shell.append(
       el("div", { class: "screen-topline" },
-        el("span", {}, "NEURAL FOUNDRY / ARRIVAL CONSOLE"),
+        el("span", {}, "Arrival console"),
         el("span", {}, view === "about" ? "PROFILE" : "CONTACT"),
       ),
     );
@@ -954,7 +974,7 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
       body.append(links);
     }
     screenContent = el("div", { class: "foundry-screen-view", role: "region", "aria-label": title + " display" },
-      el("div", { class: "screen-topline" }, el("span", {}, "Neural Foundry"), el("span", {}, title)),
+      el("div", { class: "screen-topline" }, el("span", {}, name), el("span", {}, title)),
       body);
     world?.mountScreen(place.id, screenContent);
   }
@@ -1375,6 +1395,7 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
       if (screenContent) world.mountScreen(nav.destination, screenContent);
       readyAt = performance.now() - started;
       root.dataset.render = "webgl";
+      menu.enable();
       root.querySelector(".scene-loading").hidden = true;
       stage.querySelector(".fallback-message")?.remove();
     } catch (error) {
@@ -1394,6 +1415,7 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
       world = null;
       nav.skip();
       root.classList.add("reading");
+      menu.disable();
       root.dataset.render = "reading";
       labelLayer.hidden = true;
       root.querySelector(".scene-loading").hidden = true;
@@ -1452,6 +1474,7 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
     dispose: () => {
       destroyed = true;
       closeResume?.();
+      menu.dispose();
       releaseMedia();
       media.removeEventListener("change", onMotionChange);
       compactControls.removeEventListener("change", onControlsWidthChange);

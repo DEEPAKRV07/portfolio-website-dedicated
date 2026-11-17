@@ -34,7 +34,7 @@ async function start() {
       host.className = "foundry-studio";
       for (const key of ["render","navigation","destination"]) delete host.dataset[key];
       host.replaceChildren();
-      document.title = "Foundry Studio · Deepak R V";
+      document.title = "Content Studio · " + (store.getPublished()?.profile?.name || "Deepak R V");
       unmount = await mountStudio(host, {
         store, snapshot:store.getPublished(), resolveHosted, renderWorkshopEditor,
         onPreview: () => {

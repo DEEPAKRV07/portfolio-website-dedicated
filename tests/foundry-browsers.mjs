@@ -1,3 +1,4 @@
+import { openPortfolioMenu } from "./portfolio-menu.mjs";
 import { chromium, firefox, webkit, expect } from "@playwright/test";
 import fs from "node:fs/promises";
 
@@ -14,9 +15,11 @@ for (const [name, engine] of Object.entries({chromium,firefox,webkit})) {
     const mode = await page.locator("#foundry").getAttribute("data-render");
     // These are same-document hash journeys. Verify their destination and actual
     // display rather than waiting for a full browser navigation after the click.
+    await openPortfolioMenu(page);
     await page.getByRole("link",{name:"Experience",exact:true}).click({noWaitAfter:true});
     await expect(page).toHaveURL(/#\/archive\/experience$/);
     await expect(page.locator(".timeline-entry").first()).toBeVisible();
+    await openPortfolioMenu(page);
     await page.getByRole("link",{name:"Projects",exact:true}).click({noWaitAfter:true});
     await expect(page).toHaveURL(/#\/projects\/kaatchi$/);
     await page.getByRole("button",{name:"Activate screen",exact:true}).click({noWaitAfter:true});
@@ -29,6 +32,7 @@ for (const [name, engine] of Object.entries({chromium,firefox,webkit})) {
     expect(exitBounds.height).toBeGreaterThan(24);
     await exitButton.click({noWaitAfter:true});
     await expect(page).toHaveURL(/#\/projects\/kaatchi$/);
+    await openPortfolioMenu(page);
     await page.getByRole("link",{name:"Home",exact:true}).click({noWaitAfter:true});
     await expect(page).toHaveURL(/#\/overview$/);
     await expect(page.locator("#foundry")).toHaveAttribute("data-destination","overview");

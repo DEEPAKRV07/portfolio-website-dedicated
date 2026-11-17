@@ -1,3 +1,4 @@
+import { openPortfolioMenu } from "./portfolio-menu.mjs";
 import fs from "node:fs/promises";
 import path from "node:path";
 process.env.PLAYWRIGHT_BROWSERS_PATH ??= path.resolve(
@@ -14,7 +15,10 @@ const context = await browser.newContext({
 });
 const page = await context.newPage(),
   steps = [];
-const choose = (id) => page.locator(`a[data-destination="${id}"]`).click();
+const choose = async (id) => {
+  await openPortfolioMenu(page);
+  await page.locator(`a[data-destination="${id}"]`).click();
+};
 const note = async (label) =>
   steps.push({
     label,

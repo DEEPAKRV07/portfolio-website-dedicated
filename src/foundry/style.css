@@ -140,14 +140,12 @@ button[hidden],
   border: 1px solid var(--ink);
   font: 20px Space;
   padding: 8px;
-  letter-spacing: -0.08em;
+  letter-spacing: -0.045em;
 }
-.foundry-header p {
-  font:
-    10px/1.6 Consolas,
-    monospace;
-  margin: 0;
+.wordmark .brand-title {
   color: var(--muted);
+  font: 400 12px/1.35 Plex, Arial, sans-serif;
+  letter-spacing: .01em;
 }
 .phase-badge {
   margin-left: auto;
@@ -658,8 +656,8 @@ main {
   .wordmark small {
     font-size: 9px;
   }
-  .foundry-header > p {
-    display: none;
+  .wordmark .brand-title {
+    font-size: 11px;
   }
   .phase-badge {
     font-size: 8px;
@@ -2562,7 +2560,7 @@ main {
   --st-panel: #1c2737; --st-muted: #c1c9d5; --st-accent: #a8c1ff;
 }
 .foundry-studio .studio-topbar, .foundry-studio .studio-sidebar { background: #192333; }
-.foundry-studio .studio-mark { border-radius: 4px; }
+.foundry-studio .studio-mark { border-radius: 4px; font: 600 15px/1 Space, sans-serif; letter-spacing: -.045em; }
 
 .world-css3d-layer .station-records {
   --surface: #19263a;
@@ -2619,6 +2617,79 @@ main {
 .exhibit-settings input { width: 100%; }
 
 .brand-name { font-weight: inherit; text-transform: uppercase; }
+
+#portfolio-masthead {
+  position: absolute;
+  z-index: 30;
+  inset: env(safe-area-inset-top) max(3%, env(safe-area-inset-right)) auto max(3%, env(safe-area-inset-left));
+  max-width: 1640px;
+  margin-inline: auto;
+  transition: opacity 180ms ease, transform 180ms ease, visibility 0s;
+}
+#portfolio-masthead .foundry-header,
+#portfolio-masthead .section-navigation {
+  position: static;
+  width: 100%;
+  transform: none;
+}
+#portfolio-masthead .foundry-header { padding-right: 88px; }
+.menu-toggle {
+  position: absolute;
+  z-index: 31;
+  top: calc(env(safe-area-inset-top) + 7px);
+  right: max(3%, env(safe-area-inset-right), calc((100% - 1640px) / 2));
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 12px;
+  color: var(--ink);
+  background: var(--surface);
+  font: 500 13px Space, sans-serif;
+}
+.menu-icon { width: 13px; height: 7px; border-block: 1.5px solid currentColor; }
+.menu-toggle[aria-expanded="true"] .menu-icon {
+  width: 8px; height: 8px; border: solid currentColor; border-width: 1.5px 0 0 1.5px;
+  transform: translateY(2px) rotate(45deg);
+}
+.menu-folded #portfolio-masthead {
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition-delay: 0s, 0s, 180ms;
+}
+.immersive-mode .skip-link { z-index: 32; }
+.immersive-mode.menu-folded:not(.reading):not(.focus-mode) .intro-row { top: max(18px, env(safe-area-inset-top)); }
+@media (min-width: 1250px) {
+  #portfolio-masthead {
+    display: flex; align-items: center; gap: 16px; padding-right: 86px;
+    min-height: 60px; background: #f2eee6f2; border-bottom: 1px solid var(--line);
+  }
+  #portfolio-masthead .foundry-header {
+    width: auto; min-height: 60px; padding: 4px 0; background: transparent; border: 0; gap: 12px;
+  }
+  #portfolio-masthead .section-navigation {
+    flex: 1; min-width: 0; background: transparent; border: 0;
+  }
+  .immersive-mode:not(.reading):not(.focus-mode):not(.menu-folded) .intro-row { top: 80px; }
+}
+@media (max-width: 900px) {
+  #portfolio-masthead .phase-badge:not(button) { display: none; }
+  .immersive-mode.menu-folded .scene-tools { top: calc(env(safe-area-inset-top) + 60px); }
+  .immersive-mode.screen-focused:not(.screen-active) .inspector {
+    left: max(3%, env(safe-area-inset-left));
+    right: auto;
+  }
+  .immersive-mode.menu-folded.screen-focused:not(.screen-active) .inspector {
+    top: calc(env(safe-area-inset-top) + 7px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #portfolio-masthead { transition: none; }
+}
+.motion-paused #portfolio-masthead { transition: none; }
 .archive-editor { margin: 20px 0; padding: 14px; border: 1px solid var(--st-line); }
 .archive-editor summary { cursor: pointer; font-weight: 600; }
 .archive-editor fieldset { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; min-width: 0; margin: 16px 0; padding: 14px; }

@@ -115,7 +115,7 @@ export async function mountStudio(container, { store, snapshot, onExit = () => {
     if (!capabilities.canEdit) { container.innerHTML = `<main class="studio-login"><div class="studio-login-card"><p class="studio-eyebrow">PORTFOLIO STUDIO</p><h1>Owner workspace</h1><p>Cloud editing is not configured for this deployment. Run the local development workspace to edit drafts, or configure Supabase authentication and publishing.</p>${button('exit', 'Back to portfolio')}</div></main>`; return; }
     container.innerHTML = `
       <header class="studio-topbar">
-        <a class="studio-brand" href="?studio" aria-label="Portfolio Studio"><span class="studio-mark">D<span>·</span></span><span>FOUNDRY <b>STUDIO</b><small>CONTENT & WORKSHOP</small></span></a>
+        <a class="studio-brand" href="?studio" aria-label="Portfolio Studio"><span class="studio-mark" aria-hidden="true">RVD</span><span>${escape(data.profile.name)}<small>CONTENT STUDIO</small></span></a>
         <div class="studio-save-indicator"><i></i><span data-save-state>${dirty ? 'Unsaved changes' : 'Draft workspace'}</span></div>
         <div class="studio-toolbar">
           ${button('undo', '↶', 'aria-label="Undo last edit" title="Undo (Ctrl+Z)"')}
@@ -150,7 +150,7 @@ export async function mountStudio(container, { store, snapshot, onExit = () => {
     renderWorkspace();
   }
   function renderLogin() {
-    container.innerHTML = `<div class="studio-login"><div class="studio-login-card"><span class="studio-mark">D<span>·</span></span><p class="studio-eyebrow">NEURAL FOUNDRY</p><h1>Owner sign-in</h1><p>Sign in with the authorized owner account to manage your published portfolio.</p><form data-login-form><label for="studio-email">Email</label><input id="studio-email" name="email" type="email" autocomplete="username" required><label for="studio-password">Password</label><input id="studio-password" name="password" type="password" autocomplete="current-password" required minlength="6"><button class="studio-button studio-primary" type="submit">Sign in to Studio ↗</button></form><p class="studio-login-feedback" role="status"></p>${button('exit', '← Back to portfolio', '', 'studio-quiet')}<small>Only accounts authorized by the database access policy can change content.</small></div></div>`;
+    container.innerHTML = `<div class="studio-login"><div class="studio-login-card"><span class="studio-mark" aria-hidden="true">RVD</span><p class="studio-eyebrow">${escape(data.profile.name)}</p><h1>Owner sign-in</h1><p>Sign in with the authorized owner account to manage your published portfolio.</p><form data-login-form><label for="studio-email">Email</label><input id="studio-email" name="email" type="email" autocomplete="username" required><label for="studio-password">Password</label><input id="studio-password" name="password" type="password" autocomplete="current-password" required minlength="6"><button class="studio-button studio-primary" type="submit">Sign in to Studio ↗</button></form><p class="studio-login-feedback" role="status"></p>${button('exit', '← Back to portfolio', '', 'studio-quiet')}<small>Only accounts authorized by the database access policy can change content.</small></div></div>`;
   }
   function renderWorkspace() {
     const main = container.querySelector('.studio-workspace');

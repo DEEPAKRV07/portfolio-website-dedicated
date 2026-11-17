@@ -1,3 +1,4 @@
+import { openPortfolioMenu } from "./portfolio-menu.mjs";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -22,6 +23,7 @@ test("Phase 3 presents the complete six-project index and adds project stations 
   for (const title of expected) await expect(page.locator(".overview-projects")).toContainText(title);
   for (const id of ["overview", "kaatchi", "lab", "developer", "experience", "education"])
     await expect(destination(page, id)).toBeVisible();
+  await openPortfolioMenu(page);
   await destination(page, "kaatchi").click();
   await docked(page, "kaatchi");
   await expect(page.locator(".station-projects button")).toHaveCount(6);
@@ -113,6 +115,7 @@ test("Phase 3 mobile project screen stays framed inside the 3D monitor without p
   expect(controls.width).toBeGreaterThanOrEqual(120);
   expect(controls.width).toBeLessThanOrEqual(140);
   expect(controls.height).toBeLessThanOrEqual(60);
+  await openPortfolioMenu(page);
   const sectionNav = await page.locator(".section-navigation").boundingBox();
   const currentSection = await page.locator('.section-navigation [aria-current="page"]').boundingBox();
   const viewport = await page.evaluate(() => ({ width: innerWidth, height: innerHeight }));
@@ -160,6 +163,7 @@ test("Phase 3 tablet project screen keeps content and navigation on the monitor"
   expect(viewControls.x).toBeGreaterThanOrEqual(0);
   expect(viewControls.width).toBeGreaterThanOrEqual(120);
   expect(viewControls.width).toBeLessThanOrEqual(140);
+  await openPortfolioMenu(page);
   const sectionNav = await page.locator(".section-navigation").boundingBox();
   const currentSection = await page.locator('.section-navigation [aria-current="page"]').boundingBox();
   expect(sectionNav.x).toBeGreaterThanOrEqual(-1);
@@ -192,6 +196,7 @@ test("Workstation website is rendered in its monitor; section records and destin
   await page.keyboard.press("ArrowRight");
   await docked(page, "experience");
   expect((await snapshot(page)).navigation.journeyId).toBe(before + 1);
+  await openPortfolioMenu(page);
   await destination(page, "kaatchi").click();
   await docked(page, "kaatchi");
 
@@ -210,6 +215,7 @@ test("Workstation website is rendered in its monitor; section records and destin
   await expect(monitor.locator(".preview-status")).toHaveText("Case study available.");
   await expect(monitor.locator(".preview-fallback")).toBeVisible();
 
+  await openPortfolioMenu(page);
   await page.getByRole("link", { name: "Experience", exact: true }).click();
   await docked(page, "experience");
   const entries = page.locator(".timeline-entry");
@@ -241,6 +247,7 @@ test("Profile and career stations are foreground destinations; the neural lab is
   await page.locator(".screen-relations > summary").click();
   await page.screenshot({ path: "docs/neural-foundry/phase4/foreground-experience.png" });
 
+  await openPortfolioMenu(page);
   await destination(page, "education").click();
   await docked(page, "education");
   target = (await snapshot(page)).world.target;
@@ -249,6 +256,7 @@ test("Profile and career stations are foreground destinations; the neural lab is
   await expect(page.locator(".timeline-entry").first()).toBeVisible();
   await page.screenshot({ path: "docs/neural-foundry/phase4/foreground-education.png" });
 
+  await openPortfolioMenu(page);
   await destination(page, "lab").click();
   await docked(page, "lab");
   target = (await snapshot(page)).world.target;
@@ -273,6 +281,7 @@ test("Section shortcuts show About and Contact on the arrival console and Home r
 test("Developer bench scenarios step, run, pause, reset and open their related real project", async ({ page }) => {
   await openFoundry(page);
   await page.emulateMedia({ reducedMotion: "no-preference" });
+  await openPortfolioMenu(page);
   await destination(page, "developer").click();
   await docked(page, "developer");
   await expect(page.locator(".simulation-notice")).toContainText("No code is executed");
@@ -296,6 +305,7 @@ test("Developer bench scenarios step, run, pause, reset and open their related r
 
 test("Developer bench remains step-able when reduced motion is enabled", async ({ page }) => {
   await openFoundry(page);
+  await openPortfolioMenu(page);
   await destination(page, "developer").click();
   await docked(page, "developer");
   await expect(page.getByRole("button", { name: "Run simulation", exact: true })).toBeDisabled();
@@ -308,6 +318,7 @@ for (const [name, width, height] of [["desktop", 1440, 960], ["tablet", 768, 102
     await page.setViewportSize({ width, height });
     await openFoundry(page);
     for (const id of ["overview", "kaatchi", "developer", "experience", "education"]) {
+      await openPortfolioMenu(page);
       await destination(page, id).click();
       await docked(page, id);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();

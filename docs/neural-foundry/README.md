@@ -1,4 +1,4 @@
-# Neural Foundry
+# Deepak R V · Portfolio
 
 [Open the local portfolio](http://127.0.0.1:5173/portfolio-website-dedicated/) · [Open the local editor](http://127.0.0.1:5173/portfolio-website-dedicated/?studio)
 

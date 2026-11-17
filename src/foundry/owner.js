@@ -23,13 +23,13 @@ function authenticatorCode(enrollment) {
 export class FoundryStore extends ContentStore {
   async signIn(email, password) {
     const version = await this.request("/rest/v1/rpc/foundry_policy_version", { method:"POST", body:{}, anonymous:true });
-    if (version !== 1) throw Error("Apply the Foundry database migration before signing in.");
+    if (version !== 1) throw Error("Apply the portfolio database migration before signing in.");
     return super.signIn(email, password);
   }
 
   async prepareOwnerSession(user) {
     let factor = user.factors?.find(f => f.factor_type === "totp" && f.status === "verified");
-    if (!factor) factor = await this.request("/auth/v1/factors", { method:"POST", body:{ factor_type:"totp", friendly_name:"Foundry " + new Date().toISOString() } });
+    if (!factor) factor = await this.request("/auth/v1/factors", { method:"POST", body:{ factor_type:"totp", friendly_name:"RVD Portfolio " + new Date().toISOString() } });
     if (!factor?.id) throw Error("The authenticator factor is unavailable.");
     const path = "/auth/v1/factors/" + encodeURIComponent(factor.id);
     const code = await authenticatorCode(factor.totp);

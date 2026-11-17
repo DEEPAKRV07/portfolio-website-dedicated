@@ -1,3 +1,4 @@
+import { openPortfolioMenu } from "./portfolio-menu.mjs";
 import fs from "node:fs/promises";
 import { chromium, expect } from "@playwright/test";
 
@@ -20,6 +21,7 @@ try {
     await page.waitForLoadState("networkidle");
     for (const section of ["Home","Experience","Projects"]) {
       if (section !== "Home") {
+        await openPortfolioMenu(page);
         await page.getByRole("link",{name:section,exact:true}).click();
         if (section === "Projects") await page.getByRole("button",{name:"Activate screen",exact:true}).click();
         await expect(page.locator(".world-css3d-layer .foundry-screen-view")).toBeVisible();

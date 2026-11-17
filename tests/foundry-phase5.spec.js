@@ -1,3 +1,4 @@
+import { openPortfolioMenu } from "./portfolio-menu.mjs";
 import { test, expect } from "@playwright/test";
 import { createSeed } from "../src/content/data.js";
 
@@ -26,8 +27,10 @@ test("Foundry reads edited published content and exposes the existing content ed
   await page.locator(".overview-projects").getByRole("button", { name: "Additional study" }).click();
   await expect(page).toHaveURL(/#\/projects\/additional-study$/);
   await expect(page.locator(".record-title")).toHaveText("Additional study");
+  await openPortfolioMenu(page);
   await page.getByRole("link", { name: "About", exact: true }).click();
   await expect(page.locator(".world-css3d-layer .screen-reading-content")).toContainText("Editor to Foundry content sync verified.");
+  await openPortfolioMenu(page);
   const studio = page.getByRole("link", { name: "Content Studio ↗" });
   await expect(studio).toHaveAttribute("href", /foundry\.html\?studio$/);
   await expect(studio).toHaveAttribute("target", "_blank");
@@ -69,7 +72,12 @@ test("Workshop edits reject blocked paths and preview a saved layout and draft-o
   await expect(page.locator(".overview-projects")).not.toContainText("Unpublished study");
 });
 
-test("A local GLB can be attached, fitted inside a station and removed from the draft", async ({ page }) => {
+test("A local GLB can be fitted, published at a station and withdrawn", async ({ page, context }) => {
+  const publish = async () => {
+    await page.locator('[data-action="publish"]').click();
+    await page.locator('[data-action="confirm-publish"]').click();
+    await expect(page.locator("[data-save-state]")).toHaveText("Published successfully");
+  };
   await page.emulateMedia({reducedMotion:"reduce"});
   await page.goto("./foundry.html?studio");
   await page.getByRole("button",{name:"Workshop layout"}).click();
@@ -88,15 +96,30 @@ test("A local GLB can be attached, fitted inside a station and removed from the 
   await page.getByRole("button",{name:"Save exhibit"}).click();
   await expect(page.locator(".exhibit-settings [role=status]")).toHaveText("proof.glb");
   await page.getByRole("button",{name:"Preview draft"}).click();
+  await openPortfolioMenu(page);
   await page.getByRole("link",{name:"Projects",exact:true}).click();
   await expect.poll(()=>page.evaluate(()=>window.__foundry.snapshot().world.exhibit?.station)).toBe("kaatchi");
+  await openPortfolioMenu(page);
   await page.getByRole("button",{name:"Return to Studio"}).click();
+  await publish();
+  const visitor = await context.newPage();
+  await visitor.emulateMedia({reducedMotion:"reduce"});
+  await visitor.goto("./#/projects/kaatchi");
+  await expect.poll(()=>visitor.evaluate(()=>window.__foundry?.snapshot().world?.exhibit?.station)).toBe("kaatchi");
   await page.getByRole("button",{name:"Workshop layout"}).click();
   await page.getByLabel("Station to edit").selectOption("kaatchi");
   await page.getByRole("button",{name:"Remove exhibit"}).click();
   await page.getByRole("button",{name:"Preview draft"}).click();
+  await openPortfolioMenu(page);
   await page.getByRole("link",{name:"Projects",exact:true}).click();
   await expect.poll(()=>page.evaluate(()=>window.__foundry.snapshot().world.exhibit)).toBeNull();
+  await openPortfolioMenu(page);
+  await page.getByRole("button",{name:"Return to Studio"}).click();
+  await publish();
+  await visitor.reload();
+  await expect(visitor.locator("#foundry")).toHaveAttribute("data-render","webgl");
+  await expect(visitor.locator("#foundry")).toHaveAttribute("data-destination","kaatchi");
+  expect(await visitor.evaluate(()=>window.__foundry.snapshot().world.exhibit)).toBeNull();
 });
 
 test("The Foundry arrival display reviews and corrects a real PDF privately", async ({ page }) => {

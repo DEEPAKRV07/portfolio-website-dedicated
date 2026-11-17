@@ -1,3 +1,4 @@
+import { openPortfolioMenu } from "./portfolio-menu.mjs";
 import { test, expect } from "@playwright/test";
 import fs from "node:fs/promises";
 
@@ -183,6 +184,7 @@ test("SGD update arithmetic, revision comparison and opt-in training match the w
   expect(reset.parameterRevision).toBe(0);
   expect(reset.weights).toEqual(before.weights);
   const revision = reset.parameterRevision;
+  await openPortfolioMenu(page);
   await page.locator('.section-navigation [data-destination="overview"]').click();
   if (await page.locator("#skip-travel").isVisible())
     await page.locator("#skip-travel").click();

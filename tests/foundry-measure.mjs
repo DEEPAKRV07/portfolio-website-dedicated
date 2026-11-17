@@ -1,3 +1,4 @@
+import { openPortfolioMenu } from "./portfolio-menu.mjs";
 import { chromium, expect } from "@playwright/test";
 import fs from "node:fs/promises";
 const out = process.env.FOUNDRY_EVIDENCE_DIR || "docs/neural-foundry/candidate",
@@ -76,6 +77,7 @@ for (const [name, width, height, mbps, latency, cpu] of [
     };
   });
   const initialBytes = transfer;
+  await openPortfolioMenu(page);
   await page.locator('.section-navigation [data-destination="kaatchi"]').click();
   await expect(page.locator("#foundry")).toHaveAttribute(
     "data-navigation",

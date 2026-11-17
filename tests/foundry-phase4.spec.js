@@ -1,3 +1,4 @@
+import { openPortfolioMenu } from "./portfolio-menu.mjs";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -9,16 +10,19 @@ async function ready(page, path = "#/overview") {
 
 test("All portfolio sections are directly reachable and show the published content", async ({ page }) => {
   await ready(page);
+  await openPortfolioMenu(page);
   await page.getByRole("link", { name: "About", exact: true }).click();
   await expect(page).toHaveURL(/#\/about$/);
   await expect(page.locator("#foundry")).toHaveAttribute("data-destination", "overview");
   await expect(page.locator(".world-css3d-layer .foundry-screen-view h2")).toHaveText("Deepak R V");
   await expect(page.locator(".world-css3d-layer .screen-reading-content")).toContainText("Computer Science graduate specializing in Artificial Intelligence and Machine Learning");
 
+  await openPortfolioMenu(page);
   await page.getByRole("link", { name: "Projects", exact: true }).click();
   await expect(page).toHaveURL(/#\/projects\/kaatchi$/);
   await expect(page.locator(".record-title")).toHaveText("Kaatchi Media");
 
+  await openPortfolioMenu(page);
   await page.getByRole("link", { name: "Skills", exact: true }).click();
   await expect(page).toHaveURL(/#\/skills(?:\/[^/]+)?$/);
   await expect(page.locator("#foundry")).toHaveAttribute("data-destination", "developer");
@@ -31,6 +35,7 @@ test("All portfolio sections are directly reachable and show the published conte
   await expect(page.locator(".record-title")).toHaveText("Computer Vision");
   await expect(page.locator(".related-work")).toContainText("SightMate");
 
+  await openPortfolioMenu(page);
   await page.getByRole("link", { name: "Experience", exact: true }).click();
   await expect(page).toHaveURL(/#\/archive\/experience$/);
   await expect(page.locator("#foundry")).toHaveAttribute("data-destination", "experience");
@@ -42,6 +47,7 @@ test("All portfolio sections are directly reachable and show the published conte
   await expect(page.locator(".timeline-list")).toContainText("May 2026 – Jul 2026");
   await expect(page.locator(".timeline-list")).not.toContainText("Kaatchi Media client engagement");
 
+  await openPortfolioMenu(page);
   await page.getByRole("link", { name: "Education", exact: true }).focus();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/#\/archive\/education$/);
@@ -50,6 +56,7 @@ test("All portfolio sections are directly reachable and show the published conte
   await expect(page.locator(".timeline-entry")).toContainText("S.A. Engineering College");
   await expect(page.locator(".timeline-entry")).toContainText("7.99 / 10");
 
+  await openPortfolioMenu(page);
   await page.getByRole("link", { name: "Contact", exact: true }).click();
   await expect(page).toHaveURL(/#\/contact$/);
   await expect(page.locator("#foundry")).toHaveAttribute("data-destination", "overview");
@@ -72,6 +79,7 @@ test("About, Skills, Experience, Education and Contact direct links retain route
     ["Education", "#/archive/education", "Education"],
     ["Contact", "#/contact", "Contact"],
   ]) {
+    await openPortfolioMenu(page);
     await page.getByRole("link", { name: section, exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`${route.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`));
     await expect(page.locator("#place-content h2")).toHaveText(title);
@@ -86,9 +94,11 @@ for (const [name, width, height] of [["desktop", 1440, 960], ["tablet", 768, 102
     await expect(page.locator(".timeline-entry")).toHaveCount(4);
     await expect(page.locator("html")).toHaveJSProperty("scrollWidth", width);
     await page.screenshot({ path: `docs/neural-foundry/phase4/${name}-experience.png`, fullPage: true });
+    await openPortfolioMenu(page);
     await page.getByRole("link", { name: "Education", exact: true }).click();
     await expect(page.locator(".timeline-entry")).toHaveCount(1);
     await page.screenshot({ path: `docs/neural-foundry/phase4/${name}-education.png`, fullPage: true });
+    await openPortfolioMenu(page);
     await page.getByRole("link", { name: "Contact", exact: true }).click();
     await expect(page.locator(".world-css3d-layer .screen-contact-card")).toHaveCount(4);
     await page.screenshot({ path: "docs/neural-foundry/phase4/" + name + "-contact.png", fullPage: true });

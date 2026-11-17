@@ -321,7 +321,7 @@ export function makeStation(place, mats, record) {
     root.add(a.bake());
     const screen = new T.Mesh(
       new T.PlaneGeometry(3.3, 1.9),
-      screenTexture(["DEEPAK R V", "NEURAL FOUNDRY", "AI / ML · Software"], {
+      screenTexture([record?.title || "Deepak R V", record?.subtitle || "AI / ML Engineer", "Professional profile"], {
         dark: false,
         aspect: 3.3 / 1.9,
       }),
@@ -332,7 +332,7 @@ export function makeStation(place, mats, record) {
     root.userData.setRecord = (nextRecord) => {
       const nextMaterial = screenTexture([
         nextRecord?.title ?? "DEEPAK R V",
-        nextRecord?.subtitle ?? "NEURAL FOUNDRY",
+        nextRecord?.subtitle ?? "AI / ML Engineer",
         (nextRecord?.tags ?? []).slice(0, 3).join(" · ") || nextRecord?.summary || "AI / ML · Software",
       ], { dark: false });
       screen.material.map?.dispose();
@@ -430,7 +430,7 @@ export function makeRoom(mats, data) {
       new T.PlaneGeometry(3.4, 1.7),
       screenTexture(
         [
-          "NEURAL FOUNDRY / WORKSHOP",
+          data.profile?.title || "Deepak R V",
           label,
           detail,
         ],

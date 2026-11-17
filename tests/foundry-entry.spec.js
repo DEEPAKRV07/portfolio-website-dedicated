@@ -1,3 +1,4 @@
+import { openPortfolioMenu } from "./portfolio-menu.mjs";
 import { test, expect } from "@playwright/test";
 
 test("Site root, saved portfolio URLs and editor bookmarks open the current workshop", async ({page}) => {
@@ -11,10 +12,17 @@ test("Site root, saved portfolio URLs and editor bookmarks open the current work
     await expect(page.locator("#foundry")).toHaveAttribute("data-render","webgl");
     await expect(page.locator("#foundry")).toHaveAttribute("data-destination",destination);
     await expect(page.locator("canvas")).toBeVisible();
+    await expect(page.locator(".brand-mark")).toHaveText("RVD");
+    await expect(page.locator(".wordmark")).toHaveAccessibleName("Deepak R V · Home");
+    await expect(page.locator(".brand-title")).toHaveText("AI / ML Engineer · Software Developer");
+    await expect(page).toHaveTitle("Deepak R V · AI / ML Engineer · Software Developer");
+    await expect(page.locator("body")).not.toContainText(/neural foundry/i);
   }
   await page.goto("./admin");
   await expect(page).toHaveURL(/\?studio/);
   await expect(page.getByRole("button",{name:"Workshop layout"})).toBeVisible();
+  await expect(page.locator(".studio-brand .studio-mark")).toHaveText("RVD");
+  await expect(page).toHaveTitle("Content Studio · Deepak R V");
   expect(retired).toEqual([]);
 });
 
@@ -35,9 +43,11 @@ test("An owner can add, duplicate, hide, reorder and remove a connected terrace 
   await east.getByLabel("Show in workshop").uncheck();
   await east.getByRole("button",{name:"Save archive"}).click();
   await page.getByRole("button",{name:"Preview draft"}).click();
+  await openPortfolioMenu(page);
   await page.getByRole("link",{name:"Practice library",exact:true}).click();
   await expect(page.locator(".world-css3d-layer .station-records")).toContainText("Python");
   await expect(page.getByRole("link",{name:"Practice library copy",exact:true})).toHaveCount(0);
+  await openPortfolioMenu(page);
   await page.getByRole("button",{name:"Return to Studio"}).click();
   await page.getByRole("button",{name:"Workshop layout"}).click();
   await page.getByText("Manage terrace archives",{exact:true}).click();

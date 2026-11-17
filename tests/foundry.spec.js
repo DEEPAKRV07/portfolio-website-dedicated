@@ -1,3 +1,4 @@
+import { openPortfolioMenu } from "./portfolio-menu.mjs";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import fs from "node:fs/promises";
@@ -38,6 +39,7 @@ async function docked(page, id) {
 test("Foundry combines portfolio sections and workshop destinations in one responsive navbar", async ({ page }) => {
   await ready(page);
   await fs.mkdir("test-results/navigation", { recursive: true });
+  await openPortfolioMenu(page);
   const navigation = page.locator(".section-navigation");
   await expect(page.locator("#foundry .section-navigation")).toHaveCount(1);
   await expect(navigation.locator("a[data-section]")).toHaveCount(9);
@@ -52,6 +54,7 @@ test("Foundry combines portfolio sections and workshop destinations in one respo
 
   await navigation.getByRole("link", { name: "Neural Lab" }).click();
   await expect(page.locator("#foundry")).toHaveAttribute("data-destination", "lab");
+  await openPortfolioMenu(page);
   await expect(navigation.getByRole("link", { name: "Neural Lab" })).toHaveAttribute("aria-current", "page");
   await page.keyboard.press("Alt+8");
   await expect(page.locator("#foundry")).toHaveAttribute("data-destination", "developer");
@@ -59,6 +62,7 @@ test("Foundry combines portfolio sections and workshop destinations in one respo
   await docked(page, "developer");
 
   await page.setViewportSize({ width: 390, height: 844 });
+  await openPortfolioMenu(page);
   await expect(navigation).toBeVisible();
   const overflow = await navigation.evaluate((node) => ({
     contentWidth: node.scrollWidth,
@@ -98,6 +102,7 @@ test("Foundry background tab freezes the actual journey and resumes without a ti
   await ready(page);
   const cdp = await context.newCDPSession(page);
   await cdp.send("Emulation.setFocusEmulationEnabled", { enabled: false });
+  await openPortfolioMenu(page);
   await destination(page, "kaatchi").click();
   await expect
     .poll(async () => (await snapshot(page)).navigation.pose.x)
@@ -182,12 +187,14 @@ test("Foundry canvas picking, keyboard destinations, motion toggle and view keys
   expect(point.y).toBeLessThan(canvasBounds.height);
   await page.mouse.click(clickPoint.x, clickPoint.y);
   await docked(page, "kaatchi");
+  await openPortfolioMenu(page);
   await destination(page, "lab").focus();
   await page.keyboard.press("Enter");
   await docked(page, "lab");
   await page
     .getByRole("button", { name: "Enable motion", exact: true })
     .click();
+  await openPortfolioMenu(page);
   await destination(page, "overview").focus();
   await page.keyboard.press("Enter");
   await expect(page.locator("#foundry")).toHaveAttribute(
@@ -204,6 +211,7 @@ test("Foundry rover moves along three routes, skips safely and activates once pe
   await ready(page);
   const trace = [await snapshot(page)];
   for (const id of ["kaatchi", "lab", "overview"]) {
+    await openPortfolioMenu(page);
     await destination(page, id).click();
     await expect(page.locator("#foundry")).toHaveAttribute(
       "data-navigation",
@@ -236,10 +244,12 @@ test("Foundry cancels stale journeys, skips once, restores Back and survives ori
   page,
 }) => {
   await ready(page);
+  await openPortfolioMenu(page);
   await destination(page, "kaatchi").click();
   await expect
     .poll(async () => (await snapshot(page)).navigation.pose.x)
     .toBeLessThan(-0.2);
+  await openPortfolioMenu(page);
   await destination(page, "lab").click();
   await page.setViewportSize({ width: 844, height: 390 });
   await page.locator("#skip-travel").click();
@@ -248,12 +258,14 @@ test("Foundry cancels stale journeys, skips once, restores Back and survives ori
   expect(labFrame.target[2]).toBeGreaterThan(-5.5);
   expect(labFrame.target[2]).toBeLessThan(-3.5);
   const id = (await snapshot(page)).navigation.journeyId;
+  await openPortfolioMenu(page);
   await destination(page, "lab").click();
   expect((await snapshot(page)).navigation.journeyId).toBe(id);
   await page.getByRole("button", { name: "Back", exact: true }).click();
   await expect(page).toHaveURL(/projects\/kaatchi$/);
   await page.locator("#skip-travel").click();
   await docked(page, "kaatchi");
+  await openPortfolioMenu(page);
   await destination(page, "overview").click();
   await page.locator("#skip-travel").click();
   await docked(page, "overview");
@@ -273,6 +285,7 @@ test("Foundry manual orbit releases camera, dragging does not select, zoom/reset
   page,
 }) => {
   await ready(page);
+  await openPortfolioMenu(page);
   await destination(page, "kaatchi").click();
   const canvas = page.locator("canvas"),
     r = await canvas.boundingBox();
@@ -323,6 +336,7 @@ test("Foundry case study uses real record, scroll isolates camera, absent media 
   const errors = errorsFor(page);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await ready(page);
+  await openPortfolioMenu(page);
   await destination(page, "kaatchi").click();
   await docked(page, "kaatchi");
   await expect(page.locator(".case-study")).toContainText(
@@ -463,6 +477,7 @@ test("Foundry public seed excludes fixture; data-only fixture reaches its dock a
   await ready(page);
   await expect(destination(page, "extension-fixture")).toHaveCount(0);
   await ready(page, "./tests/foundry-fixtures/index.html");
+  await openPortfolioMenu(page);
   await destination(page, "extension-fixture").click();
   await docked(page, "extension-fixture");
   await expect(page.locator("#place-content h2")).toHaveText(
@@ -509,6 +524,7 @@ for (const [name, width, height] of [
     await page.emulateMedia({ reducedMotion: "reduce" });
     await ready(page);
     for (const id of ["overview", "kaatchi", "lab"]) {
+      await openPortfolioMenu(page);
       await destination(page, id).click();
       await docked(page, id);
       expect(
@@ -555,6 +571,7 @@ test("Foundry mobile touch: tap, intentional orbit, drag rejection and readable 
     page,
     "http://127.0.0.1:5173/portfolio-website-dedicated/foundry.html",
   );
+  await openPortfolioMenu(page);
   await destination(page, "kaatchi").tap();
   await page.locator("#skip-travel").tap();
   await docked(page, "kaatchi");
@@ -615,6 +632,7 @@ test("Foundry mobile touch: tap, intentional orbit, drag rejection and readable 
   await page.waitForTimeout(400);
   await page.getByRole("button", { name: "Pause motion", exact: true }).tap();
   for (const id of ["lab", "overview", "kaatchi"]) {
+    await openPortfolioMenu(page);
     await destination(page, id).tap();
     await docked(page, id);
   }
@@ -639,9 +657,11 @@ test("Foundry WebGL failure, reading mode and reduced motion preserve destinatio
     "data-render",
     "reading",
   );
+  await openPortfolioMenu(page);
   await destination(page, "kaatchi").click();
   await expect(page.locator(".case-study")).toContainText("FORCRUX");
   await expect(page.locator("canvas")).toHaveCount(0);
+  await openPortfolioMenu(page);
   await destination(page, "lab").click();
   await expect(page.locator(".lab-experiment")).toBeVisible();
   await expect(page.locator("[data-output-probability]")).not.toHaveText("—");
@@ -658,12 +678,15 @@ test("Foundry repeated visits release previews and reading mode recreates a boun
   await ready(page);
   const initial = (await snapshot(page)).world;
   for (let i = 0; i < 4; i++) {
+    await openPortfolioMenu(page);
     await destination(page, "kaatchi").click();
     await page
       .getByRole("button", { name: "Activate screen", exact: true })
       .click();
     await clickScreenControl(page, page.getByRole("button", { name: "Exit screen", exact: true }));
+    await openPortfolioMenu(page);
     await destination(page, "lab").click();
+    await openPortfolioMenu(page);
     await destination(page, "overview").click();
   }
   expect(await page.locator("iframe").count()).toBe(0);

@@ -24,7 +24,7 @@ export class NeuralLabController {
     try {
       this.worker = new Worker(new URL("./xor-worker.js", import.meta.url), {
         type: "module",
-        name: "neural-foundry-xor",
+        name: "xor-lab",
       });
     } catch (error) {
       this.onError?.(error);
