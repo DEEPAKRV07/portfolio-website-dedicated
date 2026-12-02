@@ -5,10 +5,11 @@ import { element as el } from "./dom.js";
 function planCanvas(world, selected) {
   const canvas = el("canvas", { width: 800, height: 600, role: "img", "aria-label": "Workshop floor plan with highlighted station and rover paths" });
   const ctx = canvas.getContext("2d");
-  ctx.scale(30, 30);
-  ctx.translate(13.33, 10);
+  const [left,right,rear,front] = world.floorBounds ?? [-12,12,-9,9];
+  const scale = Math.min(760/(right-left),560/(front-rear));
+  ctx.translate(20,20);ctx.scale(scale,scale);ctx.translate(-left,-rear);
   ctx.fillStyle = "#e6dfd1";
-  ctx.fillRect(-12, -9, 24, 18);
+  ctx.fillRect(left,rear,right-left,front-rear);
   const byId = new Map(world.waypoints.map(p => [p.id, p]));
   for (const path of world.walkways) {
     const a = byId.get(path.from), b = byId.get(path.to);

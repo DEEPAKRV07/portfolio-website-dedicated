@@ -1,6 +1,7 @@
 /** Test-only content. Never imported by the public Foundry entry. */
 export function withFixture(data) {
   const d = structuredClone(data);
+  d.floorBounds = [-14,14,-9.7,11.7];
   d.records.push({
     id: "extension-fixture",
     title: "Extension fixture",
@@ -18,21 +19,23 @@ export function withFixture(data) {
     title: "Extension fixture",
     eyebrow: "TEST / DATA EXTENSION",
     kind: "workstation",
-    position: [8.5, 0, 7],
+    position: [11.9, 0, 3.6],
+    coreModule: "secret",
+    color: "#a4eed7",
     yaw: 0,
     dockId: "fixture-dock",
     route: "#/projects/extension-fixture",
     action: "openProject",
     recordId: "extension-fixture",
-    bounds: [6.6, 10.4, 6.2, 8],
+    bounds: [10, 13.8, 2, 5.2],
     style: "copper",
   });
   d.waypoints.push(
-    { id: "fixture-approach", x: 11, z: 5.2 },
-    { id: "fixture-waypoint", x: 11, z: 7 },
+    { id: "fixture-approach", x: 9.5, z: 5.7 },
+    { id: "fixture-waypoint", x: 11.9, z: 5.7 },
   );
   d.walkways.push(
-    { id: "ds-fixture-approach", from: "ds", to: "fixture-approach", width: 1.4, enabled: true },
+    { id: "ds-fixture-approach", from: "junction-3-6", to: "fixture-approach", width: 1.4, enabled: true },
     { id: "fixture-approach-dock", from: "fixture-approach", to: "fixture-waypoint", width: 1.4, enabled: true },
   );
   d.docks.push({

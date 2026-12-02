@@ -1,5 +1,6 @@
 import { defineConfig, loadEnv } from "vite";
 import { readFileSync } from "node:fs";
+import { renderReader } from "./scripts/render-reader.mjs";
 
 export default defineConfig(({ mode }) => {
   const backend = loadEnv(mode, process.cwd(), "VITE_").VITE_SUPABASE_URL;
@@ -25,6 +26,11 @@ export default defineConfig(({ mode }) => {
       name: "foundry-bookmarks",
       configureServer(server) {
         server.middlewares.use((request, response, next) => {
+          if (request.url?.split("?")[0].endsWith("/read.html")) {
+            response.setHeader("Content-Type", "text/html; charset=utf-8");
+            response.end(renderReader());
+            return;
+          }
           if (/\/(?:foundry|legacy)\.html(?:\?|$)/.test(request.url)) {
             request.url = request.url.replace(/(?:foundry|legacy)\.html/, "index.html");
           }
@@ -35,6 +41,7 @@ export default defineConfig(({ mode }) => {
         order: "post",
         handler(_, bundle) {
           const html = bundle["index.html"].source;
+          this.emitFile({ type: "asset", fileName: "read.html", source: renderReader() });
           const headerLines = Object.entries(headers).map(([name, value]) => "  " + name + ": " + value);
           this.emitFile({ type: "asset", fileName: "_headers", source: ["/*", ...headerLines, ""].join("\n") });
           for (const fileName of ["foundry.html", "404.html"]) {

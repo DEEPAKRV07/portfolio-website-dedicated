@@ -1,5 +1,5 @@
 // Encloses the complete chassis and wheels while turning, not just its width.
-export const ROVER_RADIUS = 0.56;
+export const ROVER_RADIUS = 0.45;
 export const distance = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 const finite = (...xs) => xs.every(Number.isFinite);
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
@@ -48,13 +48,14 @@ export function validateWorld(data) {
   const pts = new Map(data.waypoints.map((p) => [p.id, p])),
     recs = new Set(data.records.map((r) => r.id));
   const obs = [...data.places, ...data.exclusions];
+  const [left, right, rear, front] = data.floorBounds ?? [-11, 11, -8, 8];
   for (const p of data.waypoints)
-    if (!finite(p.x, p.z) || Math.abs(p.x) > 11 || Math.abs(p.z) > 8)
+    if (!finite(p.x, p.z) || p.x < left || p.x > right || p.z < rear || p.z > front)
       throw Error("Invalid waypoint");
   for (const p of data.places) {
     if (
-      !["arrival", "workstation", "lab", "developer", "archive"].includes(p.kind) ||
-      !["overview", "openProject", "openLab", "openDeveloper", "openSection"].includes(p.action)
+      !["arrival", "workstation", "developer", "archive"].includes(p.kind) ||
+      !["overview", "openProject", "openDeveloper", "openSection"].includes(p.action)
     )
       throw Error("Unsupported station preset or interaction");
     if (
@@ -115,7 +116,7 @@ export function validateWorld(data) {
   return data;
 }
 /** Replanning connects the current point only to the corridor it actually occupies. */
-export function planRoute(data, pose, destination) {
+export function planRoute(data, pose, destination, { freeStart = false } = {}) {
   const points = new Map(data.waypoints.map((p) => [p.id, p])),
     dock = data.docks.find((d) => d.placeId === destination);
   if (!dock) throw Error("Unknown destination");
@@ -132,6 +133,12 @@ export function planRoute(data, pose, destination) {
       link("@start", a.id, distance(pose, a));
       link("@start", b.id, distance(pose, b));
     }
+  }
+  if (freeStart) {
+    const obstacles = [...data.places, ...data.exclusions];
+    for (const point of points.values())
+      if (!obstacles.some(obstacle => segmentHits(pose, point, obstacle.bounds)))
+        link("@start", point.id, distance(pose, point));
   }
   points.set("@start", { ...pose, id: "@start" });
   const costs = new Map([["@start", 0]]),
@@ -197,7 +204,7 @@ export class RoverNavigation {
     this.error = "";
   }
   go(id, { instant = false } = {}) {
-    if (id === this.destination && this.status !== "error") return false;
+    if (id === this.destination && !["error", "exploring"].includes(this.status)) return false;
     this.journeyId++;
     this.destination = id;
     this.speed = 0;
@@ -207,7 +214,8 @@ export class RoverNavigation {
       placeId: id,
     });
     try {
-      this.route = planRoute(this.data, this.pose, id);
+      this.route = planRoute(this.data, this.pose, id, { freeStart: this.freeStart });
+      this.freeStart = false;
       this.index = 1;
       this.status = "travelling";
       this.events.emit("travel-started", {
@@ -288,6 +296,7 @@ export class RoverNavigation {
       route: this.route.map((p) => ({ x: p.x, z: p.z })),
       index: this.index,
       error: this.error,
+      nearby: this.nearby ?? null,
     };
   }
 }

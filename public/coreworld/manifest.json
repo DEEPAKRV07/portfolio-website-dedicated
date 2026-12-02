@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "units": "metres",
+  "coordinates": "right-handed Y up",
+  "assets": {
+    "carrier": {
+      "file": "carrier.glb",
+      "previewAnchor": [
+        0,
+        0,
+        0
+      ],
+      "parts": 342,
+      "bytes": 131992,
+      "animation": null
+    },
+    "probe": {
+      "file": "probe.glb",
+      "previewAnchor": [
+        2.25,
+        0,
+        5.5
+      ],
+      "parts": 30,
+      "bytes": 37972,
+      "animation": "Probe suspension"
+    },
+    "optics": {
+      "file": "optics.glb",
+      "previewAnchor": [
+        -5.8,
+        0,
+        3.2
+      ],
+      "parts": 25,
+      "bytes": 47004,
+      "animation": null
+    },
+    "servers": {
+      "file": "servers.glb",
+      "previewAnchor": [
+        7.6,
+        0,
+        0
+      ],
+      "parts": 49,
+      "bytes": 35756,
+      "animation": null
+    },
+    "tracking": {
+      "file": "tracking.glb",
+      "previewAnchor": [
+        -7.2,
+        0,
+        -0.5
+      ],
+      "parts": 39,
+      "bytes": 54020,
+      "animation": null
+    },
+    "forge": {
+      "file": "forge.glb",
+      "previewAnchor": [
+        6,
+        0,
+        -5.3
+      ],
+      "parts": 26,
+      "bytes": 31456,
+      "animation": null
+    },
+    "memory": {
+      "file": "memory.glb",
+      "previewAnchor": [
+        5.8,
+        0,
+        3.2
+      ],
+      "parts": 39,
+      "bytes": 33808,
+      "animation": null
+    }
+  }
+}

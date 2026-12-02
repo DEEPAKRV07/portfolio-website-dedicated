@@ -1,1 +1,0 @@
-Right-drag pan, touch pinch, adaptive DPR and evidence/video playback passed.

@@ -278,6 +278,10 @@
         {
           "label": "VIEW GITHUB REPO",
           "url": "https://github.com/DEEPAKRV07/Google-Maps-Lead-Generator"
+        },
+        {
+          "label": "Repository validation report",
+          "url": "https://github.com/DEEPAKRV07/Google-Maps-Lead-Generator/blob/c51c4766782fd353ce87fbef316d4d0393b05853/outputs/VALIDATION_REPORT.md"
         }
       ],
       "media": [],
@@ -347,9 +351,54 @@
         {
           "label": "VIEW GITHUB REPO",
           "url": "https://github.com/DEEPAKRV07/SightMate-AI-Assistant"
+        },
+        {
+          "label": "Original project screenshots",
+          "url": "https://github.com/DEEPAKRV07/SightMate-AI-Assistant/blob/5b9a63f048afdf27f9831d75280199665832228e/assets/screenshots/object_detection.png"
         }
       ],
-      "media": [],
+      "media": [
+        {
+          "id": "sightmate-object-detection",
+          "type": "image",
+          "url": "evidence/sightmate-object_detection.webp",
+          "alt": "SightMate camera view with a detection rectangle around an object.",
+          "title": "Camera detection interface",
+          "caption": "Camera detection interface · SightMate-AI-Assistant repository.",
+          "order": 0,
+          "visible": true
+        },
+        {
+          "id": "sightmate-braille",
+          "type": "image",
+          "url": "evidence/sightmate-braille.webp",
+          "alt": "Six-dot Braille input screen from the Android application.",
+          "title": "Braille keyboard",
+          "caption": "Braille keyboard · SightMate-AI-Assistant repository.",
+          "order": 1,
+          "visible": true
+        },
+        {
+          "id": "sightmate-ocr",
+          "type": "image",
+          "url": "evidence/sightmate-ocr.webp",
+          "alt": "Editor and device preview during development of the text-reading workflow.",
+          "title": "OCR development view",
+          "caption": "OCR development view · SightMate-AI-Assistant repository.",
+          "order": 2,
+          "visible": true
+        },
+        {
+          "id": "sightmate-voice",
+          "type": "image",
+          "url": "evidence/sightmate-voice.webp",
+          "alt": "Android emulator showing the application module menu.",
+          "title": "Navigation in the emulator",
+          "caption": "Navigation in the emulator · SightMate-AI-Assistant repository.",
+          "order": 3,
+          "visible": true
+        }
+      ],
       "relatedIds": [
         "yolov8",
         "bytetrack",
@@ -422,9 +471,48 @@
         {
           "label": "VIEW GITHUB REPO",
           "url": "https://github.com/DEEPAKRV07/Football-Analysis-System"
+        },
+        {
+          "label": "Original annotated output",
+          "url": "https://github.com/DEEPAKRV07/Football-Analysis-System/blob/a49760014db167322fac8f3c6e96d25f57eb24bc/output_videos/screenshot.png"
+        },
+        {
+          "label": "Original training curves",
+          "url": "https://github.com/DEEPAKRV07/Football-Analysis-System/blob/a49760014db167322fac8f3c6e96d25f57eb24bc/results.png"
         }
       ],
-      "media": [],
+      "media": [
+        {
+          "id": "football-annotated-match",
+          "type": "video",
+          "url": "evidence/football-match-output.mp4",
+          "poster": "evidence/football-match-poster.webp",
+          "title": "Annotated match output",
+          "caption": "Original annotated output supplied by Deepak R V. Full 30-second clip, converted from the 1080p AVI to a 720p H.264 web copy. No audio.",
+          "order": 0,
+          "visible": true
+        },
+        {
+          "id": "football-results",
+          "type": "image",
+          "url": "evidence/football-results.webp",
+          "alt": "Repository training plots showing detection loss, precision, recall and validation metrics.",
+          "title": "Training curves",
+          "caption": "Training curves · Football-Analysis-System repository.",
+          "order": 4,
+          "visible": true
+        },
+        {
+          "id": "football-screenshot",
+          "type": "image",
+          "url": "evidence/football-screenshot.webp",
+          "alt": "A published output frame with tracking labels, team possession and camera movement overlays.",
+          "title": "Annotated match output",
+          "caption": "Annotated match output · Football-Analysis-System repository.",
+          "order": 5,
+          "visible": true
+        }
+      ],
       "relatedIds": [
         "yolov8",
         "bytetrack",

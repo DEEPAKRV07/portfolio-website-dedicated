@@ -2,22 +2,25 @@ import { element as el, safeLink } from "./dom.js";
 import { WorldEvents, RoverNavigation } from "./navigation.js";
 import { mediaGallery } from "../content/media.js";
 import { ProjectPreview } from "./preview.js";
-import { NeuralLabController } from "./lab-controller.js";
-import { mountNeuralLab } from "./lab-panel.js";
 import { mountPortfolioMenu } from "./portfolio-menu.js";
+import { createDirectory } from "./directory.js";
+import { projectInstrument } from "./project-instruments.js";
+import { portfolioConsole } from "./console.js";
+import { mountProbeDrive } from "./probe-drive.js";
 import "./style.css";
+import "./coreworld.css";
 
 export function mountFoundry(data, { editorHref = null, draftPreview = false, resolveHosted, onExitDraft } = {}) {
+  let probeDrive;
   const root = document.querySelector("#foundry"),
     events = new WorldEvents(),
     nav = new RoverNavigation(data, events),
     labels = new Map();
   const resumeSession = {};
+  const commandHistory = [];
   let closeResume, resumeGeneration = 0;
   let world = null,
     preview = null,
-    labController = null,
-    labPanel = null,
     reading = false,
     screen = false,
     activeIds = [],
@@ -33,7 +36,6 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
     sectionView = null,
     skillCategory = null,
     activeSkillId = data.records.find((r) => r.type === "skill")?.id ?? null,
-    labStage = 0,
     activeProjectId = data.places.find((p) => p.kind === "workstation")?.recordIds?.[0]
       ?? data.records.find((r) => r.type === "project")?.id
       ?? null,
@@ -57,18 +59,17 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
     <nav class="section-navigation" aria-label="Portfolio and workshop navigation">
       <a href="#/overview" data-section="overview" data-destination="overview">Home</a>
       <a href="#/about" data-section="about">About</a>
-      <a href="${firstProject ? "#/projects/" + firstProject.slug : "#/projects"}" data-section="projects" data-destination="kaatchi">Projects</a>
-      <a href="#/skills" data-section="skills">Skills</a>
       <a href="#/archive/experience" data-section="experience" data-destination="experience">Experience</a>
+      <a href="${firstProject ? "#/projects/" + firstProject.slug + "/screen" : "#/projects"}" data-section="projects" data-destination="kaatchi">Projects</a>
+      <a href="#/skills" data-section="skills">Skills</a>
       <a href="#/archive/education" data-section="education" data-destination="education">Education</a>
-      <a href="#/contact" data-section="contact">Contact</a>
-      <a href="#/lab" data-section="lab" data-destination="lab">Neural Lab</a>
       <a href="#/developer" data-section="workspace" data-destination="developer">Workspace</a>
+      <a href="#/contact" data-section="contact">Contact</a>
       ${editorHref ? `<a class="studio-link" href="${editorHref}" target="_blank" rel="noopener noreferrer">Content Studio ↗</a>` : ""}
     </nav>
     </div>
     <main id="content" tabindex="-1">
-      <div class="intro-row"><div><h1></h1><p class="arrival-specialty"></p></div><a class="enter-projects">Explore my projects <span aria-hidden="true">↗</span></a></div>
+      <div class="intro-row"><div><p class="intro-author"></p><h1>Engineering <br>in <em>motion.</em></h1><p class="arrival-specialty"></p></div><div class="intro-links"><a class="enter-projects">Explore projects <span aria-hidden="true">↗</span></a><button type="button" data-world-index>Portfolio index</button></div></div>
       <div class="workspace">
         <section class="scene-column" aria-label="Interactive workshop">
           <div class="scene-stage"><div class="scene-labels"></div><div class="scene-caption"><span class="status-dot"></span><span>Workshop overview</span></div><div class="scene-loading">Preparing the workshop…</div></div>
@@ -87,8 +88,8 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
   root.querySelector(".brand-title").textContent = headline;
   root.querySelector(".wordmark").setAttribute("aria-label", name + " · Home");
   document.title = name + " · " + headline;
-  root.classList.add("immersive-mode");
-  root.querySelector(".intro-row h1").textContent = name;
+  root.classList.add("immersive-mode","coreworld");
+  root.querySelector(".intro-author").textContent = name;
   root.querySelector(".arrival-specialty").textContent = headline;
   const enterProjects = root.querySelector(".enter-projects");
   if (firstProject) enterProjects.href = "#/projects/" + firstProject.slug + "/screen";
@@ -120,6 +121,8 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
   const representedDestinations = new Set(
     [...sectionNav.querySelectorAll("a[data-destination]")].map((link) => link.dataset.destination),
   );
+  for (const [section, destination] of [["about", "overview"], ["skills", "skills"], ["contact", "contact"]])
+    if (sectionNav.querySelector(`[data-section="${section}"]`)) representedDestinations.add(destination);
   const studioLink = sectionNav.querySelector(".studio-link");
   for (const place of data.places) {
     if (representedDestinations.has(place.id)) continue;
@@ -143,17 +146,16 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
     experience: "Alt+4",
     education: "Alt+5",
     contact: "Alt+6",
-    lab: "Alt+7",
-    workspace: "Alt+8",
+    workspace: "Alt+7",
   })) {
     const link = sectionNav.querySelector('[data-section="' + id + '"]');
     link?.setAttribute("aria-keyshortcuts", key);
     if (link) link.title = key;
   }
   for (const p of data.places) {
-    const sectionName = { workstation: "Projects", archive: p.id === "education" ? "Education" : "Experience", lab: "Neural Lab", developer: "Workspace" };
+    const sectionName = { workstation: "Projects", archive: p.id === "education" ? "Education" : "Experience", developer: "Workspace" };
     const label = p.customLabel ? p.title : sectionName[p.kind] ?? p.title;
-    const b = action(p.kind === "workstation" && p.id !== "kaatchi" ? p.title : label, () => navigate(p.id), {
+    const b = action(p.coreModule ? p.title : label, () => navigate(p.id), {
       class: "world-label",
       "data-place": p.id,
       "aria-label": `Visit ${p.title}`,
@@ -199,7 +201,7 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
   const keyboardGuide = el("details", { class: "keyboard-guide" },
     el("summary", {}, "Keys"),
     el("div", { class: "keyboard-guide-panel" },
-      ...["Alt+0 Home", "Alt+1 About", "Alt+2 Projects", "Alt+3 Skills", "Alt+4 Experience", "Alt+5 Education", "Alt+6 Contact", "Alt+7 Neural Lab", "Alt+8 Workspace", "Arrow keys travel / browse"].map((label) => el("span", {}, label)),
+      ...["Alt+0 Home", "Alt+1 About", "Alt+2 Projects", "Alt+3 Skills", "Alt+4 Experience", "Alt+5 Education", "Alt+6 Contact", "Alt+7 Workspace", "Arrow keys travel / browse"].map((label) => el("span", {}, label)),
     ),
   );
   tools.append(reset, zoomOut, zoomIn, gesture, motion, readingButton, keyboardGuide);
@@ -210,7 +212,6 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
     nav.motion = on;
     root.classList.toggle("motion-paused", !on);
     if (!on) setDeveloperRunning(false);
-    labController?.setMotion(on);
     if (world) {
       world.motion = on;
       if (!on) {
@@ -236,8 +237,6 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
           ? nav.destination
         : nav.destination === "overview"
           ? "overview"
-        : nav.destination === "lab"
-          ? "lab"
         : nav.destination === "developer"
           ? "workspace"
         : places.has(nav.destination)
@@ -327,9 +326,7 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
       );
     }
     root.querySelector(".pathways .pathway-note").textContent =
-      id === "lab"
-        ? "Portfolio pathways are documented content relationships. The 2–4–4–1 numerical connections and calculations are a separate model."
-        : activeIds.length
+      activeIds.length
           ? "Selection highlights supplied content relationships. These are not numerical model values."
           : "Choose a project to see its documented connections.";
     events.emit("portfolio-pathways-changed", {
@@ -360,10 +357,13 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
   }
   function navigate(
     id,
-    { replace = false, fromHistory = false, activate = false, recordId, view = null, skillId } = {},
+    { replace = false, fromHistory = false, direct = false, activate = false, recordId, view = null, skillId } = {},
   ) {
+    probeDrive?.stop();
+    root.classList.remove("manual-piloting");
     if (compactControls.matches) controlsPanel.open = false;
     if (!places.has(id)) id = "overview";
+    view ??= id === "contact" ? "contact" : id === "skills" ? "skills" : null;
     sectionView = view;
     if (view === "skills") {
       if (skillId && recordById.get(skillId)?.type === "skill") activeSkillId = skillId;
@@ -402,7 +402,8 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
       }
     }
     for (const [k, b] of labels) b.classList.toggle("selected", k === id);
-    const changed = nav.go(id, { instant: reading || !nav.motion });
+    const changed = nav.go(id, { instant: fromHistory || direct || reading || !nav.motion });
+    if ((direct || fromHistory) && nav.status === "travelling") nav.skip();
     const screenReady = screen && p.kind === "workstation" && nav.status === "docked";
     root.classList.toggle("screen-active", screenReady);
     world?.setScreen(screenReady || atSectionDisplay());
@@ -462,12 +463,12 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
       const skill = data.records.find(
         (r) => r.type === "skill" && skillSlug(r) === decodeURIComponent(skillMatch[1] ?? ""),
       );
-      navigate("developer", { fromHistory: true, view: "skills", skillId: skill?.id });
+      navigate(places.has("skills") ? "skills" : "developer", { fromHistory: true, view: "skills", skillId: skill?.id });
       return;
     }
     const sectionMatch = path.match(/^#\/(about|contact|resume)$/);
     if (sectionMatch) {
-      navigate("overview", { fromHistory: true, view: sectionMatch[1] });
+      navigate(sectionMatch[1] === "contact" && places.has("contact") ? "contact" : "overview", { fromHistory: true, view: sectionMatch[1] });
       return;
     }
     const projectMatch = path.match(/^#\/projects\/([^/]+)(\/screen)?$/);
@@ -525,18 +526,42 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
     e.preventDefault();
     navigate("overview");
   });
+  function openRoute(path) {
+    if(location.hash !== path){ history.pushState({foundry:true}, "", path); historyDepth++; }
+    readLocation(path);
+    menu.close();
+  }
+  const directory = createDirectory(data, sectionNav.querySelectorAll("a[data-section]"), {openRoute, travel:id=>navigate(id)});
+  root.append(directory.dialog);
+  probeDrive = mountProbeDrive(root, nav, {
+    enabled: () => Boolean(world) && !reading && !screen && !atSectionDisplay(),
+    begin: () => {
+      root.classList.add("manual-piloting");
+      root.classList.remove("focus-mode");
+      world.focus("overview");
+      menu.close();
+    },
+    inspect: id => id && navigate(id, {direct:true, activate:places.get(id)?.kind==="workstation",view:id==="overview"?"about":null}),
+  });
+  root.querySelector("[data-world-index]").addEventListener("click",()=>directory.open());
+  tools.prepend(action("Index",()=>directory.open()));
   const onPop = () => readLocation();
   window.addEventListener("popstate", onPop);
   window.addEventListener("hashchange", onPop);
   const onKey = (e) => {
     const target = e.target instanceof Element ? e.target : null;
+    if (directory.dialog.open) return;
+    if (e.key === "/" && !e.ctrlKey && !e.altKey && !e.metaKey && !target?.closest("input,textarea,select,[contenteditable=true]")){
+      e.preventDefault();directory.open();return;
+    }
     if (e.key === "Escape" && menu.dismissFrom(target)) {
       e.preventDefault();
       return;
     }
     const typing = target?.closest("input, textarea, select, [contenteditable='true'], iframe");
     if (typing) return;
-    if (e.altKey && !e.ctrlKey && !e.metaKey && /^[0-8]$/.test(e.key)) {
+    if (probeDrive.keydown(e)) return;
+    if (e.altKey && !e.ctrlKey && !e.metaKey && /^[0-7]$/.test(e.key)) {
       e.preventDefault();
       e.stopPropagation();
       const shortcuts = {
@@ -547,8 +572,7 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
         4: () => navigate("experience"),
         5: () => navigate("education"),
         6: () => navigate("overview", { view: "contact" }),
-        7: () => navigate("lab"),
-        8: () => navigate("developer"),
+        7: () => navigate("developer"),
       };
       shortcuts[e.key]();
       return;
@@ -623,20 +647,18 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
   document.addEventListener("keydown", onKey, true);
   const onVisibility = () => {
     nav.visible = !document.hidden;
-    labController?.setVisible(!document.hidden);
+    if (!document.hidden && !reading && !raf) raf = requestAnimationFrame(loop);
     if (document.hidden) suspendDeveloperTimer();
     else if (developerRunRequested) setDeveloperRunning(true);
     previous = performance.now();
   };
   const onBlur = () => {
     nav.visible = false;
-    labController?.setVisible(false);
     suspendDeveloperTimer();
     previous = performance.now();
   };
   const onFocus = () => {
     nav.visible = !document.hidden;
-    labController?.setVisible(!document.hidden);
     if (!document.hidden && developerRunRequested) setDeveloperRunning(true);
     previous = performance.now();
   };
@@ -677,7 +699,7 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
     const p = activePlace();
     status.textContent =
       nav.status === "travelling"
-        ? `Rover travelling to ${p.title}.`
+        ? `Probe travelling to ${p.title}.`
         : nav.status === "error"
           ? `${nav.error}. Read the destination directly.`
           : `Docked / ${p.title}`;
@@ -698,6 +720,8 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
   }
   function recordBody(record) {
     const body = el("div", { class: "case-study" });
+    const demo = record.type === "project" && projectInstrument(record);
+    if (demo) body.append(demo);
     for (const s of record.sections ?? []) {
       const section = el("section", {}, el("h3", {}, s.heading));
       if (s.content) section.append(el("p", {}, s.content));
@@ -725,13 +749,14 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
       role: "group",
       "aria-label": "Project workstation controls",
     });
-    if (place.recordIds?.length > 1) {
+    const projectIds = data.records.filter(item => item.type === "project").map(item => item.id);
+    if (projectIds.length > 1) {
       const selector = el("select", {
         class: "screen-project-select",
         "aria-label": "Choose a project to show on the monitor",
         onchange: (event) => selectProject(event.currentTarget.value),
       });
-      for (const id of place.recordIds) {
+      for (const id of projectIds) {
         const item = recordById.get(id);
         if (item) selector.append(el("option", {
           value: id,
@@ -781,8 +806,7 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
     if (record.tags?.length)
       body.append(el("div", { class: "tags" }, ...record.tags.map((tag) => el("span", {}, tag))));
     body.append(recordBody(record));
-    const site = record.links?.find((link) => safeLink(link.url));
-    if (site)
+    for (const site of (record.links ?? []).filter(link => safeLink(link.url)))
       body.append(el("a", {
         href: safeLink(site.url),
         target: "_blank",
@@ -858,7 +882,7 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
     shell.append(body);
     return shell;
   }
-  const skillSlug = (record) => record.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const skillSlug = (record) => record.slug || record.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   function selectSkill(id, { replace = false, fromHistory = false } = {}) {
     const skill = recordById.get(id);
     if (!skill || skill.type !== "skill") return;
@@ -1057,6 +1081,13 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
     developerTimer = null;
   }
   function renderDeveloperPanel() {
+    content.append(portfolioConsole(data, {
+      route:openRoute,
+      diagnostics:()=>{
+        const s=world?.snapshot();
+        return s ? `Scene render p95: ${s.p95RenderMs.toFixed(1)} ms · frame interval p95: ${s.p95FrameIntervalMs.toFixed(1)} ms · ${s.drawCalls} draw calls · ${s.triangles} triangles · DPR ${s.pixelRatio}` : "Reading mode · graphics inactive.";
+      },
+    },commandHistory));
     const scenarios = data.developerScenarios ?? [];
     const scenario = currentDeveloperScenario();
     if (!scenario) {
@@ -1125,10 +1156,7 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
     preview = null;
     world?.clearScreen();
     screenContent = null;
-    labPanel?.dispose();
-    labPanel = null;
     const p = activePlace();
-    labController?.setActive(p.id === "lab" && nav.status !== "travelling");
     root.querySelector("#place-number").textContent = p.eyebrow;
     content.replaceChildren();
     const panelTitle = screen && p.kind === "workstation"
@@ -1151,11 +1179,11 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
       { tabindex: -1 },
       panelTitle,
     );
-    const contentLivesOnArrival = sectionView === "resume" || (!reading && nav.destination === "overview" && ["about", "contact"].includes(sectionView));
+    const contentLivesOnArrival = sectionView === "resume" || (!reading && p.kind === "arrival" && ["about", "contact"].includes(sectionView));
     if (!(screen && !reading && p.kind === "workstation") && !contentLivesOnArrival) content.append(title);
     if (nav.status === "travelling") {
       content.append(
-        el("p", { class: "panel-lead" }, "The rover is on its way."),
+        el("p", { class: "panel-lead" }, "The probe is travelling."),
         el(
           "p",
           {},
@@ -1182,7 +1210,7 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
           return;
         }
         screenContent = makeSectionScreen("about");
-        world?.mountScreen("overview", screenContent);
+        world?.mountScreen(p.id, screenContent);
         return;
       }
       if (sectionView === "contact") {
@@ -1191,7 +1219,7 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
           return;
         }
         screenContent = makeSectionScreen("contact");
-        world?.mountScreen("overview", screenContent);
+        world?.mountScreen(p.id, screenContent);
         return;
       }
       const projectIndex = el("nav", { class: "overview-projects", "aria-label": "All portfolio projects" });
@@ -1240,11 +1268,11 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
         el(
           "div",
           { class: "arrival-note" },
-          el("span", { class: "eyebrow" }, "YOUR GUIDE / DATA ROVER"),
+          el("span", { class: "eyebrow" }, "Explore the board"),
           el(
             "p",
             {},
-            "Choose a destination. The rover travels along the copper floor paths and opens the station on arrival.",
+            "Open any section from the menu, or follow the processor probe by choosing a station on the map.",
           ),
           el(
             "p",
@@ -1267,29 +1295,6 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
     if (p.action === "openSection") {
       renderArchivePanel(p.id);
       mountRecordDisplay(p);
-      return;
-    }
-    if (p.action === "openLab") {
-      content.append(
-        el("p", { class: "panel-lead" }, "A transparent educational XOR experiment. Portfolio pathways remain separate from this numerical model."),
-      );
-      if (!labController)
-        labController = new NeuralLabController({
-          active: true,
-          motion: nav.motion,
-          onSnapshot: (snapshot) => world?.setLabSnapshot(snapshot),
-          onError: (error) => labPanel?.showError(error.message),
-        });
-      labController.setActive(true);
-      labPanel = mountNeuralLab(content, labController, {
-        initialStage: labStage,
-        onSelection: (selection) => world?.setLabSelection(selection),
-        onStageChange: (stage) => {
-          labStage = stage;
-          world?.setLabStage(stage);
-        },
-      });
-      world?.setLabSnapshot(labController.snapshot());
       return;
     }
     const record = recordById.get(p.recordIds?.includes(activeProjectId) ? activeProjectId : p.recordId);
@@ -1378,15 +1383,13 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
       if (token !== generation || destroyed) return;
       world = new WorldRuntime(stage, data, {
         labels, resolveHosted,
-        onSelect: (id) => navigate(id),
-        onLabSelect: ({ unitId }) => labPanel?.selectUnit(unitId, { from3d: true }),
+        onSelect: (id) => navigate(id, {direct:true, activate:places.get(id)?.kind==="workstation"}),
         onManual: () =>
-          caption("Camera released · rover continues to its destination"),
+          caption("Camera released · probe continues to its destination"),
       });
       world.motion = nav.motion;
-      world.setLabStage(labStage);
-      world.setLabSnapshot(labController?.snapshot());
       if (nav.destination === "overview") world.setPlaceRecord("overview", arrivalScreenRecord());
+      if (activePlace().kind === "workstation") world.setPlaceRecord(nav.destination, recordById.get(activeProjectId));
       const screenReady = screen && nav.status === "docked";
       if (screenReady || atSectionDisplay())
         world.focusScreen(nav.destination, true);
@@ -1435,7 +1438,7 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
         ),
       );
       renderPanel();
-    } else { renderPanel(); startWorld(); }
+    } else { renderPanel(); startWorld(); if (!raf) raf = requestAnimationFrame(loop); }
   }
   stage.addEventListener("foundry-context-lost", () =>
     setReading(
@@ -1450,18 +1453,19 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
     previous = now;
     if (!document.hidden && nav.visible) {
       const before = nav.status;
+      probeDrive?.update(dt);
       nav.update(dt);
       world?.update(dt, nav, activeIds, elapsed);
       if (before !== nav.status) updateStatus();
     }
-    raf = requestAnimationFrame(loop);
+    if (!document.hidden && !reading) raf = requestAnimationFrame(loop);
+    else raf = 0;
   }
   // Read-only diagnostics exercise the actual live controllers, never mocked interactions.
   window.__foundry = {
     snapshot: () => ({
       navigation: nav.snapshot(),
       relationships: [...activeIds],
-      lab: labController?.snapshot() ?? null,
       events: structuredClone(events.log),
       screen,
       reading,
@@ -1475,14 +1479,13 @@ export function mountFoundry(data, { editorHref = null, draftPreview = false, re
       destroyed = true;
       closeResume?.();
       menu.dispose();
+      probeDrive?.dispose();
       releaseMedia();
       media.removeEventListener("change", onMotionChange);
       compactControls.removeEventListener("change", onControlsWidthChange);
       cancelAnimationFrame(raf);
       world?.dispose();
       preview?.dispose();
-      labPanel?.dispose();
-      labController?.dispose();
       window.removeEventListener("popstate", onPop);
       window.removeEventListener("hashchange", onPop);
       window.removeEventListener("blur", onBlur);

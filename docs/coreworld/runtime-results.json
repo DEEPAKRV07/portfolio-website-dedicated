@@ -1,0 +1,530 @@
+{
+  "browser": "158.0.4370.45",
+  "results": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "metrics": {
+        "drawCalls": 48,
+        "triangles": 59576,
+        "p95RenderMs": 4.199999999254942,
+        "p95FrameIntervalMs": 36.5,
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "hardware": {
+          "layout-board": "ready",
+          "layout-about": "ready",
+          "layout-experience": "ready",
+          "layout-skills": "ready",
+          "layout-education": "ready",
+          "layout-workspace": "ready",
+          "layout-contact": "ready",
+          "layout-secret": "ready",
+          "probe": "ready"
+        },
+        "width": 1920
+      },
+      "routes": [
+        {
+          "section": "About",
+          "destination": "overview",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Experience",
+          "destination": "experience",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Projects",
+          "destination": "kaatchi",
+          "screen": true,
+          "reading": false
+        },
+        {
+          "section": "Skills",
+          "destination": "skills",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Education",
+          "destination": "education",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Contact",
+          "destination": "contact",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Workspace",
+          "destination": "developer",
+          "screen": false,
+          "reading": false
+        }
+      ],
+      "playback": {
+        "time": 0.4716,
+        "duration": 30,
+        "width": 1280,
+        "height": 720
+      },
+      "errors": [],
+      "failed": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "metrics": {
+        "drawCalls": 48,
+        "triangles": 59576,
+        "p95RenderMs": 4.099999999627471,
+        "p95FrameIntervalMs": 18.200000000000045,
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "hardware": {
+          "layout-board": "ready",
+          "layout-about": "ready",
+          "layout-experience": "ready",
+          "layout-skills": "ready",
+          "layout-education": "ready",
+          "layout-workspace": "ready",
+          "layout-contact": "ready",
+          "layout-secret": "ready",
+          "probe": "ready"
+        },
+        "width": 1440
+      },
+      "routes": [
+        {
+          "section": "About",
+          "destination": "overview",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Experience",
+          "destination": "experience",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Projects",
+          "destination": "kaatchi",
+          "screen": true,
+          "reading": false
+        },
+        {
+          "section": "Skills",
+          "destination": "skills",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Education",
+          "destination": "education",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Contact",
+          "destination": "contact",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Workspace",
+          "destination": "developer",
+          "screen": false,
+          "reading": false
+        }
+      ],
+      "playback": {
+        "time": 0.3598,
+        "duration": 30,
+        "width": 1280,
+        "height": 720
+      },
+      "errors": [],
+      "failed": []
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "metrics": {
+        "drawCalls": 48,
+        "triangles": 59576,
+        "p95RenderMs": 4,
+        "p95FrameIntervalMs": 18.100000000000136,
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "hardware": {
+          "layout-board": "ready",
+          "layout-about": "ready",
+          "layout-experience": "ready",
+          "layout-skills": "ready",
+          "layout-education": "ready",
+          "layout-workspace": "ready",
+          "layout-contact": "ready",
+          "layout-secret": "ready",
+          "probe": "ready"
+        },
+        "width": 1366
+      },
+      "routes": [
+        {
+          "section": "About",
+          "destination": "overview",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Experience",
+          "destination": "experience",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Projects",
+          "destination": "kaatchi",
+          "screen": true,
+          "reading": false
+        },
+        {
+          "section": "Skills",
+          "destination": "skills",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Education",
+          "destination": "education",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Contact",
+          "destination": "contact",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Workspace",
+          "destination": "developer",
+          "screen": false,
+          "reading": false
+        }
+      ],
+      "playback": {
+        "time": 0.4051,
+        "duration": 30,
+        "width": 1280,
+        "height": 720
+      },
+      "errors": [],
+      "failed": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "metrics": {
+        "drawCalls": 48,
+        "triangles": 59576,
+        "p95RenderMs": 4.2000000001862645,
+        "p95FrameIntervalMs": 18.299999999999955,
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "hardware": {
+          "layout-board": "ready",
+          "layout-about": "ready",
+          "layout-experience": "ready",
+          "layout-skills": "ready",
+          "layout-education": "ready",
+          "layout-workspace": "ready",
+          "layout-contact": "ready",
+          "layout-secret": "ready",
+          "probe": "ready"
+        },
+        "width": 1024
+      },
+      "routes": [
+        {
+          "section": "About",
+          "destination": "overview",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Experience",
+          "destination": "experience",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Projects",
+          "destination": "kaatchi",
+          "screen": true,
+          "reading": false
+        },
+        {
+          "section": "Skills",
+          "destination": "skills",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Education",
+          "destination": "education",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Contact",
+          "destination": "contact",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Workspace",
+          "destination": "developer",
+          "screen": false,
+          "reading": false
+        }
+      ],
+      "playback": {
+        "time": 0.4446,
+        "duration": 30,
+        "width": 1280,
+        "height": 720
+      },
+      "errors": [],
+      "failed": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "metrics": {
+        "drawCalls": 48,
+        "triangles": 59576,
+        "p95RenderMs": 4.800000000745058,
+        "p95FrameIntervalMs": 24.100000000000136,
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "hardware": {
+          "layout-board": "ready",
+          "layout-about": "ready",
+          "layout-experience": "ready",
+          "layout-skills": "ready",
+          "layout-education": "ready",
+          "layout-workspace": "ready",
+          "layout-contact": "ready",
+          "layout-secret": "ready",
+          "probe": "ready"
+        },
+        "width": 768
+      },
+      "routes": [
+        {
+          "section": "About",
+          "destination": "overview",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Experience",
+          "destination": "experience",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Projects",
+          "destination": "kaatchi",
+          "screen": true,
+          "reading": false
+        },
+        {
+          "section": "Skills",
+          "destination": "skills",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Education",
+          "destination": "education",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Contact",
+          "destination": "contact",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Workspace",
+          "destination": "developer",
+          "screen": false,
+          "reading": false
+        }
+      ],
+      "playback": {
+        "time": 0.5144,
+        "duration": 30,
+        "width": 1280,
+        "height": 720
+      },
+      "errors": [],
+      "failed": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "metrics": {
+        "drawCalls": 33,
+        "triangles": 30226,
+        "p95RenderMs": 13.099999999627471,
+        "p95FrameIntervalMs": 146,
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "hardware": {
+          "layout-board": "ready",
+          "layout-about": "ready",
+          "layout-experience": "ready",
+          "layout-skills": "ready",
+          "layout-education": "ready",
+          "layout-workspace": "ready",
+          "layout-contact": "ready",
+          "layout-secret": "ready",
+          "probe": "ready"
+        },
+        "width": 390
+      },
+      "routes": [
+        {
+          "section": "About",
+          "destination": "overview",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Experience",
+          "destination": "experience",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Projects",
+          "destination": "kaatchi",
+          "screen": true,
+          "reading": false
+        },
+        {
+          "section": "Skills",
+          "destination": "skills",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Education",
+          "destination": "education",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Contact",
+          "destination": "contact",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Workspace",
+          "destination": "developer",
+          "screen": false,
+          "reading": false
+        }
+      ],
+      "playback": {
+        "time": 0.4705,
+        "duration": 30,
+        "width": 1280,
+        "height": 720
+      },
+      "errors": [],
+      "failed": []
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "metrics": {
+        "drawCalls": 33,
+        "triangles": 30226,
+        "p95RenderMs": 3.2999999998137355,
+        "p95FrameIntervalMs": 60.60000000000002,
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "hardware": {
+          "layout-board": "ready",
+          "layout-about": "ready",
+          "layout-experience": "ready",
+          "layout-skills": "ready",
+          "layout-education": "ready",
+          "layout-workspace": "ready",
+          "layout-contact": "ready",
+          "layout-secret": "ready",
+          "probe": "ready"
+        },
+        "width": 360
+      },
+      "routes": [
+        {
+          "section": "About",
+          "destination": "overview",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Experience",
+          "destination": "experience",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Projects",
+          "destination": "kaatchi",
+          "screen": true,
+          "reading": false
+        },
+        {
+          "section": "Skills",
+          "destination": "skills",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Education",
+          "destination": "education",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Contact",
+          "destination": "contact",
+          "screen": false,
+          "reading": false
+        },
+        {
+          "section": "Workspace",
+          "destination": "developer",
+          "screen": false,
+          "reading": false
+        }
+      ],
+      "playback": {
+        "time": 0.4643,
+        "duration": 30,
+        "width": 1280,
+        "height": 720
+      },
+      "errors": [],
+      "failed": []
+    }
+  ]
+}

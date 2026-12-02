@@ -7,11 +7,11 @@ test("Site root, saved portfolio URLs and editor bookmarks open the current work
   page.on("request", request => {
     if (/\/src\/(v3|three)\/|\/models\/|Deltha|legacyGraph/i.test(request.url())) retired.push(request.url());
   });
-  for (const [path, destination] of [["./","overview"],["./legacy.html","overview"],["./experience","experience"],["./education","education"],["./projects","kaatchi"],["./foundry.html#/contact","overview"]]) {
+  for (const [path, destination] of [["./","overview"],["./legacy.html","overview"],["./experience","experience"],["./education","education"],["./projects","kaatchi"],["./foundry.html#/contact","contact"]]) {
     await page.goto(path);
     await expect(page.locator("#foundry")).toHaveAttribute("data-render","webgl");
     await expect(page.locator("#foundry")).toHaveAttribute("data-destination",destination);
-    await expect(page.locator("canvas")).toBeVisible();
+    await expect(page.locator(".scene-stage > canvas")).toBeVisible();
     await expect(page.locator(".brand-mark")).toHaveText("RVD");
     await expect(page.locator(".wordmark")).toHaveAccessibleName("Deepak R V · Home");
     await expect(page.locator(".brand-title")).toHaveText("AI / ML Engineer · Software Developer");

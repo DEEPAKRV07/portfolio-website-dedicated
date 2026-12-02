@@ -4,6 +4,7 @@ export function mountPortfolioMenu(root) {
   const listeners = new AbortController();
   const options = { signal: listeners.signal };
   let enabled = false;
+  let manuallyToggled = false;
   let timer;
 
   function show(open) {
@@ -18,12 +19,18 @@ export function mountPortfolioMenu(root) {
   }
   function schedule(delay) {
     clearTimeout(timer);
+    // Touch menus remain open until a destination is chosen or the toggle is
+    // tapped again; hover-based auto-dismiss is unreliable on touch screens.
+    if (matchMedia("(max-width: 900px)").matches) return;
     if (!enabled || panel.inert) return;
     timer = setTimeout(() => {
       if (!panel.matches(":hover, :focus-within") && document.activeElement !== toggle) close();
     }, delay);
   }
-  toggle.addEventListener("click", () => show(panel.inert), options);
+  toggle.addEventListener("click", () => {
+    manuallyToggled = true;
+    show(panel.inert);
+  }, options);
   panel.addEventListener("pointerenter", () => clearTimeout(timer), options);
   panel.addEventListener("pointerleave", () => schedule(1200), options);
   panel.addEventListener("focusout", () => schedule(1200), options);
@@ -46,7 +53,9 @@ export function mountPortfolioMenu(root) {
     enable() {
       enabled = true;
       toggle.hidden = false;
-      schedule(5000);
+      if (matchMedia("(max-width: 900px)").matches) {
+        if (!manuallyToggled) show(false);
+      } else if (!manuallyToggled) schedule(5000);
     },
     disable() {
       enabled = false;

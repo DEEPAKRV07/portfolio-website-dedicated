@@ -27,6 +27,6 @@ on conflict do nothing;
 
 Studio uploads under the owner's folder in the private `foundry-assets` bucket. A public record or visible workshop exhibit grants readers access to request a time-limited URL. A GLB must be self-contained. Studio validates the model, normalizes its size for the workstation, and offers a phone fallback. Files and document review stay on the device in local mode.
 
-The local [verification report](neural-foundry/candidate/RESULTS.md) distinguishes browser workflows, actual database policies and hosted service checks. No hosted portfolio project has been supplied or provisioned.
+The browser captures are in [CoreWorld runtime evidence](coreworld/). No hosted portfolio database has been supplied or provisioned, so production uses its published seed records and Studio remains local-only.
 
 The build writes response headers to `dist/_headers` for hosts supporting that format. The production preview serves the same policies. The frame policy permits the Kaatchi website, and the connection policy includes the configured Supabase origin at build time. On a host that ignores this file, configure these headers in its dashboard and verify the deployed responses.

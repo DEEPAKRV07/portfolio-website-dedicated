@@ -2,21 +2,20 @@ import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { materials, makeRoom, makeStation, makeRover } from "./geometry.js";
 import { ROVER_RADIUS } from "./navigation.js";
-import { createLabNetwork } from "./lab-geometry.js";
-import { courtyardSurround } from "./finishes.js";
+import { makeCoreBoard, makeCoreStation, moduleBounds } from "./coreworld-scene.js";
+import { HardwareCollection } from "./hardware.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 export class WorldRuntime {
-  constructor(host, data, { onSelect, onManual, onLabSelect, labels, resolveHosted }) {
+  constructor(host, data, { onSelect, onManual, labels, resolveHosted }) {
     this.host = host;
     this.data = data;
     this.resolveExhibitMedia = resolveHosted;
     this.labels = labels;
     this.onManual = onManual;
-    this.onLabSelect = onLabSelect;
     this.frameTimes = [];
+    this.renderTimes = [];
     this.manual = false;
-    this.labStage = 0;
     this.motion = true;
     this.mobile = host.clientWidth < 700;
     this.screenActive = false;
@@ -59,16 +58,22 @@ export class WorldRuntime {
     );
     host.prepend(canvas);
     this.scene = new T.Scene();
-    this.scene.background = new T.Color(0xe4e9e7);
-    this.scene.fog = new T.Fog(0xdfe6e6, 55, 115);
+    this.scene.background = new T.Color(0x1b2d3b);
+    this.scene.fog = new T.Fog(0x1b2d3b, 58, 110);
     const studioLight = new RoomEnvironment();
     const generator = new T.PMREMGenerator(this.renderer);
     this.lightProbe = generator.fromScene(studioLight, 0.04, 0.1, 100, { size: this.mobile ? 64 : 128 });
     studioLight.dispose();
     generator.dispose();
     this.scene.environment = this.lightProbe.texture;
-    this.scene.environmentIntensity = 0.62;
-    this.scene.add(courtyardSurround(this.mobile));
+    this.scene.environmentIntensity = 0.84;
+    this.hardware = new HardwareCollection();
+    const ground = new T.Mesh(new T.PlaneGeometry(210, 210),
+      new T.MeshStandardMaterial({color:0x1e303e, roughness:.82, metalness:.14}));
+    ground.rotation.x = -Math.PI/2;
+    ground.position.y = -.85;
+    ground.receiveShadow = true;
+    this.scene.add(ground);
     this.camera = new T.PerspectiveCamera(38, 1, 0.1, 180);
     this.camera.position.set(21, 23, 28);
     this.controls = new OrbitControls(this.camera, canvas);
@@ -87,15 +92,15 @@ export class WorldRuntime {
     this.controls.addEventListener("change", () => this.clampCamera());
     const hemi = new T.HemisphereLight(0xd8e6fa, 0xae8868, 1.06);
     this.scene.add(hemi);
-    const sun = new T.DirectionalLight(0xffddb0, 3.05);
+    const sun = new T.DirectionalLight(0xe9f3fb, 2.3);
     sun.position.set(-11, 10, -7);
     sun.castShadow = true;
     sun.shadow.mapSize.set(1024, 1024);
     Object.assign(sun.shadow.camera, {
       left: -15,
-      right: 15,
+      right: 16,
       top: 15,
-      bottom: -15,
+      bottom: -16,
       near: 0.1,
       far: 40,
     });
@@ -105,35 +110,34 @@ export class WorldRuntime {
     fill.position.set(10, 7, -6);
     this.scene.add(fill);
     this.mats = materials();
-    const room = makeRoom(this.mats, data);
+    const room = makeCoreBoard(this.hardware);
     this.scene.add(room);
-    this.overviewBounds = new T.Box3().setFromObject(room);
+    this.overviewBounds = new T.Box3(new T.Vector3(-9.6,-.6,-9.7),new T.Vector3(9.6,2.4,11.7));
     this.stationBounds = new Map();
     this.stations = new Map();
     this.contentBounds = new T.Box3();
     for (const p of data.places) {
-      const root = makeStation(
-        p,
-        this.mats,
-        data.records.find((r) => r.id === p.recordId),
-      );
+      const record = data.records.find(r => r.id === p.recordId);
+      const root = p.coreModule ? makeCoreStation(p, record, this.hardware) : makeStation(p, this.mats, record);
       this.scene.add(root);
-      const box = new T.Box3().setFromObject(root);
+      const box = p.coreModule ? moduleBounds(p) : new T.Box3().setFromObject(root);
       this.stationBounds.set(p.id, box);
       this.stations.set(p.id, root);
       this.overviewBounds.union(box);
       this.contentBounds.union(box);
     }
-    this.labNetwork = createLabNetwork(this.stations.get("lab"));
-    this.labNetwork.setMobileStage(this.mobile ? this.labStage : null);
-    this.scene.updateMatrixWorld(true);
-    this.stationBounds.get("lab").union(
-      new T.Box3().setFromObject(this.labNetwork.group),
-    );
-    this.overviewBounds.union(this.stationBounds.get("lab"));
-    this.contentBounds.union(this.stationBounds.get("lab"));
     this.rover = makeRover(this.mats);
+    this.rover.scale.setScalar(.75);
     this.scene.add(this.rover);
+    this.hardware.load("probe").then(asset => {
+      if (!asset || this.hardware.controller.signal.aborted) return;
+      for (const child of this.rover.children) child.visible = false;
+      this.rover.add(asset.model);
+      if (asset.clips.length) {
+        this.probeMixer = new T.AnimationMixer(asset.model);
+        this.probeMixer.clipAction(asset.clips[0]).play();
+      }
+    });
     this.selection = new T.Mesh(
       new T.RingGeometry(0.63, 0.68, 40).rotateX(-Math.PI / 2),
       new T.MeshBasicMaterial({ color: 0x365bd6, side: T.DoubleSide }),
@@ -278,11 +282,6 @@ export class WorldRuntime {
           return;
         }
         this.down = null;
-        const unitId = this.pickLabUnit(e);
-        if (unitId !== null) {
-          this.onLabSelect?.({ unitId });
-          return;
-        }
         const id = this.pick(e);
         if (id) onSelect(id);
       },
@@ -297,13 +296,8 @@ export class WorldRuntime {
           Math.hypot(e.clientX - this.down.x, e.clientY - this.down.y) > 7
         )
           this.down.moved = true;
-        const unitId = this.pickLabUnit(e);
-        if (unitId !== this.hoveredLabUnit) {
-          this.hoveredLabUnit = unitId;
-          this.labNetwork?.hover(unitId);
-        }
-        const id = unitId === null ? this.pick(e) : null;
-        canvas.style.cursor = id || unitId !== null
+        const id = this.pick(e);
+        canvas.style.cursor = id
           ? "pointer"
           : this.gestures
             ? "grab"
@@ -312,10 +306,6 @@ export class WorldRuntime {
       },
       opts,
     );
-    canvas.addEventListener("pointerleave", () => {
-      this.hoveredLabUnit = null;
-      this.labNetwork?.hover(null);
-    }, opts);
     canvas.addEventListener(
       "keydown",
       (e) => {
@@ -396,37 +386,6 @@ export class WorldRuntime {
     }
     return hit;
   }
-  pickLabUnit(e) {
-    if (this.targetId !== "lab" || this.screenActive || !this.labNetwork?.group.visible)
-      return null;
-    const rect = this.renderer.domElement.getBoundingClientRect();
-    this.pointer.set(
-      ((e.clientX - rect.left) / rect.width) * 2 - 1,
-      (-(e.clientY - rect.top) / rect.height) * 2 + 1,
-    );
-    this.raycaster.setFromCamera(this.pointer, this.camera);
-    const hit = this.raycaster.intersectObject(this.labNetwork.hitTargets[0], false)[0];
-    if (Number.isInteger(hit?.instanceId)) return hit.instanceId;
-    // Keep canvas tapping forgiving on small screens: the effective target is
-    // 48 CSS pixels even when the rendered neuron is smaller in the perspective view.
-    let nearest = null, nearestDistance = 24;
-    const hostRect = this.renderer.domElement.getBoundingClientRect(), station = this.stations.get("lab");
-    for (const unit of this.labNetwork.units) {
-      if (!this.labNetwork.isUnitVisible(unit.id)) continue;
-      const point = new T.Vector3(unit.x, unit.y, unit.z);
-      station.localToWorld(point);
-      point.project(this.camera);
-      if (point.z < -1 || point.z > 1 || Math.abs(point.x) > 1 || Math.abs(point.y) > 1) continue;
-      const x = hostRect.left + (point.x * 0.5 + 0.5) * hostRect.width;
-      const y = hostRect.top + (-point.y * 0.5 + 0.5) * hostRect.height;
-      const distance = Math.hypot(e.clientX - x, e.clientY - y);
-      if (distance < nearestDistance) {
-        nearest = unit.id;
-        nearestDistance = distance;
-      }
-    }
-    return nearest;
-  }
   clampCamera() {
     if (this.screenActive || this.screenFocused) return;
     const t = this.controls.target;
@@ -452,9 +411,12 @@ export class WorldRuntime {
   }
   setScreen(active) {
     this.screenActive = active;
+    // Inspection isolates the physical display so the adjacent grid row cannot
+    // pass between the camera and its screen during the close-up.
+    for (const [id, station] of this.stations) station.visible = !active || id === this.targetId;
+    this.rover.visible = !active;
+    this.selection.visible = !active;
     this.setScreenPointerEvents(active);
-    if (this.labNetwork)
-      this.labNetwork.group.visible = this.targetId === "lab" && Boolean(this.labSnapshot) && !active;
     this.setGestures(this.gestures);
     for (const [id, station] of this.stations)
       for (const display of station.userData.screens ?? [station.userData.screen])
@@ -465,6 +427,7 @@ export class WorldRuntime {
   }
   setPlaceRecord(id, record) {
     this.stations.get(id)?.userData.setRecord?.(record);
+
   }
   mountScreen(id, element) {
     this.clearScreen();
@@ -676,7 +639,6 @@ export class WorldRuntime {
     this.renderer.setSize(w, h);
     this.mobile = w < 700;
     this.syncMountedScreenResolution();
-    this.labNetwork?.setMobileStage(this.mobile && this.labStage < 3 ? this.labStage : null);
     this.renderer.shadowMap.enabled = !this.mobile;
     this.renderer.setPixelRatio(
       Math.min(devicePixelRatio, this.mobile ? 1.25 : 1.5),
@@ -688,34 +650,15 @@ export class WorldRuntime {
     else this.controls.update();
   }
   frameFor(id, roverPose) {
-    const box = id === "overview"
-      ? this.contentBounds.clone()
-      : id === "lab" && this.labNetwork
-        ? this.mobile && this.labStage < 3
-          ? this.labStageBounds(this.labStage)
-          : new T.Box3().setFromObject(this.labNetwork.group).expandByScalar(0.62)
-        : this.stationBounds.get(id).clone();
-    if (id !== "overview" && id !== "lab") {
+    const box = id === "overview" ? this.contentBounds.clone() : this.stationBounds.get(id).clone();
+    if (id !== "overview") {
       const dock = this.data.docks.find((d) => d.placeId === id),
         p = this.data.waypoints.find((p) => p.id === dock.waypointId);
       box.expandByPoint(new T.Vector3(p.x, 1, p.z));
       box.expandByScalar(0.8);
     }
-    const poseToFrame = roverPose ?? (
-      id === "lab" &&
-      !(this.mobile && this.labStage < 3) &&
-      this.currentNavigation?.destination === id &&
-      this.currentNavigation.status === "docked"
-        ? this.currentNavigation.pose
-        : null
-    );
-    if (poseToFrame && id === "lab" && !(this.mobile && this.labStage < 3)) {
-      const radius = ROVER_RADIUS + 0.04;
-      box.union(new T.Box3(
-        new T.Vector3(poseToFrame.x - radius, 0, poseToFrame.z - radius),
-        new T.Vector3(poseToFrame.x + radius, 0.95, poseToFrame.z + radius),
-      ));
-    } else if (poseToFrame) {
+    const poseToFrame = roverPose;
+    if (poseToFrame) {
       box.expandByPoint(new T.Vector3(poseToFrame.x, 1, poseToFrame.z));
     }
     const center = box.getCenter(new T.Vector3()),
@@ -724,12 +667,10 @@ export class WorldRuntime {
       id === "overview" && this.mobile
         ? new T.Vector3(0.12, 1.8, 1.1).normalize()
         : id === "overview"
-          ? new T.Vector3(0.70, 0.56, 1.78).normalize()
+          ? new T.Vector3(.88,1.56,1.86).normalize()
         : id === "kaatchi"
           ? new T.Vector3(1.4, 1.1, 1.65).normalize()
-          : id === "lab"
-            ? new T.Vector3(0.18, 1.25, 1.8).normalize()
-            : new T.Vector3(1.1, 1.15, 1.65).normalize();
+          : new T.Vector3(1.1, 1.15, 1.65).normalize();
     const right = new T.Vector3()
         .crossVectors(new T.Vector3(0, 1, 0), direction)
         .normalize(),
@@ -746,8 +687,7 @@ export class WorldRuntime {
           depth = Math.max(depth, Math.abs(v.dot(direction)));
         }
     const fov = Math.tan(T.MathUtils.degToRad(this.camera.fov / 2)),
-      reserveInspector = id === "lab" && !this.mobile && this.host.clientWidth >= 900,
-      fitAspect = this.camera.aspect * (reserveInspector ? 0.88 : 1),
+      fitAspect = this.camera.aspect,
       distance =
         Math.max(extentY / fov, extentX / (fov * fitAspect)) * 1.06 +
         depth;
@@ -761,36 +701,16 @@ export class WorldRuntime {
           Math.abs(corner.dot(up)) / (fov * 0.74));
         fit = Math.max(fit, visible + corner.dot(direction));
       }
+      if (this.host.clientWidth >= 900) {
+        fit *= 1.08;
+        center.addScaledVector(right, -fit*fov*this.camera.aspect*.15);
+      }
       return { center, position: center.clone().addScaledVector(direction, fit) };
     }
-    // The lab's right-side reading controls cover part of the canvas on desktop.
-    // Shift its computed frame into the remaining visible stage instead of letting
-    // the output layer sit behind the inspector.
-    if (reserveInspector)
-      center.addScaledVector(right, distance * fov * this.camera.aspect * 0.16);
     return {
       center,
       position: center.clone().addScaledVector(direction, distance),
     };
-  }
-  labStageBounds(stage) {
-    const bounds = new T.Box3();
-    const unitIds = [
-      ...this.labNetwork.layers[stage],
-      ...this.labNetwork.layers[stage + 1],
-    ];
-    const station = this.stations.get("lab");
-    for (const id of unitIds) {
-      const unit = this.labNetwork.units[id];
-      bounds.expandByPoint(station.localToWorld(new T.Vector3(unit.x, unit.y, unit.z)));
-    }
-    return bounds.expandByScalar(0.52);
-  }
-  setLabStage(stage) {
-    if (!Number.isInteger(stage) || stage < 0 || stage > 3) return;
-    this.labStage = stage;
-    this.labNetwork?.setMobileStage(this.mobile && stage < 3 ? stage : null);
-    if (this.targetId === "lab" && this.mobile) this.focus("lab", !this.motion);
   }
   async selectExhibit(id) {
     const place = this.data.places.find(p => p.id === id);
@@ -806,8 +726,6 @@ export class WorldRuntime {
     this.screenFocused = false;
     this.screenTransition = false;
     this.controls.maxPolarAngle = Math.PI * 0.47;
-    if (this.labNetwork)
-      this.labNetwork.group.visible = id === "lab" && Boolean(this.labSnapshot) && !this.screenActive;
     this.manual = false;
     this.controls.minDistance =
       id === "overview"
@@ -877,15 +795,6 @@ export class WorldRuntime {
     this.controls.update();
     return true;
   }
-  setLabSnapshot(snapshot) {
-    this.labSnapshot = snapshot;
-    this.labNetwork?.update(snapshot, this.motion);
-    if (this.labNetwork)
-      this.labNetwork.group.visible = this.targetId === "lab" && Boolean(snapshot) && !this.screenActive;
-  }
-  setLabSelection(selection) {
-    this.labNetwork?.select(selection);
-  }
   zoom(factor) {
     this.manual = true;
     this.onManual?.();
@@ -900,6 +809,7 @@ export class WorldRuntime {
   update(dt, nav, activeIds, elapsed = dt) {
     const began = performance.now();
     this.currentNavigation = nav;
+    if (this.motion && !this.screenActive) this.probeMixer?.update(dt);
     this.rover.position.set(nav.pose.x, 0, nav.pose.z);
     this.rover.rotation.y = nav.pose.yaw;
     this.selection.position.set(nav.pose.x, 0.028, nav.pose.z);
@@ -934,18 +844,19 @@ export class WorldRuntime {
         );
     }
     if (this.motion && !this.screenActive) this.exhibit?.mixer?.update(dt);
-    this.labNetwork?.animate(performance.now(), this.motion);
     this.renderer.render(this.scene, this.camera);
     this.projectScreen();
     this.projectLabels();
     this.lastRender = performance.now() - began;
+    this.renderTimes.push(this.lastRender);
+    if (this.renderTimes.length > 600) this.renderTimes.shift();
     if (elapsed > 0) {
       this.frameTimes.push(elapsed * 1000);
       if (this.frameTimes.length > 600) this.frameTimes.shift();
       // Reduce resolution only after sustained pressure; avoid quality oscillation.
       this.qualityFrames = (this.qualityFrames ?? 0) + 1;
       if (this.qualityFrames % 120 === 0 && this.renderer.getPixelRatio() > 1) {
-        const recent = this.frameTimes.slice(-90).sort((a, b) => a - b);
+        const recent = this.renderTimes.slice(-90).sort((a, b) => a - b);
         if (recent[Math.floor(recent.length * 0.9)] > (this.mobile ? 33.3 : 20))
           this.renderer.setPixelRatio(
             Math.max(1, this.renderer.getPixelRatio() - 0.25),
@@ -968,7 +879,6 @@ export class WorldRuntime {
     for (const { place: p, projection: v } of anchors) {
       const el = this.labels.get(p.id);
       if (
-        (this.targetId === "lab" && p.id === "lab") ||
         (this.targetId !== "overview" && p.id !== this.targetId) ||
         Math.abs(v.x) > 1 ||
         Math.abs(v.y) > 1 ||
@@ -1009,7 +919,8 @@ export class WorldRuntime {
   }
   snapshot() {
     const info = this.renderer.info,
-      ts = [...this.frameTimes].sort((a, b) => a - b);
+      ts = [...this.frameTimes].sort((a, b) => a - b),
+      renderTs = [...this.renderTimes].sort((a, b) => a - b);
     let textureBytes = this.lightProbe.width * this.lightProbe.height * 8;
     const textures = new Set();
     this.scene.traverse((o) => {
@@ -1023,6 +934,7 @@ export class WorldRuntime {
         ((t.image?.width ?? 0) * (t.image?.height ?? 0) * 4 * 4) / 3;
     return {
       geometryAudit: this.geometryAudit,
+      hardware: { ...this.hardware.state },
       pixelRatio: this.renderer.getPixelRatio(),
       camera: this.camera.position.toArray(),
       target: this.controls.target.toArray(),
@@ -1040,16 +952,6 @@ export class WorldRuntime {
       screenFocused: this.screenFocused,
       exhibit: this.exhibit?.group ? { station: this.targetId, model: this.exhibit.model.name || "Exhibit" } : null,
       screenTransition: this.screenTransition,
-      labRevision: this.labNetwork?.revision ?? -1,
-      labVisible: Boolean(this.labNetwork?.group.visible),
-      labUnitCount: this.labNetwork?.units.length ?? 0,
-      labConnectionCount: this.labNetwork?.edges.length ?? 0,
-      labVisibleConnectionCount: this.labNetwork?.visibleEdgeCount ?? 0,
-      labStage: this.labStage,
-      labStageFocus: this.mobile && this.targetId === "lab" && this.labStage < 3,
-      labSelectedUnit: this.labNetwork?.selectedUnit ?? null,
-      labHoveredUnit: this.labNetwork?.hoveredUnit ?? null,
-      labPickPoints: this.labPickPoints(),
       drawCalls: info.render.calls,
       triangles: info.render.triangles,
       geometries: info.memory.geometries,
@@ -1057,8 +959,9 @@ export class WorldRuntime {
       textureBytes:
         Math.ceil(textureBytes) +
         (this.renderer.shadowMap.enabled ? 1024 * 1024 * 8 : 0),
-      p95FrameMs: ts[Math.floor(ts.length * 0.95)] ?? 0,
+      p95FrameIntervalMs: ts[Math.floor(ts.length * 0.95)] ?? 0,
       frameSamples: ts.length,
+      p95RenderMs: renderTs[Math.floor(renderTs.length * 0.95)] ?? 0,
       lastRenderMs: this.lastRender,
       stations: [...this.stationBounds].map(([id, b]) => ({
         id,
@@ -1096,23 +999,10 @@ export class WorldRuntime {
       };
     });
   }
-  labPickPoints() {
-    if (!this.labNetwork) return [];
-    return this.labNetwork.units.map((unit) => {
-      const point = new T.Vector3(unit.x, unit.y, unit.z);
-      this.stations.get("lab").localToWorld(point);
-      point.project(this.camera);
-      return {
-        id: unit.id,
-        x: (point.x * 0.5 + 0.5) * this.host.clientWidth,
-        y: (-point.y * 0.5 + 0.5) * this.host.clientHeight,
-        depth: point.z,
-      };
-    });
-  }
   dispose() {
+    this.hardware.dispose();
+    this.probeMixer?.stopAllAction();
     this.exhibit?.clear();
-    this.labNetwork?.dispose();
     this.clearScreen();
     this.resizeObserver.disconnect();
     this.labelObserver.disconnect();

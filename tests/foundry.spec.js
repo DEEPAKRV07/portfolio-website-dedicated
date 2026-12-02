@@ -42,9 +42,9 @@ test("Foundry combines portfolio sections and workshop destinations in one respo
   await openPortfolioMenu(page);
   const navigation = page.locator(".section-navigation");
   await expect(page.locator("#foundry .section-navigation")).toHaveCount(1);
-  await expect(navigation.locator("a[data-section]")).toHaveCount(9);
+  await expect(navigation.locator("a[data-section]")).toHaveCount(8);
   await expect(page.locator(".destinations")).toHaveCount(0);
-  for (const label of ["Home", "About", "Projects", "Skills", "Experience", "Education", "Contact", "Neural Lab", "Workspace"])
+  for (const label of ["Home", "About", "Projects", "Skills", "Experience", "Education", "Contact", "Workspace"])
     await expect(navigation.getByRole("link", { name: label, exact: true })).toBeVisible();
   await page.screenshot({ path: "test-results/navigation/desktop.png" });
   await navigation.getByRole("link", { name: "Home" }).focus();
@@ -52,11 +52,7 @@ test("Foundry combines portfolio sections and workshop destinations in one respo
   await expect(page).toHaveURL(/#\/about$/);
   await expect(navigation.getByRole("link", { name: "About" })).toHaveAttribute("aria-current", "page");
 
-  await navigation.getByRole("link", { name: "Neural Lab" }).click();
-  await expect(page.locator("#foundry")).toHaveAttribute("data-destination", "lab");
-  await openPortfolioMenu(page);
-  await expect(navigation.getByRole("link", { name: "Neural Lab" })).toHaveAttribute("aria-current", "page");
-  await page.keyboard.press("Alt+8");
+  await page.keyboard.press("Alt+7");
   await expect(page.locator("#foundry")).toHaveAttribute("data-destination", "developer");
   await page.locator("#skip-travel").click();
   await docked(page, "developer");
@@ -163,7 +159,7 @@ test("Foundry canvas picking, keyboard destinations, motion toggle and view keys
   page,
 }) => {
   await ready(page);
-  const canvas = page.locator("canvas");
+  const canvas = page.locator(".scene-stage > canvas");
   await canvas.focus();
   const initial = (await snapshot(page)).world.camera;
   await page.keyboard.press("ArrowLeft");
@@ -188,9 +184,9 @@ test("Foundry canvas picking, keyboard destinations, motion toggle and view keys
   await page.mouse.click(clickPoint.x, clickPoint.y);
   await docked(page, "kaatchi");
   await openPortfolioMenu(page);
-  await destination(page, "lab").focus();
+  await destination(page, "skills").focus();
   await page.keyboard.press("Enter");
-  await docked(page, "lab");
+  await docked(page, "skills");
   await page
     .getByRole("button", { name: "Enable motion", exact: true })
     .click();
@@ -210,7 +206,7 @@ test("Foundry rover moves along three routes, skips safely and activates once pe
   const errors = errorsFor(page);
   await ready(page);
   const trace = [await snapshot(page)];
-  for (const id of ["kaatchi", "lab", "overview"]) {
+  for (const id of ["kaatchi", "skills", "overview"]) {
     await openPortfolioMenu(page);
     await destination(page, id).click();
     await expect(page.locator("#foundry")).toHaveAttribute(
@@ -232,7 +228,7 @@ test("Foundry rover moves along three routes, skips safely and activates once pe
   const events = (await snapshot(page)).events;
   expect(
     events.filter((e) => e.type === "station-arrived").map((e) => e.placeId),
-  ).toEqual(["kaatchi", "lab", "overview"]);
+  ).toEqual(["kaatchi", "skills", "overview"]);
   expect(events.filter((e) => e.type === "station-activated")).toHaveLength(3);
   expect(errors).toEqual([]);
   await fs.writeFile(
@@ -250,16 +246,13 @@ test("Foundry cancels stale journeys, skips once, restores Back and survives ori
     .poll(async () => (await snapshot(page)).navigation.pose.x)
     .toBeLessThan(-0.2);
   await openPortfolioMenu(page);
-  await destination(page, "lab").click();
+  await destination(page, "skills").click();
   await page.setViewportSize({ width: 844, height: 390 });
   await page.locator("#skip-travel").click();
-  await docked(page, "lab");
-  const labFrame = (await snapshot(page)).world;
-  expect(labFrame.target[2]).toBeGreaterThan(-5.5);
-  expect(labFrame.target[2]).toBeLessThan(-3.5);
+  await docked(page, "skills");
   const id = (await snapshot(page)).navigation.journeyId;
   await openPortfolioMenu(page);
-  await destination(page, "lab").click();
+  await destination(page, "skills").click();
   expect((await snapshot(page)).navigation.journeyId).toBe(id);
   await page.getByRole("button", { name: "Back", exact: true }).click();
   await expect(page).toHaveURL(/projects\/kaatchi$/);
@@ -287,7 +280,7 @@ test("Foundry manual orbit releases camera, dragging does not select, zoom/reset
   await ready(page);
   await openPortfolioMenu(page);
   await destination(page, "kaatchi").click();
-  const canvas = page.locator("canvas"),
+  const canvas = page.locator(".scene-stage > canvas"),
     r = await canvas.boundingBox();
   await page.mouse.move(r.x + r.width * 0.58, r.y + r.height * 0.68);
   await page.mouse.down();
@@ -523,7 +516,7 @@ for (const [name, width, height] of [
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await ready(page);
-    for (const id of ["overview", "kaatchi", "lab"]) {
+    for (const id of ["overview", "kaatchi", "skills"]) {
       await openPortfolioMenu(page);
       await destination(page, id).click();
       await docked(page, id);
@@ -567,18 +560,15 @@ test("Foundry mobile touch: tap, intentional orbit, drag rejection and readable 
       deviceScaleFactor: 2,
     }),
     page = await context.newPage();
-  await ready(
-    page,
-    "http://127.0.0.1:5173/portfolio-website-dedicated/foundry.html",
-  );
+  await ready(page, "./foundry.html");
   await openPortfolioMenu(page);
   await destination(page, "kaatchi").tap();
   await page.locator("#skip-travel").tap();
   await docked(page, "kaatchi");
   await page.locator(".scene-tools > summary").tap();
   await page.getByRole("button", { name: "Explore camera", exact: true }).tap();
-  await page.locator("canvas").scrollIntoViewIfNeeded();
-  const r = await page.locator("canvas").boundingBox(),
+  await page.locator(".scene-stage > canvas").scrollIntoViewIfNeeded();
+  const r = await page.locator(".scene-stage > canvas").boundingBox(),
     cdp = await context.newCDPSession(page),
     before = (await snapshot(page)).world.camera;
   await cdp.send("Input.dispatchTouchEvent", {
@@ -600,7 +590,7 @@ test("Foundry mobile touch: tap, intentional orbit, drag rejection and readable 
   await page
     .getByRole("button", { name: "Exit camera mode", exact: true })
     .tap();
-  await expect(page.locator("canvas")).toHaveCSS("touch-action", "pan-y");
+  await expect(page.locator(".scene-stage > canvas")).toHaveCSS("touch-action", "pan-y");
   const panel = page.locator(".inspector"),
     scrollStart = await panel.evaluate((e) => e.scrollTop),
     cameraBeforePanelScroll = (await snapshot(page)).world.camera,
@@ -631,7 +621,7 @@ test("Foundry mobile touch: tap, intentional orbit, drag rejection and readable 
     .toBeLessThan(0.001);
   await page.waitForTimeout(400);
   await page.getByRole("button", { name: "Pause motion", exact: true }).tap();
-  for (const id of ["lab", "overview", "kaatchi"]) {
+  for (const id of ["skills", "overview", "kaatchi"]) {
     await openPortfolioMenu(page);
     await destination(page, id).tap();
     await docked(page, id);
@@ -660,11 +650,10 @@ test("Foundry WebGL failure, reading mode and reduced motion preserve destinatio
   await openPortfolioMenu(page);
   await destination(page, "kaatchi").click();
   await expect(page.locator(".case-study")).toContainText("FORCRUX");
-  await expect(page.locator("canvas")).toHaveCount(0);
+  await expect(page.locator(".scene-stage > canvas")).toHaveCount(0);
   await openPortfolioMenu(page);
-  await destination(page, "lab").click();
-  await expect(page.locator(".lab-experiment")).toBeVisible();
-  await expect(page.locator("[data-output-probability]")).not.toHaveText("—");
+  await destination(page, "skills").click();
+  await expect(page.locator(".skill-categories")).toBeVisible();
   expect(errors).toEqual([]);
   await page.screenshot({
     path: `${evidence}/webgl-fallback.png`,
@@ -685,13 +674,13 @@ test("Foundry repeated visits release previews and reading mode recreates a boun
       .click();
     await clickScreenControl(page, page.getByRole("button", { name: "Exit screen", exact: true }));
     await openPortfolioMenu(page);
-    await destination(page, "lab").click();
+    await destination(page, "skills").click();
     await openPortfolioMenu(page);
     await destination(page, "overview").click();
   }
   expect(await page.locator("iframe").count()).toBe(0);
   await page.getByRole("button", { name: "Reading mode", exact: true }).click();
-  await expect(page.locator("canvas")).toHaveCount(0);
+  await expect(page.locator(".scene-stage > canvas")).toHaveCount(0);
   await page.getByRole("button", { name: "Show 3D", exact: true }).click();
   await expect(page.locator("#foundry")).toHaveAttribute(
     "data-render",

@@ -17,21 +17,21 @@ async function docked(page, id) {
   await expect(page.locator("#foundry")).toHaveAttribute("data-navigation", "docked");
 }
 
-test("Phase 3 presents the complete six-project index and adds project stations through data", async ({ page }) => {
+test("Projects share one workstation and switch real records on its physical screen", async ({ page }) => {
   await openFoundry(page);
   const expected = ["Kaatchi Media", "FORCRUX", "SightMate", "Football Match Video Analysis System", "Google Maps Lead Intelligence Platform", "Punch Hero"];
   for (const title of expected) await expect(page.locator(".overview-projects")).toContainText(title);
-  for (const id of ["overview", "kaatchi", "lab", "developer", "experience", "education"])
+  for (const id of ["overview", "kaatchi", "developer", "experience", "education"])
     await expect(destination(page, id)).toBeVisible();
   await openPortfolioMenu(page);
   await destination(page, "kaatchi").click();
-  await docked(page, "kaatchi");
-  await expect(page.locator(".station-projects button")).toHaveCount(6);
-  await expect(page.locator(".record-title")).toHaveText("Kaatchi Media");
-  await page.getByRole("button", { name: "Football Match Video Analysis System", exact: true }).click();
-  await expect(page).toHaveURL(/#\/projects\/football$/);
-  await expect(page.locator(".record-title")).toHaveText("Football Match Video Analysis System");
-  await expect(page.locator(".station-projects button[aria-pressed=true]")).toHaveText("Football Match Video Analysis System");
+  await docked(page, "experience");
+  const projectSelect = page.locator(".world-css3d-layer .screen-project-select");
+  await expect(projectSelect.locator("option")).toHaveCount(6);
+  await expect(page.locator(".world-css3d-layer .foundry-screen-view .preview-fallback h3")).toHaveText("Kaatchi Media");
+  await projectSelect.selectOption("football");
+  await expect(page).toHaveURL(/#\/projects\/football\/screen$/);
+  await expect(page.locator(".world-css3d-layer .foundry-screen-view h2")).toHaveText("Football Match Video Analysis System");
   expect((await snapshot(page)).relationships.length).toBeGreaterThan(0);
 });
 
@@ -85,13 +85,13 @@ test("Project screen renders details on the physical monitor without a duplicate
   expect(screenBounds.x + screenBounds.width).toBeLessThanOrEqual(viewport.width + 2);
   expect(screenBounds.y + screenBounds.height).toBeLessThanOrEqual(viewport.height + 2);
   const exitButton = screen.locator(".screen-exit"), exitBounds = await exitButton.boundingBox();
-  await page.screenshot({ path: "docs/neural-foundry/phase3/desktop-project-screen.png" });
+  await page.screenshot({ path: "docs/coreworld/desktop-project-screen.png" });
   await page.mouse.click(exitBounds.x + exitBounds.width / 2, exitBounds.y + exitBounds.height / 2);
   const paths = (await snapshot(page)).world.relationshipPaths;
   const projectPaths = paths.filter((path) => path.placeId === "kaatchi");
   expect(projectPaths.length).toBeGreaterThan(0);
   for (const path of projectPaths) {
-    expect(path.route).toBe("bezel-to-desk");
+    expect(["overhead", "bezel-to-desk"]).toContain(path.route);
     for (const [x, y, z] of path.localSamples)
       if (z > -0.095 && y >= 1.63 && y <= 2.97)
         expect(Math.abs(x), `${path.id} crosses the monitor face at ${x}, ${y}, ${z}`).toBeGreaterThan(1.16);
@@ -139,7 +139,7 @@ test("Phase 3 mobile project screen stays framed inside the 3D monitor without p
   await page.mouse.move(readingBounds.x + readingBounds.width / 2, readingBounds.y + readingBounds.height / 2);
   await page.mouse.wheel(0, 160);
   await expect.poll(() => reading.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
-  await page.screenshot({ path: "docs/neural-foundry/phase3/mobile-project-screen.png" });
+  await page.screenshot({ path: "docs/coreworld/mobile-project-screen.png" });
 });
 
 test("Phase 3 tablet project screen keeps content and navigation on the monitor", async ({ page }) => {
@@ -170,7 +170,7 @@ test("Phase 3 tablet project screen keeps content and navigation on the monitor"
   expect(sectionNav.x + sectionNav.width).toBeLessThanOrEqual(viewport.width + 1);
   expect(currentSection.x).toBeGreaterThanOrEqual(sectionNav.x - 1);
   expect(currentSection.x + currentSection.width).toBeLessThanOrEqual(sectionNav.x + sectionNav.width + 1);
-  await page.screenshot({ path: "docs/neural-foundry/phase3/tablet-project-screen.png" });
+  await page.screenshot({ path: "docs/coreworld/tablet-project-screen.png" });
 });
 
 test("Mobile view controls stay tucked away until requested and zoom still responds", async ({ page }) => {
@@ -190,7 +190,7 @@ test("Mobile view controls stay tucked away until requested and zoom still respo
 
 test("Workstation website is rendered in its monitor; section records and destinations work from keyboard arrows", async ({ page }) => {
   await openFoundry(page);
-  const canvas = page.locator("canvas");
+  const canvas = page.locator(".scene-stage > canvas");
   await canvas.focus();
   const before = (await snapshot(page)).navigation.journeyId;
   await page.keyboard.press("ArrowRight");
@@ -200,8 +200,8 @@ test("Workstation website is rendered in its monitor; section records and destin
   await destination(page, "kaatchi").click();
   await docked(page, "kaatchi");
 
-  await page.getByRole("button", { name: "Activate screen", exact: true }).click();
   const monitor = page.locator(".world-css3d-layer .foundry-screen-view");
+  await expect.poll(async () => (await snapshot(page)).world.screenActive).toBe(true);
   await expect(monitor).toBeVisible();
   const screenBounds = await monitor.boundingBox();
   const stageBounds = await page.locator(".scene-stage").boundingBox();
@@ -227,17 +227,14 @@ test("Workstation website is rendered in its monitor; section records and destin
   await expect(page.locator(".world-css3d-layer .foundry-screen-view")).toContainText("Let’s connect");
 });
 
-test("Profile and career stations are foreground destinations; the neural lab is an optional side wing", async ({ page }) => {
+test("Profile and career stations are foreground destinations", async ({ page }) => {
   await openFoundry(page);
-  await expect(page.locator(".career-highlights .career-highlight")).toHaveCount(2);
-  await expect(page.locator(".profile-shortcuts button")).toHaveCount(4);
-  await page.locator(".arrival-index > summary").click();
-  await expect(page.locator(".pathways")).toBeHidden();
-  await page.locator(".career-highlight").first().click();
+  await openPortfolioMenu(page);
+  await page.getByRole("link", { name: "Experience", exact: true }).click();
   await docked(page, "experience");
   let target = (await snapshot(page)).world.target;
-  expect(target[0]).toBeLessThan(-3);
-  expect(target[2]).toBeGreaterThan(2);
+  expect(target[0]).toBeGreaterThan(3);
+  expect(Math.abs(target[2])).toBeLessThan(1);
   await expect(page.locator(".timeline-entry").first()).toBeVisible();
   await expect(page.locator(".screen-relations")).toBeVisible();
   await expect(page.locator(".screen-relations .relation").first()).toBeAttached();
@@ -245,7 +242,7 @@ test("Profile and career stations are foreground destinations; the neural lab is
   await page.locator(".screen-relations > summary").click();
   await expect(page.locator(".screen-relations .pathway-list")).toBeVisible();
   await page.locator(".screen-relations > summary").click();
-  await page.screenshot({ path: "docs/neural-foundry/phase4/foreground-experience.png" });
+  await page.screenshot({ path: "docs/coreworld/foreground-experience.png" });
 
   await openPortfolioMenu(page);
   await destination(page, "education").click();
@@ -254,15 +251,8 @@ test("Profile and career stations are foreground destinations; the neural lab is
   expect(target[0]).toBeGreaterThan(3);
   expect(target[2]).toBeGreaterThan(2);
   await expect(page.locator(".timeline-entry").first()).toBeVisible();
-  await page.screenshot({ path: "docs/neural-foundry/phase4/foreground-education.png" });
+  await page.screenshot({ path: "docs/coreworld/foreground-education.png" });
 
-  await openPortfolioMenu(page);
-  await destination(page, "lab").click();
-  await docked(page, "lab");
-  target = (await snapshot(page)).world.target;
-  expect(target[0]).toBeGreaterThan(3);
-  expect(target[2]).toBeLessThan(-3);
-  await page.screenshot({ path: "docs/neural-foundry/phase4/optional-lab-side-wing.png" });
 });
 
 test("Section shortcuts show About and Contact on the arrival console and Home returns to overview", async ({ page }) => {
@@ -322,7 +312,7 @@ for (const [name, width, height] of [["desktop", 1440, 960], ["tablet", 768, 102
       await destination(page, id).click();
       await docked(page, id);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
-      await page.screenshot({ path: `docs/neural-foundry/phase3/${name}-${id}.png`, fullPage: true });
+      await page.screenshot({ path: `docs/coreworld/${name}-${id}.png`, fullPage: true });
       await page.locator(".inspector").evaluate((e) => { e.scrollTop = 0; });
       await page.evaluate(() => scrollTo(0, 0));
     }

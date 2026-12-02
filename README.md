@@ -1,6 +1,6 @@
 # Deepak R V
 
-Deepak R V’s spatial portfolio runs in one Three.js workshop. The arrival console holds About, Contact and a private résumé reader. The project monitor contains all six case studies. Experience and Education have separate desks, Skills opens at the developer workspace, and the neural experiment sits in its own wing.
+Deepak R V’s spatial portfolio is built around the supplied CoreWorld v3 layout. The shared Three.js experience keeps About, all six project case studies, Skills, Experience, Education, Contact and the developer workspace immediately accessible across desktop and mobile.
 
 ## Run locally
 
@@ -20,7 +20,7 @@ npm run build
 npm run preview
 ```
 
-The static release artifact is `dist/`. The default development, build and preview commands open the 3D workshop. The earlier `foundry.html` bookmark continues to open the same implementation. The [current evidence](docs/neural-foundry/candidate/RESULTS.md) includes actual viewport captures and remaining release checks.
+The static release artifact is `dist/`. The default development, build and preview commands open the 3D workshop. The earlier `foundry.html` bookmark continues to open the same implementation. The [CoreWorld captures and runtime results](docs/coreworld/) record desktop, tablet and mobile checks.
 
 ## Edit the portfolio
 

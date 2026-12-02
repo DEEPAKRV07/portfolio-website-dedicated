@@ -17,7 +17,6 @@ async function start() {
   else if (Object.hasOwn(aliases,hash) && aliases[hash] !== hash)
     history.replaceState(null,"",location.pathname+location.search+"#/"+aliases[hash]);
   const host = document.querySelector("#foundry");
-  host.textContent = "Loading the published portfolio…";
   const params = new URLSearchParams(location.search);
   const studio = params.has("studio");
   const store = studio ? new (await import("./owner.js")).FoundryStore() : new ContentStore();

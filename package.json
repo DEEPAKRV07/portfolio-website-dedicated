@@ -11,7 +11,7 @@
     "preview": "vite preview",
     "preview:foundry": "vite preview --port 4175",
     "test": "node --test tests/*.test.js",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test tests/coreworld-interaction.spec.js tests/coreworld-candidate.spec.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",

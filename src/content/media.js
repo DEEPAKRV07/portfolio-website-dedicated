@@ -5,7 +5,14 @@ export function mediaGallery(items = [], resolveHosted) {
   const resolver = createMediaResolver(resolveHosted);
   const visible = [...items].filter(m => m.visible !== false).sort((a, b) => (a.order || 0) - (b.order || 0));
   const section = el('section', { class: 'media-gallery', 'aria-label': 'Project media' });
-  section.disposeMedia = () => resolver.dispose();
+  section.disposeMedia = () => {
+    for (const video of section.querySelectorAll('video')) {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    }
+    resolver.dispose();
+  };
   for (const item of visible) {
     const url = safeUrl(item.url || item.src || item.path, { media: true });
     if (!url) continue;

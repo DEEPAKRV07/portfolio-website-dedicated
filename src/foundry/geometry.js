@@ -1,7 +1,7 @@
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-import { limestone, oak, cutStone } from "./finishes.js";
+
 
 export const COLORS = {
   paper: 0xf2eee6,
@@ -19,9 +19,7 @@ export function materials() {
       metalness: 0.08,
     }),
     floor: new T.MeshStandardMaterial({ color: 0xe5e0d6, roughness: 0.86 }),
-    masonry: cutStone(),
-    paving: new T.MeshStandardMaterial({ map: limestone(), roughness: 0.65 }),
-    timber: new T.MeshStandardMaterial({ map: oak(), roughness: 0.58 }),
+    timber: new T.MeshStandardMaterial({ color: 0x867565, metalness: .48, roughness: .44 }),
     brass: new T.MeshStandardMaterial({ color: 0xc79560, roughness: 0.32, metalness: 0.68 }),
     foliage: new T.MeshStandardMaterial({ color: 0x697447, roughness: 0.93, flatShading: true }),
     canopy: new T.MeshStandardMaterial({ color: 0x939351, roughness: 0.95, flatShading: true }),
@@ -246,39 +244,6 @@ export function makeStation(place, mats, record) {
     root.userData.screen = screens[1];
     root.userData.screens = screens;
     root.userData.armPivots = armPivots;
-  } else if (place.kind === "lab") {
-    a.box([6.5, 0.35, 2.8], [0, 0.6, 0], "ceramic", 0.12);
-    for (const x of [-2.6, 2.6]) a.box([0.18, 0.6, 2.3], [x, 0.29, 0], "ink");
-    for (let l = 0; l < 4; l++) {
-      const x = -2.5 + l * 1.65;
-      a.box([0.08, 2.5, 2.25], [x, 2.04, 0], "glass", 0);
-      a.box([0.13, 0.09, 2.3], [x, 3.3, 0], "ink");
-      for (const z of [-1.12, 1.12])
-        a.box([0.14, 2.55, 0.1], [x, 2.02, z], "ink");
-      a.box([0.18, 0.07, 2.4], [x, 0.82, 0], "copper");
-    }
-    // The reusable computational graph is mounted over these sockets at runtime.
-    for (let i = 0; i < 12; i++)
-      a.box(
-        [0.26, 0.015, 0.1],
-        [-2.7 + i * 0.49, 0.79, 1.05],
-        i % 3 ? "ink" : "copper",
-        0.005,
-      );
-    root.add(a.bake());
-    const sign = new T.Mesh(
-      new T.PlaneGeometry(2.8, 1.4),
-      screenTexture(
-        [
-          "XOR EXPERIMENT / 2-4-4-1",
-          "37 trainable parameters",
-          "Worker computation · optional training",
-        ],
-        { dark: false },
-      ),
-    );
-    sign.position.set(0, 1.6, 1.43);
-    root.add(sign);
   } else if (place.kind === "archive") {
     for (const x of [-1.6, 1.6]) {
       a.box([0.28, 0.7, 1.13], [x, 0.35, 0], "timber", 0.045);
@@ -353,92 +318,17 @@ export function makeStation(place, mats, record) {
 }
 export function makeRoom(mats, data) {
   const a = new Assembly(mats);
-  a.box([24, 0.3, 18], [0, -0.15, 0], "floor", 0.1);
-  a.box([24, 0.12, 18], [0, -0.42, 0], "ink", 0.04);
-  a.part(new T.PlaneGeometry(23.93, 17.93), "paving", [0, 0.004, 0], [-Math.PI / 2, 0, 0]);
-  // A rear clerestory and west colonnade admit daylight into the open aisle.
-  // A deep lintel, soffit and stone piers give the library a shaded interior.
-  a.box([24, 0.66, 2.25], [0, 4.68, -8.8], "masonry", 0.035);
-  a.box([24.2, 0.08, 2.34], [0, 4.35, -8.8], "timber", 0.012);
-  for (const x of [-11.76, -6.05, 5.25, 11.76]) {
-    a.box([0.42, 4.33, 0.62], [x, 2.16, -8.73], "masonry", 0.02);
-  }
-  a.box([24, 1.02, 0.34], [0, 0.47, -8.78], "floor");
-  a.box([24, 0.13, 0.58], [0, 1, -8.7], "timber");
-  for (let bay = 0; bay < 8; bay++) {
-    const x = -10.5 + bay * 3;
-    const solid = bay === 1 || bay === 6;
-    a.box([2.91, 3.06, 0.16], [x, 2.58, -8.8], solid ? "timber" : "glass", 0);
-    a.box([0.085, 3.32, 0.24], [x - 1.48, 2.65, -8.7], "ink", 0);
-    if (!solid) a.box([2.92, 0.055, 0.22], [x, 3.47, -8.69], "brass", 0);
-  }
-  a.box([24, 0.36, 0.57], [0, 4.23, -8.63], "timber");
-  a.box([23.65, 0.035, 0.065], [0, 4.06, -8.36], "lamp", 0);
-  a.box([0.32, 1.02, 13], [-11.76, 0.48, -2.25], "floor");
-  // Raised library behind the glazing; recessed shelves give the north
-  // elevation real thickness and cast shadows inside each opening.
-  a.box([10.6, 4.94, 0.45], [-0.6, 2.48, -9.23], "timber", 0.08);
-  a.box([11.4, 0.3, 2.0], [-0.6, 4.98, -8.83], "floor", 0.06);
-  a.box([10.8, 0.04, 0.08], [-0.6, 4.8, -7.92], "lamp", 0);
-  for (let bay = 0; bay < 4; bay++) {
-    const x = -4.65 + 2.7 * bay;
-    a.box([2.42, 3.0, 0.08], [x, 2.66, -8.95], "rubber", 0);
-    for (let row = 0; row < 3; row++) {
-      const y = 1.18 + 0.9 * row;
-      a.box([2.42, 0.1, 0.58], [x, y, -8.65], "timber", 0.015);
-      a.box([2.27, 0.03, 0.03], [x, y - 0.06, -8.4], "lamp", 0);
-      for (let book = 0; book < 6; book++) {
-        const height = 0.34 + 0.08 * ((book * 7 + row + bay) % 5);
-        a.box([0.14 + 0.025 * (book % 3), height, 0.32], [x - 0.93 + book * 0.23, y + 0.05 + height / 2, -8.55],
-          ["ink", "floor", "copper", "ceramic", "rubber"][(book + bay + row) % 5], 0);
-      }
-    }
-  }
-  for (const z of [-8.3, -5.25, -2.2, 0.85, 3.9]) {
-    a.box([0.36, 4.35, 0.38], [-11.72, 2.16, z], "timber", 0.025);
-    a.box([2.3, 0.19, 0.26], [-10.74, 4.23, z], "timber", 0.025);
-  }
-  for (let i = 0; i < 9; i++)
-    a.box([0.12, 0.12, 12.65], [-11.82 + i * 0.27, 4.38, -2.2], "timber", 0);
-  for (const [x, z, scale] of [[-10.8, -6.7, 1], [-10.7, 2.8, 0.83], [9.1, -8.5, 0.67]]) {
-    a.part(new T.CylinderGeometry(0.48 * scale, 0.36 * scale, 0.74 * scale, 18), "floor", [x, 0.37 * scale, z]);
-    a.tube([x, 0.6 * scale, z], [x, 2.02 * scale, z], 0.066 * scale, "timber");
-    for (let j = 0; j < 11; j++) {
-      const angle = j * 2.4, spread = (0.28 + (j % 4) * 0.13) * scale;
-      const tip = [x + Math.cos(angle) * spread, (2.05 + (j % 5) * 0.24) * scale, z + Math.sin(angle) * spread];
-      a.tube([x, (1.28 + j % 3 * 0.19) * scale, z], tip, 0.027 * scale, "timber");
-      for (let spray = 0; spray < 5; spray++) {
-        const phi = angle + spray * 1.26;
-        const end = [tip[0] + Math.cos(phi) * 0.38 * scale, tip[1] + (0.12 + spray * 0.045) * scale, tip[2] + Math.sin(phi) * 0.38 * scale];
-        a.tube(tip, end, 0.009 * scale, "timber");
-        for (let k = 1; k <= 7; k++) {
-          const t = k / 8, side = (k % 2 ? 1 : -1) * 0.085 * scale;
-          const leaf = new T.OctahedronGeometry(0.12 * scale);
-          leaf.scale(1.15, 0.19, 0.5);
-          a.part(leaf, (j + k) % 3 ? "foliage" : "canopy",
-            [tip[0] * (1-t) + end[0] * t - Math.sin(phi) * side, tip[1] * (1-t) + end[1] * t, tip[2] * (1-t) + end[2] * t + Math.cos(phi) * side],
-            [k * 0.25, -phi + side * 7, 0.26]);
-        }
-      }
-    }
-  }
-  for (const [x, label, detail] of [
-    [-7.5, "PROJECT WORKSHOP", "Published projects · live case studies"],
-    [7.5, "OPTIONAL NEURAL LAB", "XOR experiment · 2–4–4–1 topology"],
-  ]) {
-    const sign = new T.Mesh(
-      new T.PlaneGeometry(3.4, 1.7),
-      screenTexture(
-        [
-          data.profile?.title || "Deepak R V",
-          label,
-          detail,
-        ],
-        { dark: false },
-      ),
-    );
-    sign.position.set(x, 2.6, -8.65);
-    a.group.add(sign);
+  // Lightweight floor remains navigable while the authored carrier is fetched.
+  const floor = new T.Mesh(new T.BoxGeometry(25.5, .28, 19.1), mats.slate ?? mats.ink);
+  floor.position.y = -.17;
+  for (const place of data.places) {
+    const [x0,x1,z0,z1] = place.bounds;
+    const x=(x0+x1)/2, z=(z0+z1)/2, w=x1-x0+.30, d=z1-z0+.30;
+    a.box([w,.12,d],[x,.04,z],"ink",.05);
+    a.box([w-.05,.026,d-.05],[x,.11,z],"brass",.02);
+    a.box([w-.11,.028,d-.11],[x,.135,z],"ceramic",.02);
+    for(let i=0;i<7;i++) for(const side of [-1,1])
+      a.box([.105,.044,.18],[x+w*(i-3)/8,.035,z+side*d*.5],"brass",0);
   }
   for (const edge of data.walkways) {
     if (edge.enabled === false) continue;
@@ -451,27 +341,22 @@ export function makeRoom(mats, data) {
     a.box([1.15, 0.02, 1.15], [p.x, 0.003, p.z], "ink", 0.08);
     a.box([0.8, 0.02, 0.8], [p.x, 0.006, p.z], "floor", 0.04);
   }
-  return a.bake();
+  const room = a.bake();
+  room.add(floor);
+  room.userData.fallbackFloor = floor;
+  return room;
 }
 export function makeRover(mats) {
   const a = new Assembly(mats);
-  a.box([0.65, 0.18, 0.76], [0, 0.24, 0], "ink", 0.07);
-  a.box([0.55, 0.2, 0.62], [0, 0.42, 0], "ceramic", 0.08);
-  a.box([0.42, 0.025, 0.42], [0, 0.535, -0.02], "copper", 0.02);
-  a.box([0.09, 0.34, 0.1], [0, 0.68, -0.16], "ink", 0.02);
-  a.box([0.3, 0.16, 0.2], [0, 0.87, -0.12], "ink", 0.04);
-  a.box([0.22, 0.06, 0.012], [0, 0.89, -0.015], "blue", 0.008);
-  for (const x of [-0.32, 0.32])
-    for (const z of [-0.24, 0.24])
-      a.part(
-        new T.CylinderGeometry(0.16, 0.16, 0.1, 16),
-        "rubber",
-        [x, 0.16, z],
-        [0, 0, Math.PI / 2],
-      );
-  for (const x of [-0.15, 0, 0.15])
-    a.box([0.06, 0.014, 0.03], [x, 0.42, 0.32], "light", 0);
-  const root = a.bake();
-  root.name = "data-rover";
+  a.box([.70,.16,.66],[0,.27,0],"ink",.05);
+  a.box([.65,.045,.62],[0,.38,0],"copper",.02);
+  a.box([.38,.055,.36],[0,.43,0],"blue",.035);
+  const chassis = a.bake();
+  // Keep the procedural fallback's wheel/contact plane at the navigation floor.
+  // The imported rover is attached to a separate parent and keeps its own origin.
+  chassis.position.y -= 0.19;
+  const root = new T.Group();
+  root.add(chassis);
+  root.name = "processor-probe";
   return root;
 }
