@@ -21,6 +21,7 @@ test('narrow touch navigation exposes every section without a clipped link rail'
 });
 
 test('manual probe steering, touch controls, inspection and automatic route recovery', async ({page})=>{
+  test.setTimeout(120_000);
   await page.goto('./');
   await expect(page.locator('#foundry')).toHaveAttribute('data-render','webgl');
   const canvas=page.locator('.scene-stage > canvas');

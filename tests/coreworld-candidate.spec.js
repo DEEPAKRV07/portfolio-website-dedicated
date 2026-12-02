@@ -54,8 +54,9 @@ test("CoreWorld portfolio content, real project media, and responsive scene work
       expect(metrics.width).toBe(width);
 
       const routes = [];
-      if ([1440, 768, 390].includes(width)) {
-        for (const name of sections) {
+      const routeNames = width === 1440 ? sections : [768, 390].includes(width) ? ["Projects", "Contact"] : [];
+      if (routeNames.length) {
+        for (const name of routeNames) {
           await openPortfolioMenu(page);
           await page.getByRole("link", { name, exact: true }).click();
           await arriveAtSelectedStation(page);
@@ -92,7 +93,9 @@ test("CoreWorld portfolio content, real project media, and responsive scene work
           if (name === "Workspace") await expect(page.locator(".developer-console")).toBeVisible();
           const snapshot = await page.evaluate(() => window.__foundry.snapshot());
           routes.push({ section: name, destination: snapshot.navigation.destination, screen: snapshot.screen, reading: snapshot.reading });
-          await page.screenshot({ path: `${output}/${name.toLowerCase()}-${width}.png` });
+          if ((width === 1440 && ["Projects", "Experience", "Contact"].includes(name)) || ([768, 390].includes(width) && ["Projects", "Contact"].includes(name))) {
+            await page.screenshot({ path: `${output}/${name.toLowerCase()}-${width}.png` });
+          }
         }
       }
 

@@ -8,7 +8,7 @@
         "drawCalls": 48,
         "triangles": 59576,
         "p95RenderMs": 4.099999999627471,
-        "p95FrameIntervalMs": 24.199999999999818,
+        "p95FrameIntervalMs": 30.400000000000546,
         "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
         "hardware": {
           "layout-board": "ready",
@@ -33,7 +33,7 @@
       "metrics": {
         "drawCalls": 48,
         "triangles": 59576,
-        "p95RenderMs": 3.600000001490116,
+        "p95RenderMs": 3.400000000372529,
         "p95FrameIntervalMs": 18.300000000000182,
         "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
         "hardware": {
@@ -102,8 +102,8 @@
       "metrics": {
         "drawCalls": 48,
         "triangles": 59576,
-        "p95RenderMs": 2.299999998882413,
-        "p95FrameIntervalMs": 24.30000000000109,
+        "p95RenderMs": 2.699999999254942,
+        "p95FrameIntervalMs": 24.399999999999636,
         "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
         "hardware": {
           "layout-board": "ready",
@@ -128,7 +128,7 @@
       "metrics": {
         "drawCalls": 48,
         "triangles": 59576,
-        "p95RenderMs": 2.200000001117587,
+        "p95RenderMs": 2.599999999627471,
         "p95FrameIntervalMs": 24.30000000000109,
         "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
         "hardware": {
@@ -154,7 +154,7 @@
       "metrics": {
         "drawCalls": 48,
         "triangles": 59576,
-        "p95RenderMs": 2.300000000745058,
+        "p95RenderMs": 2.599999999627471,
         "p95FrameIntervalMs": 24.399999999999636,
         "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
         "hardware": {
@@ -172,44 +172,14 @@
       },
       "routes": [
         {
-          "section": "About",
-          "destination": "overview",
-          "screen": false,
-          "reading": false
-        },
-        {
-          "section": "Experience",
-          "destination": "experience",
-          "screen": false,
-          "reading": false
-        },
-        {
           "section": "Projects",
           "destination": "kaatchi",
           "screen": true,
           "reading": false
         },
         {
-          "section": "Skills",
-          "destination": "skills",
-          "screen": false,
-          "reading": false
-        },
-        {
-          "section": "Education",
-          "destination": "education",
-          "screen": false,
-          "reading": false
-        },
-        {
           "section": "Contact",
           "destination": "contact",
-          "screen": false,
-          "reading": false
-        },
-        {
-          "section": "Workspace",
-          "destination": "developer",
           "screen": false,
           "reading": false
         }
@@ -223,8 +193,8 @@
       "metrics": {
         "drawCalls": 33,
         "triangles": 30226,
-        "p95RenderMs": 2.099999999627471,
-        "p95FrameIntervalMs": 6.300000000001091,
+        "p95RenderMs": 2.599999999627471,
+        "p95FrameIntervalMs": 24.299999999999272,
         "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
         "hardware": {
           "layout-board": "ready",
@@ -241,44 +211,14 @@
       },
       "routes": [
         {
-          "section": "About",
-          "destination": "overview",
-          "screen": false,
-          "reading": false
-        },
-        {
-          "section": "Experience",
-          "destination": "experience",
-          "screen": false,
-          "reading": false
-        },
-        {
           "section": "Projects",
           "destination": "kaatchi",
           "screen": true,
           "reading": false
         },
         {
-          "section": "Skills",
-          "destination": "skills",
-          "screen": false,
-          "reading": false
-        },
-        {
-          "section": "Education",
-          "destination": "education",
-          "screen": false,
-          "reading": false
-        },
-        {
           "section": "Contact",
           "destination": "contact",
-          "screen": false,
-          "reading": false
-        },
-        {
-          "section": "Workspace",
-          "destination": "developer",
           "screen": false,
           "reading": false
         }
@@ -292,8 +232,8 @@
       "metrics": {
         "drawCalls": 33,
         "triangles": 30226,
-        "p95RenderMs": 1.699999999254942,
-        "p95FrameIntervalMs": 6.299999999999272,
+        "p95RenderMs": 2.599999999627471,
+        "p95FrameIntervalMs": 18.200000000000728,
         "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
         "hardware": {
           "layout-board": "ready",
@@ -314,7 +254,7 @@
     }
   ],
   "playback": {
-    "time": 0.4836,
+    "time": 0.44,
     "duration": 30,
     "width": 1280,
     "height": 720
