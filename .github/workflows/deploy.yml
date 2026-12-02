@@ -40,8 +40,8 @@ jobs:
       - name: Install test browser
         run: npx playwright install --with-deps chromium
 
-      - name: Verify public and Studio browser workflows
-        run: npm run test:e2e
+      - name: Verify accessible portfolio and graphics fallback
+        run: npm run test:e2e:ci
 
       - name: Build project
         run: npm run build
