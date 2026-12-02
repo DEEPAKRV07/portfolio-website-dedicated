@@ -1,18 +1,23 @@
 import { test, expect } from '@playwright/test';
 import { openPortfolioMenu } from './portfolio-menu.mjs';
 
-test('narrow navigation exposes every section without a clipped link rail', async ({page})=>{
-  await page.setViewportSize({width:390,height:844});
+test('narrow touch navigation exposes every section without a clipped link rail', async ({browser,baseURL})=>{
+  const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:'reduce'});
+  const page=await context.newPage();
+  try {
   await page.goto('./');
   const navigation=page.locator('.section-navigation');
   await expect(page.locator('#foundry')).toHaveAttribute('data-render','webgl');
   await expect(page.getByRole('button',{name:'Menu'})).toHaveAttribute('aria-expanded','false');
-  await openPortfolioMenu(page);
+  await page.getByRole('button',{name:'Menu'}).tap();
   await expect(navigation.locator('a[data-section]')).toHaveCount(8);
   await expect(navigation.getByRole('link',{name:'Contact',exact:true})).toBeVisible();
   await expect(navigation).toHaveJSProperty('scrollWidth',await navigation.evaluate(node=>node.clientWidth));
-  await navigation.getByRole('link',{name:'Experience',exact:true}).click();
+  await navigation.getByRole('link',{name:'Experience',exact:true}).tap();
   await expect(page.locator('#foundry')).toHaveAttribute('data-destination','experience');
+  } finally {
+    await context.close();
+  }
 });
 
 test('manual probe steering, touch controls, inspection and automatic route recovery', async ({page})=>{
@@ -22,12 +27,18 @@ test('manual probe steering, touch controls, inspection and automatic route reco
   const snapshot=()=>page.evaluate(()=>window.__foundry.snapshot());
   await canvas.focus();
   const journey=(await snapshot()).navigation.journeyId;
+  const start=(await snapshot()).navigation.pose;
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('#foundry')).toHaveAttribute('data-destination','experience');
+  await expect(page.locator('#foundry')).toHaveAttribute('data-navigation','travelling');
+  await expect.poll(async()=>{const pose=(await snapshot()).navigation.pose;return Math.hypot(pose.x-start.x,pose.z-start.z);},{timeout:30_000}).toBeGreaterThan(.05);
+  await page.getByRole('button',{name:'Skip travel'}).click();
   await expect(page.locator('#foundry')).toHaveAttribute('data-navigation','docked');
   expect((await snapshot()).navigation.journeyId).toBe(journey+1);
   await page.keyboard.press('Alt+0');
   await expect(page.locator('#foundry')).toHaveAttribute('data-destination','overview');
+  if (await page.locator('#foundry').getAttribute('data-navigation') === 'travelling')
+    await page.getByRole('button',{name:'Skip travel'}).click();
   await expect(page.locator('#foundry')).toHaveAttribute('data-navigation','docked');
   const initial=(await snapshot()).navigation.pose;
   await page.keyboard.down('d');
@@ -46,6 +57,9 @@ test('manual probe steering, touch controls, inspection and automatic route reco
   await page.keyboard.press('e');
   await openPortfolioMenu(page);
   await page.getByRole('link',{name:'Projects',exact:true}).click();
+  if (await page.locator('#foundry').getAttribute('data-navigation') === 'travelling')
+    await page.getByRole('button',{name:'Skip travel'}).click();
+  await expect(page.locator('#foundry')).toHaveAttribute('data-navigation','docked');
   await expect(page.locator('.foundry-screen-view')).toBeVisible();
   await page.getByRole('combobox',{name:'Choose a project to show on the monitor'}).selectOption('football');
   await expect(page).toHaveURL(/football\/screen$/);
